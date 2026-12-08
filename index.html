@@ -137,6 +137,33 @@ h1 .n{font-weight:500;color:var(--blue)}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
 .seg button[data-p="hoch"][aria-pressed="true"]{background:var(--green);color:var(--navy)}
+/* ---------- Fotos & Dateien ---------- */
+.files-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.files-actions label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-weight:800;font-size:16px;cursor:pointer;text-transform:none;letter-spacing:-.01em;margin:0}
+.files-actions .cam{background:var(--navy);color:var(--white)}
+.files-actions .add{border:1px solid var(--navy);color:var(--navy)}
+.files-actions input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs button{position:relative;aspect-ratio:1;background:var(--ice);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:6px}
+.thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbs .doc{width:26px;height:32px;background:var(--white);border:1px solid var(--navy);position:relative}
+.thumbs .doc::after{content:"";position:absolute;right:-1px;top:-1px;border-left:9px solid var(--navy);border-bottom:9px solid var(--navy);border-top:9px solid var(--ice);border-right:9px solid var(--ice);width:0;height:0;transform:scale(.6);transform-origin:top right}
+.thumbs .fn{font-size:11px;line-height:1.2;color:var(--navy);font-weight:600;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+.files-empty{font-size:14px;color:var(--muted)}
+.files-busy{font-size:14px;color:var(--blue);font-weight:600;margin-top:8px;display:none}
+.files-busy.on{display:block}
+.viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
+.viewer.on{display:flex}
+.viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
+.viewer .vtop span{font-size:13px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer .vtop button{min-height:48px;padding:0 14px;color:var(--white);font-weight:700;border:1px solid rgba(255,255,255,.6)}
+.viewer .vbody{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:14px 0}
+.viewer .vbody img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .vbody .vdoc{color:var(--white);text-align:center;font-weight:600}
+.viewer .vfoot{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.viewer .vfoot .btn-ghost{background:transparent;color:#ff8a9a;border-color:rgba(255,138,154,.6)}
+.item .att{color:var(--navy);font-weight:700}
+
 .del{margin-top:28px;color:#b00020;font-weight:700;min-height:52px;width:100%;border:1px solid rgba(176,0,32,.35)}
 
 /* ---------- Export ---------- */
@@ -224,6 +251,17 @@ h1 .n{font-weight:500;color:var(--blue)}
       <textarea id="f-note" data-f="note" autocapitalize="sentences"></textarea>
     </div>
 
+    <div class="field">
+      <span class="lbl">Fotos &amp; Dateien</span>
+      <div class="files-actions">
+        <label class="cam">Foto aufnehmen<input type="file" id="inCam" accept="image/*" capture="environment"></label>
+        <label class="add">Hinzufügen<input type="file" id="inAdd" multiple></label>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="files-empty" id="filesEmpty">Noch nichts angehängt. Ein gemeinsames Foto oder die Visitenkarte, zum Beispiel für einen LinkedIn-Beitrag.</p>
+      <p class="files-busy" id="filesBusy">Wird gespeichert …</p>
+    </div>
+
     <div class="rule"></div>
 
     <div class="field"><label for="f-name">Name</label><input id="f-name" data-f="name" autocomplete="off" autocapitalize="words"></div>
@@ -249,12 +287,22 @@ h1 .n{font-weight:500;color:var(--blue)}
     <div class="stack">
       <button class="btn btn-primary btn-wide" type="button" data-act="csv">CSV sichern oder senden</button>
       <button class="btn btn-ghost btn-wide" type="button" data-act="copy">Als Text kopieren</button>
+      <button class="btn btn-ghost btn-wide" type="button" data-act="files" id="exFiles">Fotos &amp; Dateien sichern</button>
     </div>
     <span class="lbl">Vorschau Text</span>
     <textarea class="preview" id="exText" readonly></textarea>
     <p class="small">Die Daten liegen nur auf diesem iPhone. Bitte jeden Abend exportieren, zum Beispiel per Mail an dich selbst oder in die Dateien-App.</p>
   </div>
 </section>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Anhang">
+  <div class="vtop"><span id="vName"></span><button type="button" data-act="vclose">Schließen</button></div>
+  <div class="vbody" id="vBody"></div>
+  <div class="vfoot">
+    <button class="btn btn-primary" type="button" data-act="vshare">Teilen / Sichern</button>
+    <button class="btn btn-ghost" type="button" data-act="vdelete">Löschen</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -272,6 +320,61 @@ const ls = {
 let contacts = ls.get(K.contacts, []);
 const save = () => ls.set(K.contacts, contacts);
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+/* ---------- Fotos & Dateien (IndexedDB, für größere Daten) ---------- */
+const FDB = {
+  name: 'davos.files', db: null,
+  open(){
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      const r = indexedDB.open(this.name, 1);
+      r.onupgradeneeded = () => { const s = r.result.createObjectStore('files', { keyPath:'id' }); s.createIndex('cid', 'cid'); };
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async tx(mode, fn){
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const t = db.transaction('files', mode), s = t.objectStore('files');
+      let out; const r = fn(s);
+      if (r) r.onsuccess = () => { out = r.result; };
+      t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    });
+  },
+  put(rec){ return this.tx('readwrite', s => s.put(rec)); },
+  get(id){ return this.tx('readonly', s => s.get(id)); },
+  del(id){ return this.tx('readwrite', s => s.delete(id)); },
+  all(){ return this.tx('readonly', s => s.getAll()); },
+  byContact(cid){ return this.tx('readonly', s => s.index('cid').getAll(cid)); },
+  async delContact(cid){ const list = await this.byContact(cid); await this.tx('readwrite', s => { list.forEach(f => s.delete(f.id)); }); },
+  async counts(){
+    const db = await this.open();
+    return new Promise(res => {
+      const m = {}, r = db.transaction('files').objectStore('files').index('cid').openKeyCursor();
+      r.onsuccess = () => { const c = r.result; if (c){ m[c.key] = (m[c.key] || 0) + 1; c.continue(); } else res(m); };
+      r.onerror = () => res(m);
+    });
+  }
+};
+// Fotos auf max. 2560 px verkleinern (reicht für LinkedIn, spart Platz). Andere Dateien bleiben unverändert.
+async function prepareFile(file){
+  if (!/^image\/(jpeg|png|heic|heif|webp)$/i.test(file.type)) return { blob:file, type:file.type || 'application/octet-stream', name:file.name || 'datei' };
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const MAX = 2560, k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', .88));
+    if (!blob) throw 0;
+    return { blob, type:'image/jpeg', name:(file.name || 'foto').replace(/\.\w+$/, '') + '.jpg' };
+  } catch(e){
+    return { blob:file, type:file.type, name:file.name || 'foto' };
+  }
+}
 
 /* ---------- Helfer ---------- */
 const $ = s => document.querySelector(s);
@@ -320,10 +423,13 @@ function renderList(){
         <span class="t">
           <span class="nm${c.name ? '' : ' empty'}">${esc(c.name || 'Name fehlt noch')}</span>
           ${sub ? `<span class="sub" style="display:block">${esc(sub)}</span>` : ''}
-          <span class="meta"><span>${esc(fmtShort(c.createdAt))}</span>${c.place ? `<span>${esc(c.place)}</span>` : ''}</span>
+          <span class="meta"><span>${esc(fmtShort(c.createdAt))}</span>${c.place ? `<span>${esc(c.place)}</span>` : ''}<span class="att" data-att="${c.id}"></span></span>
           ${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}
         </span></button></li>`;
     }).join('');
+    FDB.counts().then(m => document.querySelectorAll('[data-att]').forEach(el => {
+      const n = m[el.dataset.att] || 0; el.textContent = n ? (n === 1 ? '1 Anhang' : n + ' Anhänge') : '';
+    })).catch(()=>{});
   }
   renderRemind();
 }
@@ -440,6 +546,71 @@ function renderEdit(id){
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === current.priority)));
   updateLinkedIn();
   $('#saved').style.opacity = 0;
+  renderFiles();
+}
+
+/* ---------- Anhänge im Kontakt ---------- */
+let thumbUrls = [], viewing = null;
+async function renderFiles(){
+  if (!current) return;
+  const cid = current.id;
+  let list = [];
+  try { list = await FDB.byContact(cid); } catch(e){}
+  if (!current || current.id !== cid) return;
+  thumbUrls.forEach(u => URL.revokeObjectURL(u)); thumbUrls = [];
+  list.sort((a,b) => a.createdAt.localeCompare(b.createdAt));
+  $('#filesEmpty').style.display = list.length ? 'none' : '';
+  $('#thumbs').innerHTML = list.map(f => {
+    if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); thumbUrls.push(u); return `<button type="button" data-file="${f.id}" aria-label="${esc(f.name)}"><img src="${u}" alt=""></button>`; }
+    return `<button type="button" data-file="${f.id}"><span class="doc"></span><span class="fn">${esc(f.name)}</span></button>`;
+  }).join('');
+}
+async function addFiles(fileList){
+  if (!current || !fileList || !fileList.length) return;
+  const cid = current.id, busy = $('#filesBusy');
+  busy.classList.add('on');
+  let ok = 0;
+  for (const file of fileList){
+    try {
+      const p = await prepareFile(file);
+      await FDB.put({ id:uid(), cid, name:p.name, type:p.type, size:p.blob.size, blob:p.blob, createdAt:new Date().toISOString() });
+      ok++;
+    } catch(e){ toast('Eine Datei konnte nicht gespeichert werden. Ist der Speicher voll?'); }
+  }
+  busy.classList.remove('on');
+  if (ok){ const c = contacts.find(x => x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(ok === 1 ? 'Gespeichert.' : ok + ' Dateien gespeichert.'); }
+  renderFiles();
+}
+['#inCam', '#inAdd'].forEach(sel => $(sel).addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; }));
+
+function fileName(c, f, n){
+  const d = new Date(c.createdAt), who = (c.name || c.company || 'Kontakt').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+  const ext = (f.name.match(/\.(\w{1,5})$/) || [, f.type === 'image/jpeg' ? 'jpg' : 'bin'])[1].toLowerCase();
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${n}.${ext}`;
+}
+async function openViewer(id){
+  const f = await FDB.get(id); if (!f) return;
+  viewing = f;
+  $('#vName').textContent = f.name;
+  const b = $('#vBody');
+  if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); b.innerHTML = `<img src="${u}" alt="">`; b.dataset.url = u; }
+  else b.innerHTML = `<div class="vdoc">${esc(f.name)}<br><span style="opacity:.6;font-size:13px">${Math.round(f.size/1024)} KB</span></div>`;
+  $('#viewer').classList.add('on');
+}
+function closeViewer(){
+  const b = $('#vBody'); if (b.dataset.url){ URL.revokeObjectURL(b.dataset.url); delete b.dataset.url; }
+  b.innerHTML = ''; viewing = null; $('#viewer').classList.remove('on');
+}
+async function shareFiles(files, title){
+  if (navigator.canShare && navigator.canShare({ files })){
+    try { await navigator.share({ files, title }); return true; }
+    catch(e){ if (e.name === 'AbortError') return false; }
+  }
+  files.forEach((file, i) => setTimeout(() => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, i * 300));
+  return true;
 }
 function updateTitle(){
   const h = $('#eTitle');
@@ -493,10 +664,24 @@ $('#liOpen').addEventListener('click', e => {
 /* ---------- Export ---------- */
 const COLS = [
   ['Name','name'],['Firma','company'],['Rolle','role'],['LinkedIn','linkedin'],
-  ['Datum','createdAt'],['Ort / Anlass','place'],['Gesprächsnotiz','note'],['Follow-up','followup'],['Priorität','priority']
+  ['Datum','createdAt'],['Ort / Anlass','place'],['Gesprächsnotiz','note'],['Follow-up','followup'],['Priorität','priority'],
+  ['Dateien','files']
 ];
 const prioLabel = p => ({hoch:'Hoch',mittel:'Mittel',niedrig:'Niedrig'}[p] || p);
-const val = (c, k) => k === 'createdAt' ? fmtExport(c.createdAt) : k === 'priority' ? prioLabel(c.priority) : (c[k] || '');
+let fileIndex = {};   // Kontakt-ID → [{ name (Exportname), rec }]
+async function loadFileIndex(){
+  fileIndex = {};
+  let all = [];
+  try { all = await FDB.all(); } catch(e){}
+  all.sort((a,b) => a.createdAt.localeCompare(b.createdAt));
+  for (const f of all){
+    const c = contacts.find(x => x.id === f.cid); if (!c) continue;
+    const arr = fileIndex[c.id] || (fileIndex[c.id] = []);
+    arr.push({ name:fileName(c, f, arr.length + 1), rec:f });
+  }
+  return fileIndex;
+}
+const val = (c, k) => k === 'createdAt' ? fmtExport(c.createdAt) : k === 'priority' ? prioLabel(c.priority) : k === 'files' ? (fileIndex[c.id] || []).map(x => x.name).join(', ') : (c[k] || '');
 const ordered = () => [...contacts].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
 function toCSV(){
   const q = s => '"' + String(s).replace(/"/g, '""') + '"';
@@ -507,14 +692,26 @@ function toText(){
   const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${contacts.length})`;
   return head + '\n\n' + ordered().map(c => COLS.map(([l,k]) => `${l}: ${val(c,k)}`).join('\n')).join('\n\n---\n\n');
 }
-function renderExport(){
+async function renderExport(){
   const n = contacts.length, last = ls.get(K.lastExport, null);
   $('#exLead').textContent = `${n} ${n === 1 ? 'Kontakt' : 'Kontakte'} insgesamt. ` + (last ? `Letzter Export: ${fmtLong(last)}.` : 'Noch nie exportiert.');
+  await loadFileIndex();
+  const nf = Object.values(fileIndex).reduce((s, a) => s + a.length, 0);
+  const b = $('#exFiles');
+  b.textContent = nf ? `Fotos & Dateien sichern (${nf})` : 'Fotos & Dateien sichern';
+  b.disabled = !nf; b.style.opacity = nf ? '' : .4;
   $('#exText').value = n ? toText() : '';
+}
+async function exportFiles(){
+  await loadFileIndex();
+  const files = Object.values(fileIndex).flat().map(x => new File([x.rec.blob], x.name, { type:x.rec.type }));
+  if (!files.length) return toast('Noch keine Fotos oder Dateien.');
+  if (await shareFiles(files, 'Davos-Fotos')) toast(files.length + ' Dateien exportiert.');
 }
 function markExported(){ ls.set(K.lastExport, new Date().toISOString()); }
 async function exportCSV(){
   if (!contacts.length) return toast('Noch keine Kontakte zum Exportieren.');
+  await loadFileIndex();
   const d = new Date();
   const name = `davos-kontakte-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
   const file = new File([toCSV()], name, { type:'text/csv' });
@@ -531,6 +728,7 @@ function downloadFile(file){
 }
 async function copyText(){
   if (!contacts.length) return toast('Noch keine Kontakte zum Exportieren.');
+  await loadFileIndex();
   const txt = toText();
   try { await navigator.clipboard.writeText(txt); }
   catch(e){ const ta = $('#exText'); ta.value = txt; ta.removeAttribute('readonly'); ta.select(); ta.setSelectionRange(0, txt.length); document.execCommand('copy'); ta.setAttribute('readonly',''); }
@@ -540,6 +738,7 @@ async function copyText(){
 /* ---------- Aktionen ---------- */
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) return show('edit', o.dataset.open);
+  const fb = e.target.closest('[data-file]'); if (fb) return openViewer(fb.dataset.file);
   const a = e.target.closest('[data-act]'); if (!a) return;
   switch (a.dataset.act){
     case 'new': show('scan'); break;
@@ -549,10 +748,20 @@ document.addEventListener('click', e => {
     case 'export': show('export'); break;
     case 'csv': exportCSV(); break;
     case 'copy': copyText(); break;
+    case 'files': exportFiles(); break;
+    case 'vclose': closeViewer(); break;
+    case 'vshare': if (viewing){ const c = contacts.find(x => x.id === viewing.cid) || {}; shareFiles([new File([viewing.blob], c.createdAt ? fileName(c, viewing, 1) : viewing.name, { type:viewing.type })], viewing.name); } break;
+    case 'vdelete':
+      if (viewing && confirm('Diesen Anhang endgültig löschen?')){
+        FDB.del(viewing.id).then(() => { closeViewer(); renderFiles(); toast('Anhang gelöscht.'); });
+      }
+      break;
     case 'delete': {
       const label = current.name || 'diesen Kontakt ohne Namen';
-      if (confirm(`„${label}“ endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
-        contacts = contacts.filter(c => c.id !== current.id); save(); current = null; show('list'); toast('Kontakt gelöscht.');
+      if (confirm(`„${label}“ samt Fotos und Dateien endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
+        const cid = current.id;
+        FDB.delContact(cid).catch(()=>{});
+        contacts = contacts.filter(c => c.id !== cid); save(); current = null; show('list'); toast('Kontakt gelöscht.');
       }
       break;
     }

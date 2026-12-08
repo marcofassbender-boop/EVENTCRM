@@ -177,6 +177,33 @@ h1 .n{font-weight:500;color:var(--blue)}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=&quot;true&quot;]{background:var(--navy);color:var(--white)}
 .seg button[data-p=&quot;hoch&quot;][aria-pressed=&quot;true&quot;]{background:var(--green);color:var(--navy)}
+/* ---------- Fotos &amp; Dateien ---------- */
+.files-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.files-actions label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-weight:800;font-size:16px;cursor:pointer;text-transform:none;letter-spacing:-.01em;margin:0}
+.files-actions .cam{background:var(--navy);color:var(--white)}
+.files-actions .add{border:1px solid var(--navy);color:var(--navy)}
+.files-actions input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs button{position:relative;aspect-ratio:1;background:var(--ice);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:6px}
+.thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbs .doc{width:26px;height:32px;background:var(--white);border:1px solid var(--navy);position:relative}
+.thumbs .doc::after{content:&quot;&quot;;position:absolute;right:-1px;top:-1px;border-left:9px solid var(--navy);border-bottom:9px solid var(--navy);border-top:9px solid var(--ice);border-right:9px solid var(--ice);width:0;height:0;transform:scale(.6);transform-origin:top right}
+.thumbs .fn{font-size:11px;line-height:1.2;color:var(--navy);font-weight:600;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+.files-empty{font-size:14px;color:var(--muted)}
+.files-busy{font-size:14px;color:var(--blue);font-weight:600;margin-top:8px;display:none}
+.files-busy.on{display:block}
+.viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
+.viewer.on{display:flex}
+.viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
+.viewer .vtop span{font-size:13px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer .vtop button{min-height:48px;padding:0 14px;color:var(--white);font-weight:700;border:1px solid rgba(255,255,255,.6)}
+.viewer .vbody{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:14px 0}
+.viewer .vbody img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .vbody .vdoc{color:var(--white);text-align:center;font-weight:600}
+.viewer .vfoot{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.viewer .vfoot .btn-ghost{background:transparent;color:#ff8a9a;border-color:rgba(255,138,154,.6)}
+.item .att{color:var(--navy);font-weight:700}
+
 .del{margin-top:28px;color:#b00020;font-weight:700;min-height:52px;width:100%;border:1px solid rgba(176,0,32,.35)}
 
 /* ---------- Export ---------- */
@@ -264,6 +291,17 @@ h1 .n{font-weight:500;color:var(--blue)}
       &lt;textarea id=&quot;f-note&quot; data-f=&quot;note&quot; autocapitalize=&quot;sentences&quot;&gt;&lt;/textarea&gt;
     &lt;/div&gt;
 
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;span class=&quot;lbl&quot;&gt;Fotos &amp;amp; Dateien&lt;/span&gt;
+      &lt;div class=&quot;files-actions&quot;&gt;
+        &lt;label class=&quot;cam&quot;&gt;Foto aufnehmen&lt;input type=&quot;file&quot; id=&quot;inCam&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
+        &lt;label class=&quot;add&quot;&gt;Hinzufügen&lt;input type=&quot;file&quot; id=&quot;inAdd&quot; multiple&gt;&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;thumbs&quot; id=&quot;thumbs&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;files-empty&quot; id=&quot;filesEmpty&quot;&gt;Noch nichts angehängt. Ein gemeinsames Foto oder die Visitenkarte, zum Beispiel für einen LinkedIn-Beitrag.&lt;/p&gt;
+      &lt;p class=&quot;files-busy&quot; id=&quot;filesBusy&quot;&gt;Wird gespeichert …&lt;/p&gt;
+    &lt;/div&gt;
+
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
 
     &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-name&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;f-name&quot; data-f=&quot;name&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
@@ -289,12 +327,22 @@ h1 .n{font-weight:500;color:var(--blue)}
     &lt;div class=&quot;stack&quot;&gt;
       &lt;button class=&quot;btn btn-primary btn-wide&quot; type=&quot;button&quot; data-act=&quot;csv&quot;&gt;CSV sichern oder senden&lt;/button&gt;
       &lt;button class=&quot;btn btn-ghost btn-wide&quot; type=&quot;button&quot; data-act=&quot;copy&quot;&gt;Als Text kopieren&lt;/button&gt;
+      &lt;button class=&quot;btn btn-ghost btn-wide&quot; type=&quot;button&quot; data-act=&quot;files&quot; id=&quot;exFiles&quot;&gt;Fotos &amp;amp; Dateien sichern&lt;/button&gt;
     &lt;/div&gt;
     &lt;span class=&quot;lbl&quot;&gt;Vorschau Text&lt;/span&gt;
     &lt;textarea class=&quot;preview&quot; id=&quot;exText&quot; readonly&gt;&lt;/textarea&gt;
     &lt;p class=&quot;small&quot;&gt;Die Daten liegen nur auf diesem iPhone. Bitte jeden Abend exportieren, zum Beispiel per Mail an dich selbst oder in die Dateien-App.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/section&gt;
+
+&lt;div class=&quot;viewer&quot; id=&quot;viewer&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;Anhang&quot;&gt;
+  &lt;div class=&quot;vtop&quot;&gt;&lt;span id=&quot;vName&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; data-act=&quot;vclose&quot;&gt;Schließen&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;vbody&quot; id=&quot;vBody&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;vfoot&quot;&gt;
+    &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-act=&quot;vshare&quot;&gt;Teilen / Sichern&lt;/button&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-act=&quot;vdelete&quot;&gt;Löschen&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
 &lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
 
@@ -10429,10 +10477,76 @@ if (!ls.get(&#x27;davos-demo.seeded&#x27;, false)) {
   ls.set(K.contacts, contacts);
   ls.set(K.lastPlace, &#x27;Kongresszentrum&#x27;);
   ls.set(&#x27;davos-demo.seeded&#x27;, true);
+  // Beispielfoto (gezeichnet) für Anna
+  setTimeout(() =&gt; {
+    const cv = document.createElement(&#x27;canvas&#x27;); cv.width = 1200; cv.height = 900;
+    const g = cv.getContext(&#x27;2d&#x27;);
+    g.fillStyle = &#x27;#DDF3FB&#x27;; g.fillRect(0, 0, 1200, 900);
+    g.fillStyle = &#x27;#126AF8&#x27;; g.beginPath(); g.arc(420, 430, 230, 0, Math.PI * 2); g.fill();
+    g.fillStyle = &#x27;#052599&#x27;; g.fillRect(640, 260, 320, 320);
+    g.fillStyle = &#x27;#69EE71&#x27;; g.beginPath(); g.moveTo(820, 760); g.lineTo(960, 520); g.lineTo(1100, 760); g.fill();
+    cv.toBlob(b =&gt; FDB.put({ id:&#x27;demo-foto&#x27;, cid:&#x27;d1&#x27;, name:&#x27;foto.jpg&#x27;, type:&#x27;image/jpeg&#x27;, size:b.size, blob:b, createdAt:ago(26*60 - 5) })
+      .then(() =&gt; { if (typeof renderList === &#x27;function&#x27; &amp;&amp; document.getElementById(&#x27;list&#x27;).classList.contains(&#x27;on&#x27;)) renderList(); }), &#x27;image/jpeg&#x27;, .85);
+  }, 0);
 }
 
 const save = () =&gt; ls.set(K.contacts, contacts);
 if (navigator.storage &amp;&amp; navigator.storage.persist) navigator.storage.persist().catch(()=&gt;{});
+
+/* ---------- Fotos &amp; Dateien (IndexedDB, für größere Daten) ---------- */
+const FDB = {
+  name: &#x27;davos-demo.files&#x27;, db: null,
+  open(){
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) =&gt; {
+      const r = indexedDB.open(this.name, 1);
+      r.onupgradeneeded = () =&gt; { const s = r.result.createObjectStore(&#x27;files&#x27;, { keyPath:&#x27;id&#x27; }); s.createIndex(&#x27;cid&#x27;, &#x27;cid&#x27;); };
+      r.onsuccess = () =&gt; { this.db = r.result; res(this.db); };
+      r.onerror = () =&gt; rej(r.error);
+    });
+  },
+  async tx(mode, fn){
+    const db = await this.open();
+    return new Promise((res, rej) =&gt; {
+      const t = db.transaction(&#x27;files&#x27;, mode), s = t.objectStore(&#x27;files&#x27;);
+      let out; const r = fn(s);
+      if (r) r.onsuccess = () =&gt; { out = r.result; };
+      t.oncomplete = () =&gt; res(out); t.onerror = () =&gt; rej(t.error); t.onabort = () =&gt; rej(t.error);
+    });
+  },
+  put(rec){ return this.tx(&#x27;readwrite&#x27;, s =&gt; s.put(rec)); },
+  get(id){ return this.tx(&#x27;readonly&#x27;, s =&gt; s.get(id)); },
+  del(id){ return this.tx(&#x27;readwrite&#x27;, s =&gt; s.delete(id)); },
+  all(){ return this.tx(&#x27;readonly&#x27;, s =&gt; s.getAll()); },
+  byContact(cid){ return this.tx(&#x27;readonly&#x27;, s =&gt; s.index(&#x27;cid&#x27;).getAll(cid)); },
+  async delContact(cid){ const list = await this.byContact(cid); await this.tx(&#x27;readwrite&#x27;, s =&gt; { list.forEach(f =&gt; s.delete(f.id)); }); },
+  async counts(){
+    const db = await this.open();
+    return new Promise(res =&gt; {
+      const m = {}, r = db.transaction(&#x27;files&#x27;).objectStore(&#x27;files&#x27;).index(&#x27;cid&#x27;).openKeyCursor();
+      r.onsuccess = () =&gt; { const c = r.result; if (c){ m[c.key] = (m[c.key] || 0) + 1; c.continue(); } else res(m); };
+      r.onerror = () =&gt; res(m);
+    });
+  }
+};
+// Fotos auf max. 2560 px verkleinern (reicht für LinkedIn, spart Platz). Andere Dateien bleiben unverändert.
+async function prepareFile(file){
+  if (!/^image\/(jpeg|png|heic|heif|webp)$/i.test(file.type)) return { blob:file, type:file.type || &#x27;application/octet-stream&#x27;, name:file.name || &#x27;datei&#x27; };
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((res, rej) =&gt; { const i = new Image(); i.onload = () =&gt; res(i); i.onerror = rej; i.src = url; });
+    const MAX = 2560, k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement(&#x27;canvas&#x27;);
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    cv.getContext(&#x27;2d&#x27;).drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(res =&gt; cv.toBlob(res, &#x27;image/jpeg&#x27;, .88));
+    if (!blob) throw 0;
+    return { blob, type:&#x27;image/jpeg&#x27;, name:(file.name || &#x27;foto&#x27;).replace(/\.\w+$/, &#x27;&#x27;) + &#x27;.jpg&#x27; };
+  } catch(e){
+    return { blob:file, type:file.type, name:file.name || &#x27;foto&#x27; };
+  }
+}
 
 /* ---------- Helfer ---------- */
 const $ = s =&gt; document.querySelector(s);
@@ -10481,10 +10595,13 @@ function renderList(){
         &lt;span class=&quot;t&quot;&gt;
           &lt;span class=&quot;nm${c.name ? &#x27;&#x27; : &#x27; empty&#x27;}&quot;&gt;${esc(c.name || &#x27;Name fehlt noch&#x27;)}&lt;/span&gt;
           ${sub ? `&lt;span class=&quot;sub&quot; style=&quot;display:block&quot;&gt;${esc(sub)}&lt;/span&gt;` : &#x27;&#x27;}
-          &lt;span class=&quot;meta&quot;&gt;&lt;span&gt;${esc(fmtShort(c.createdAt))}&lt;/span&gt;${c.place ? `&lt;span&gt;${esc(c.place)}&lt;/span&gt;` : &#x27;&#x27;}&lt;/span&gt;
+          &lt;span class=&quot;meta&quot;&gt;&lt;span&gt;${esc(fmtShort(c.createdAt))}&lt;/span&gt;${c.place ? `&lt;span&gt;${esc(c.place)}&lt;/span&gt;` : &#x27;&#x27;}&lt;span class=&quot;att&quot; data-att=&quot;${c.id}&quot;&gt;&lt;/span&gt;&lt;/span&gt;
           ${c.note ? `&lt;span class=&quot;note&quot;&gt;${esc(c.note)}&lt;/span&gt;` : &#x27;&#x27;}
         &lt;/span&gt;&lt;/button&gt;&lt;/li&gt;`;
     }).join(&#x27;&#x27;);
+    FDB.counts().then(m =&gt; document.querySelectorAll(&#x27;[data-att]&#x27;).forEach(el =&gt; {
+      const n = m[el.dataset.att] || 0; el.textContent = n ? (n === 1 ? &#x27;1 Anhang&#x27; : n + &#x27; Anhänge&#x27;) : &#x27;&#x27;;
+    })).catch(()=&gt;{});
   }
   renderRemind();
 }
@@ -10601,6 +10718,71 @@ function renderEdit(id){
   document.querySelectorAll(&#x27;.seg button&#x27;).forEach(b =&gt; b.setAttribute(&#x27;aria-pressed&#x27;, String(b.dataset.p === current.priority)));
   updateLinkedIn();
   $(&#x27;#saved&#x27;).style.opacity = 0;
+  renderFiles();
+}
+
+/* ---------- Anhänge im Kontakt ---------- */
+let thumbUrls = [], viewing = null;
+async function renderFiles(){
+  if (!current) return;
+  const cid = current.id;
+  let list = [];
+  try { list = await FDB.byContact(cid); } catch(e){}
+  if (!current || current.id !== cid) return;
+  thumbUrls.forEach(u =&gt; URL.revokeObjectURL(u)); thumbUrls = [];
+  list.sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt));
+  $(&#x27;#filesEmpty&#x27;).style.display = list.length ? &#x27;none&#x27; : &#x27;&#x27;;
+  $(&#x27;#thumbs&#x27;).innerHTML = list.map(f =&gt; {
+    if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); thumbUrls.push(u); return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot; aria-label=&quot;${esc(f.name)}&quot;&gt;&lt;img src=&quot;${u}&quot; alt=&quot;&quot;&gt;&lt;/button&gt;`; }
+    return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot;&gt;&lt;span class=&quot;doc&quot;&gt;&lt;/span&gt;&lt;span class=&quot;fn&quot;&gt;${esc(f.name)}&lt;/span&gt;&lt;/button&gt;`;
+  }).join(&#x27;&#x27;);
+}
+async function addFiles(fileList){
+  if (!current || !fileList || !fileList.length) return;
+  const cid = current.id, busy = $(&#x27;#filesBusy&#x27;);
+  busy.classList.add(&#x27;on&#x27;);
+  let ok = 0;
+  for (const file of fileList){
+    try {
+      const p = await prepareFile(file);
+      await FDB.put({ id:uid(), cid, name:p.name, type:p.type, size:p.blob.size, blob:p.blob, createdAt:new Date().toISOString() });
+      ok++;
+    } catch(e){ toast(&#x27;Eine Datei konnte nicht gespeichert werden. Ist der Speicher voll?&#x27;); }
+  }
+  busy.classList.remove(&#x27;on&#x27;);
+  if (ok){ const c = contacts.find(x =&gt; x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(ok === 1 ? &#x27;Gespeichert.&#x27; : ok + &#x27; Dateien gespeichert.&#x27;); }
+  renderFiles();
+}
+[&#x27;#inCam&#x27;, &#x27;#inAdd&#x27;].forEach(sel =&gt; $(sel).addEventListener(&#x27;change&#x27;, e =&gt; { addFiles([...e.target.files]); e.target.value = &#x27;&#x27;; }));
+
+function fileName(c, f, n){
+  const d = new Date(c.createdAt), who = (c.name || c.company || &#x27;Kontakt&#x27;).normalize(&#x27;NFD&#x27;).replace(/[̀-ͯ]/g, &#x27;&#x27;).replace(/[^\w]+/g, &#x27;-&#x27;).replace(/^-|-$/g, &#x27;&#x27;);
+  const ext = (f.name.match(/\.(\w{1,5})$/) || [, f.type === &#x27;image/jpeg&#x27; ? &#x27;jpg&#x27; : &#x27;bin&#x27;])[1].toLowerCase();
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${n}.${ext}`;
+}
+async function openViewer(id){
+  const f = await FDB.get(id); if (!f) return;
+  viewing = f;
+  $(&#x27;#vName&#x27;).textContent = f.name;
+  const b = $(&#x27;#vBody&#x27;);
+  if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); b.innerHTML = `&lt;img src=&quot;${u}&quot; alt=&quot;&quot;&gt;`; b.dataset.url = u; }
+  else b.innerHTML = `&lt;div class=&quot;vdoc&quot;&gt;${esc(f.name)}&lt;br&gt;&lt;span style=&quot;opacity:.6;font-size:13px&quot;&gt;${Math.round(f.size/1024)} KB&lt;/span&gt;&lt;/div&gt;`;
+  $(&#x27;#viewer&#x27;).classList.add(&#x27;on&#x27;);
+}
+function closeViewer(){
+  const b = $(&#x27;#vBody&#x27;); if (b.dataset.url){ URL.revokeObjectURL(b.dataset.url); delete b.dataset.url; }
+  b.innerHTML = &#x27;&#x27;; viewing = null; $(&#x27;#viewer&#x27;).classList.remove(&#x27;on&#x27;);
+}
+async function shareFiles(files, title){
+  if (navigator.canShare &amp;&amp; navigator.canShare({ files })){
+    try { await navigator.share({ files, title }); return true; }
+    catch(e){ if (e.name === &#x27;AbortError&#x27;) return false; }
+  }
+  files.forEach((file, i) =&gt; setTimeout(() =&gt; {
+    const a = document.createElement(&#x27;a&#x27;); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() =&gt; URL.revokeObjectURL(a.href), 4000);
+  }, i * 300));
+  return true;
 }
 function updateTitle(){
   const h = $(&#x27;#eTitle&#x27;);
@@ -10654,10 +10836,24 @@ $(&#x27;#liOpen&#x27;).addEventListener(&#x27;click&#x27;, e =&gt; {
 /* ---------- Export ---------- */
 const COLS = [
   [&#x27;Name&#x27;,&#x27;name&#x27;],[&#x27;Firma&#x27;,&#x27;company&#x27;],[&#x27;Rolle&#x27;,&#x27;role&#x27;],[&#x27;LinkedIn&#x27;,&#x27;linkedin&#x27;],
-  [&#x27;Datum&#x27;,&#x27;createdAt&#x27;],[&#x27;Ort / Anlass&#x27;,&#x27;place&#x27;],[&#x27;Gesprächsnotiz&#x27;,&#x27;note&#x27;],[&#x27;Follow-up&#x27;,&#x27;followup&#x27;],[&#x27;Priorität&#x27;,&#x27;priority&#x27;]
+  [&#x27;Datum&#x27;,&#x27;createdAt&#x27;],[&#x27;Ort / Anlass&#x27;,&#x27;place&#x27;],[&#x27;Gesprächsnotiz&#x27;,&#x27;note&#x27;],[&#x27;Follow-up&#x27;,&#x27;followup&#x27;],[&#x27;Priorität&#x27;,&#x27;priority&#x27;],
+  [&#x27;Dateien&#x27;,&#x27;files&#x27;]
 ];
 const prioLabel = p =&gt; ({hoch:&#x27;Hoch&#x27;,mittel:&#x27;Mittel&#x27;,niedrig:&#x27;Niedrig&#x27;}[p] || p);
-const val = (c, k) =&gt; k === &#x27;createdAt&#x27; ? fmtExport(c.createdAt) : k === &#x27;priority&#x27; ? prioLabel(c.priority) : (c[k] || &#x27;&#x27;);
+let fileIndex = {};   // Kontakt-ID → [{ name (Exportname), rec }]
+async function loadFileIndex(){
+  fileIndex = {};
+  let all = [];
+  try { all = await FDB.all(); } catch(e){}
+  all.sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt));
+  for (const f of all){
+    const c = contacts.find(x =&gt; x.id === f.cid); if (!c) continue;
+    const arr = fileIndex[c.id] || (fileIndex[c.id] = []);
+    arr.push({ name:fileName(c, f, arr.length + 1), rec:f });
+  }
+  return fileIndex;
+}
+const val = (c, k) =&gt; k === &#x27;createdAt&#x27; ? fmtExport(c.createdAt) : k === &#x27;priority&#x27; ? prioLabel(c.priority) : k === &#x27;files&#x27; ? (fileIndex[c.id] || []).map(x =&gt; x.name).join(&#x27;, &#x27;) : (c[k] || &#x27;&#x27;);
 const ordered = () =&gt; [...contacts].sort((a,b) =&gt; b.createdAt.localeCompare(a.createdAt));
 function toCSV(){
   const q = s =&gt; &#x27;&quot;&#x27; + String(s).replace(/&quot;/g, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27;;
@@ -10668,14 +10864,26 @@ function toText(){
   const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${contacts.length})`;
   return head + &#x27;\n\n&#x27; + ordered().map(c =&gt; COLS.map(([l,k]) =&gt; `${l}: ${val(c,k)}`).join(&#x27;\n&#x27;)).join(&#x27;\n\n---\n\n&#x27;);
 }
-function renderExport(){
+async function renderExport(){
   const n = contacts.length, last = ls.get(K.lastExport, null);
   $(&#x27;#exLead&#x27;).textContent = `${n} ${n === 1 ? &#x27;Kontakt&#x27; : &#x27;Kontakte&#x27;} insgesamt. ` + (last ? `Letzter Export: ${fmtLong(last)}.` : &#x27;Noch nie exportiert.&#x27;);
+  await loadFileIndex();
+  const nf = Object.values(fileIndex).reduce((s, a) =&gt; s + a.length, 0);
+  const b = $(&#x27;#exFiles&#x27;);
+  b.textContent = nf ? `Fotos &amp; Dateien sichern (${nf})` : &#x27;Fotos &amp; Dateien sichern&#x27;;
+  b.disabled = !nf; b.style.opacity = nf ? &#x27;&#x27; : .4;
   $(&#x27;#exText&#x27;).value = n ? toText() : &#x27;&#x27;;
+}
+async function exportFiles(){
+  await loadFileIndex();
+  const files = Object.values(fileIndex).flat().map(x =&gt; new File([x.rec.blob], x.name, { type:x.rec.type }));
+  if (!files.length) return toast(&#x27;Noch keine Fotos oder Dateien.&#x27;);
+  if (await shareFiles(files, &#x27;Davos-Fotos&#x27;)) toast(files.length + &#x27; Dateien exportiert.&#x27;);
 }
 function markExported(){ ls.set(K.lastExport, new Date().toISOString()); }
 async function exportCSV(){
   if (!contacts.length) return toast(&#x27;Noch keine Kontakte zum Exportieren.&#x27;);
+  await loadFileIndex();
   const d = new Date();
   const name = `davos-kontakte-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
   const file = new File([toCSV()], name, { type:&#x27;text/csv&#x27; });
@@ -10692,6 +10900,7 @@ function downloadFile(file){
 }
 async function copyText(){
   if (!contacts.length) return toast(&#x27;Noch keine Kontakte zum Exportieren.&#x27;);
+  await loadFileIndex();
   const txt = toText();
   try { await navigator.clipboard.writeText(txt); }
   catch(e){ const ta = $(&#x27;#exText&#x27;); ta.value = txt; ta.removeAttribute(&#x27;readonly&#x27;); ta.select(); ta.setSelectionRange(0, txt.length); document.execCommand(&#x27;copy&#x27;); ta.setAttribute(&#x27;readonly&#x27;,&#x27;&#x27;); }
@@ -10701,6 +10910,7 @@ async function copyText(){
 /* ---------- Aktionen ---------- */
 document.addEventListener(&#x27;click&#x27;, e =&gt; {
   const o = e.target.closest(&#x27;[data-open]&#x27;); if (o) return show(&#x27;edit&#x27;, o.dataset.open);
+  const fb = e.target.closest(&#x27;[data-file]&#x27;); if (fb) return openViewer(fb.dataset.file);
   const a = e.target.closest(&#x27;[data-act]&#x27;); if (!a) return;
   switch (a.dataset.act){
     case &#x27;new&#x27;: show(&#x27;scan&#x27;); break;
@@ -10710,10 +10920,20 @@ document.addEventListener(&#x27;click&#x27;, e =&gt; {
     case &#x27;export&#x27;: show(&#x27;export&#x27;); break;
     case &#x27;csv&#x27;: exportCSV(); break;
     case &#x27;copy&#x27;: copyText(); break;
+    case &#x27;files&#x27;: exportFiles(); break;
+    case &#x27;vclose&#x27;: closeViewer(); break;
+    case &#x27;vshare&#x27;: if (viewing){ const c = contacts.find(x =&gt; x.id === viewing.cid) || {}; shareFiles([new File([viewing.blob], c.createdAt ? fileName(c, viewing, 1) : viewing.name, { type:viewing.type })], viewing.name); } break;
+    case &#x27;vdelete&#x27;:
+      if (viewing &amp;&amp; confirm(&#x27;Diesen Anhang endgültig löschen?&#x27;)){
+        FDB.del(viewing.id).then(() =&gt; { closeViewer(); renderFiles(); toast(&#x27;Anhang gelöscht.&#x27;); });
+      }
+      break;
     case &#x27;delete&#x27;: {
       const label = current.name || &#x27;diesen Kontakt ohne Namen&#x27;;
-      if (confirm(`„${label}“ endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
-        contacts = contacts.filter(c =&gt; c.id !== current.id); save(); current = null; show(&#x27;list&#x27;); toast(&#x27;Kontakt gelöscht.&#x27;);
+      if (confirm(`„${label}“ samt Fotos und Dateien endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
+        const cid = current.id;
+        FDB.delContact(cid).catch(()=&gt;{});
+        contacts = contacts.filter(c =&gt; c.id !== cid); save(); current = null; show(&#x27;list&#x27;); toast(&#x27;Kontakt gelöscht.&#x27;);
       }
       break;
     }
@@ -10748,7 +10968,10 @@ document.getElementById('reset').addEventListener('click', () => {
   frame.srcdoc = '<!DOCTYPE html><body></body>';   // App zuerst schließen, damit sie nichts zurückschreibt
   setTimeout(() => {
     try { Object.keys(localStorage).filter(k => k.startsWith('davos-demo.')).forEach(k => localStorage.removeItem(k)); } catch(e) {}
-    frame.srcdoc = appDoc;
+    try {
+      const r = indexedDB.deleteDatabase('davos-demo.files');
+      r.onsuccess = r.onerror = r.onblocked = () => { frame.srcdoc = appDoc; };
+    } catch(e) { frame.srcdoc = appDoc; }
   }, 150);
 });
 </script>

@@ -38,6 +38,17 @@ if (!ls.get('davos-demo.seeded', false)) {
   ls.set(K.contacts, contacts);
   ls.set(K.lastPlace, 'Kongresszentrum');
   ls.set('davos-demo.seeded', true);
+  // Beispielfoto (gezeichnet) für Anna
+  setTimeout(() => {
+    const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 900;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#DDF3FB'; g.fillRect(0, 0, 1200, 900);
+    g.fillStyle = '#126AF8'; g.beginPath(); g.arc(420, 430, 230, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#052599'; g.fillRect(640, 260, 320, 320);
+    g.fillStyle = '#69EE71'; g.beginPath(); g.moveTo(820, 760); g.lineTo(960, 520); g.lineTo(1100, 760); g.fill();
+    cv.toBlob(b => FDB.put({ id:'demo-foto', cid:'d1', name:'foto.jpg', type:'image/jpeg', size:b.size, blob:b, createdAt:ago(26*60 - 5) })
+      .then(() => { if (typeof renderList === 'function' && document.getElementById('list').classList.contains('on')) renderList(); }), 'image/jpeg', .85);
+  }, 0);
 }
 """
 anchor = 'let contacts = ls.get(K.contacts, []);'
@@ -99,7 +110,10 @@ document.getElementById('reset').addEventListener('click', () => {{
   frame.srcdoc = '<!DOCTYPE html><body></body>';   // App zuerst schließen, damit sie nichts zurückschreibt
   setTimeout(() => {{
     try {{ Object.keys(localStorage).filter(k => k.startsWith('davos-demo.')).forEach(k => localStorage.removeItem(k)); }} catch(e) {{}}
-    frame.srcdoc = appDoc;
+    try {{
+      const r = indexedDB.deleteDatabase('davos-demo.files');
+      r.onsuccess = r.onerror = r.onblocked = () => {{ frame.srcdoc = appDoc; }};
+    }} catch(e) {{ frame.srcdoc = appDoc; }}
   }}, 150);
 }});
 </script>
