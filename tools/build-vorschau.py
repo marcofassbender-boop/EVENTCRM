@@ -55,6 +55,19 @@ anchor = 'let contacts = ls.get(K.contacts, []);'
 assert anchor in app
 app = app.replace(anchor, anchor + seed)
 
+# 4) Beispiel-Agenda unverschlüsselt einbetten (nur Beispieldaten, nie die echte Agenda), kein Passwort in der Vorschau
+import base64, json, mimetypes
+vorlage = root / 'tools' / 'agenda-vorlage'
+def inline(v):
+    if isinstance(v, list): return [inline(x) for x in v]
+    if isinstance(v, dict): return {k: inline(x) for k, x in v.items()}
+    if isinstance(v, str) and len(v) < 200 and '.' in v and (vorlage / v).is_file():
+        mime = mimetypes.guess_type(v)[0] or 'application/octet-stream'
+        return f'data:{mime};base64,' + base64.b64encode((vorlage / v).read_bytes()).decode()
+    return v
+demo = json.dumps(inline(json.loads((vorlage / 'agenda.json').read_text(encoding='utf-8'))), ensure_ascii=False).replace('</', '<\\/')
+app = app.replace('</head>', '<script>window.DAVOS_DEMO_AGENDA = ' + demo + ';</script>\n</head>', 1)
+
 # Service Worker in der Vorschau nicht registrieren
 app = app.replace("if ('serviceWorker' in navigator && location.protocol === 'https:')", "if (false)")
 
@@ -63,7 +76,7 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vorschau Davos Kontakte</title>
+<title>Vorschau Davos</title>
 <style>
 :root{{--navy:#052599;--blue:#126AF8;--green:#69EE71;--night:#160123;--ice:#DDF3FB;--white:#fff}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -87,16 +100,17 @@ button:hover{{background:var(--green);color:var(--navy)}}
 <body>
 <div class="info">
   <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
-  <h1>Davos Kontakte<br>Vorschau</h1>
+  <h1>Davos<br>Vorschau</h1>
   <div class="rule"></div>
-  <p>So sieht die App auf dem iPhone aus, mit drei Beispielkontakten. Alles ist klickbar:</p>
+  <p>So sieht die App auf dem iPhone aus, mit Beispielkontakten und einer Beispielagenda. Alles ist klickbar:</p>
   <ol>
     <li>Einen Kontakt antippen und bearbeiten</li>
     <li>„Neuer Kontakt“ › „Ohne QR-Code anlegen“</li>
     <li>„Export“ zeigt CSV und Text</li>
+    <li>Drei Punkte oben rechts › „Agenda“, dann einen Termin antippen</li>
   </ol>
   <button type="button" id="reset">Demo zurücksetzen</button>
-  <p class="note">Die Kamera und der Sprung in die LinkedIn-App funktionieren nur auf dem iPhone. Die Demo speichert getrennt von den echten Daten.</p>
+  <p class="note">Die Kamera und der Sprung in die LinkedIn-App funktionieren nur auf dem iPhone. Die Demo speichert getrennt von den echten Daten. Die echte App fragt zuerst nach dem Passwort, die Vorschau nicht.</p>
 </div>
 <div class="phone"><iframe id="app" title="Davos Kontakte" allow="camera" srcdoc="{html.escape(app, quote=True)}"></iframe></div>
 <script>

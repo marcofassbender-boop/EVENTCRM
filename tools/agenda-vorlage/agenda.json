@@ -1,0 +1,128 @@
+{
+  "person": "Karl",
+  "titel": "WEF Davos 2027 · Beispieldaten",
+  "stand": "08.12.2026",
+  "hinweis": "Beispielagenda. Echte Termine kommen in privat/agenda.json.",
+  "termine": [
+    {
+      "id": "anreise",
+      "typ": "bahn",
+      "datum": "2027-01-18",
+      "von": "08:37",
+      "bis": "11:20",
+      "titel": "Anreise Zürich HB → Davos Platz",
+      "strecke": [
+        { "zug": "IC 3", "richtung": "Chur", "von": "Zürich HB", "ab": "08:37", "gleisAb": "31", "nach": "Landquart", "an": "09:42", "gleisAn": "2" },
+        { "zug": "RE", "richtung": "Davos Platz", "von": "Landquart", "ab": "09:54", "gleisAb": "4", "nach": "Davos Platz", "an": "11:20", "gleisAn": "1" }
+      ],
+      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Bahnticket 1. Klasse", "hinweis": "Bei der Kontrolle vorzeigen" }],
+      "infos": { "Platz": "Wagen 7, Platz 64 (Fenster)", "Klasse": "1. Klasse", "Buchung": "BEISPIEL-4711" },
+      "notiz": "In Landquart nur 12 Minuten zum Umsteigen, der RE fährt vom Nachbargleis."
+    },
+    {
+      "id": "badge",
+      "typ": "termin",
+      "datum": "2027-01-18",
+      "von": "12:00",
+      "bis": "12:45",
+      "titel": "Badge abholen & Hotel-Check-in",
+      "ort": "Akkreditierung (Beispiel)",
+      "adresse": "Talstrasse 49a\n7270 Davos Platz",
+      "infos": { "Mitbringen": "Pass, Bestätigungsmail", "Hotel": "Check-in ab 14:00, Gepäck kann vorher abgegeben werden" }
+    },
+    {
+      "id": "welcome-dinner",
+      "typ": "event",
+      "datum": "2027-01-18",
+      "von": "18:30",
+      "bis": "21:30",
+      "einlass": "18:00",
+      "titel": "Welcome Dinner: AI & Leadership",
+      "veranstalter": "Beispiel-Gastgeber",
+      "ort": "Hotel Belvedere, Salon",
+      "adresse": "Promenade 89\n7270 Davos Platz",
+      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Einladung Welcome Dinner" }],
+      "infos": { "Dresscode": "Business, keine Krawatte", "Ansprechpartnerin": "Maria Beispiel, +41 00 000 00 00", "Tisch": "Tisch 4" },
+      "notiz": "Karl sitzt neben dem CDO der Musterbank. Kurz das Buch erwähnen.",
+      "links": [{ "titel": "Programm des Abends", "url": "https://example.com/programm" }]
+    },
+    {
+      "id": "breakfast",
+      "typ": "event",
+      "datum": "2027-01-19",
+      "von": "08:00",
+      "bis": "09:30",
+      "einlass": "07:30",
+      "titel": "Breakfast Briefing: Agents Everywhere",
+      "veranstalter": "Beispiel House",
+      "ort": "Beispiel House",
+      "adresse": "Promenade 67\n7270 Davos Platz",
+      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Zutritt Beispiel House" }],
+      "infos": { "Rolle": "Karl spricht 10 Minuten zum Einstieg", "Technik": "Keine Folien, Handmikro" }
+    },
+    {
+      "id": "anna",
+      "typ": "termin",
+      "datum": "2027-01-19",
+      "von": "11:00",
+      "bis": "11:45",
+      "titel": "1:1 mit Anna Beispiel (Musterbank)",
+      "ort": "Café an der Promenade (Beispiel)",
+      "adresse": "Promenade 50\n7270 Davos Platz",
+      "notiz": "Workshop im Februar besprechen. Angebot ist vorbereitet."
+    },
+    {
+      "id": "nightcap",
+      "typ": "event",
+      "datum": "2027-01-19",
+      "von": "19:00",
+      "bis": "23:00",
+      "einlass": "18:45",
+      "titel": "Nightcap Reception",
+      "veranstalter": "Beispiel-Netzwerk",
+      "ort": "Beispiel Lounge",
+      "adresse": "Promenade 120\n7270 Davos Platz",
+      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Gästeliste-Code" }],
+      "infos": { "Begleitung": "Nicht möglich", "Garderobe": "Vorhanden" }
+    },
+    {
+      "id": "ai-lunch",
+      "typ": "event",
+      "datum": "2027-01-20",
+      "von": "12:30",
+      "bis": "14:00",
+      "einlass": "12:15",
+      "titel": "AI Lunch",
+      "ort": "Hotel Belvedere",
+      "adresse": "Promenade 89\n7270 Davos Platz",
+      "qr": [{ "bild": "bilder/beispiel-qr.svg" }]
+    },
+    {
+      "id": "panel",
+      "typ": "event",
+      "datum": "2027-01-20",
+      "von": "16:00",
+      "bis": "17:00",
+      "einlass": "15:30",
+      "titel": "Panel: Future of Work",
+      "veranstalter": "Beispiel-Forum",
+      "ort": "Pavillon an der Promenade (Beispiel)",
+      "adresse": "Promenade 72\n7270 Davos Platz",
+      "infos": { "Rolle": "Panelist", "Treffpunkt Speaker": "15:15 am Seiteneingang" }
+    },
+    {
+      "id": "abreise",
+      "typ": "bahn",
+      "datum": "2027-01-21",
+      "von": "14:40",
+      "bis": "17:23",
+      "titel": "Rückreise Davos Platz → Zürich HB",
+      "strecke": [
+        { "zug": "RE", "richtung": "Landquart", "von": "Davos Platz", "ab": "14:40", "gleisAb": "1", "nach": "Landquart", "an": "16:05", "gleisAn": "4" },
+        { "zug": "IC 3", "richtung": "Basel SBB", "von": "Landquart", "ab": "16:18", "gleisAb": "2", "nach": "Zürich HB", "an": "17:23", "gleisAn": "33" }
+      ],
+      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Bahnticket Rückreise" }],
+      "infos": { "Platz": "Wagen 8, Platz 21", "Klasse": "1. Klasse" }
+    }
+  ]
+}

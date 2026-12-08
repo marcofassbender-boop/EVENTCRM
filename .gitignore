@@ -1,2 +1,5 @@
 .claude/
 .DS_Store
+# Echte Agenda, Bilder und Passwort: nie committen
+privat/
+tools/node_modules/

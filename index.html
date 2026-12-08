@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Davos Kontakte</title>
-<meta name="description" content="Networking-Mini-CRM für das Weltwirtschaftsforum in Davos">
+<title>Davos</title>
+<meta name="description" content="Agenda und Networking-Mini-CRM für das Weltwirtschaftsforum in Davos">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -164,6 +164,92 @@ h1 .n{font-weight:500;color:var(--blue)}
 .viewer .vfoot .btn-ghost{background:transparent;color:#ff8a9a;border-color:rgba(255,138,154,.6)}
 .item .att{color:var(--navy);font-weight:700}
 
+/* ---------- Menü (drei Punkte) ---------- */
+.brand-r{display:flex;align-items:center;gap:8px}
+.brand .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .shapes{gap:5px}
+.more{width:44px;height:44px;margin:-12px -12px -12px 0;display:flex;align-items:center;justify-content:center;gap:4px}
+.more i{display:block;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.more[aria-expanded="true"]{background:var(--ice)}
+.menu{position:fixed;right:12px;top:60px;z-index:50;min-width:230px;background:var(--white);border:1px solid var(--navy);box-shadow:0 14px 36px rgba(5,37,153,.18);padding:6px 0;display:none}
+.menu.on{display:block}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 18px;font-weight:700;font-size:17px;color:var(--navy);text-align:left}
+.menu button:active{background:var(--ice)}
+.menu button[aria-current="page"]{background:var(--ice)}
+.menu .mi{flex:0 0 auto;width:12px;height:12px}
+.menu .sep{height:1px;background:var(--line);margin:6px 0}
+.menu .m-lock{color:var(--muted);font-weight:600}
+
+/* ---------- Agenda ---------- */
+.ag-sub{margin-top:8px;font-size:15px;color:var(--muted)}
+.ag-list{padding:0 0 calc(var(--sb) + 48px)}
+.day{padding:22px 20px 2px}
+.day-h{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:12px}
+.day-h b{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.day-h span{font-size:15px;color:var(--muted);font-weight:600}
+.day-h .today{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:var(--navy);padding:3px 8px;outline:1px solid var(--night)}
+.card{display:block;width:100%;text-align:left;background:var(--ice);border-left:6px solid var(--blue);padding:14px 16px 16px;margin-bottom:10px}
+.card:active{background:#c8e9f6}
+.card.t-termin{border-left-color:var(--navy)}
+.card.t-bahn{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--green)}
+.card.t-hotel{border-left-color:var(--cyan)}
+.card.past{opacity:.5}
+.card .time{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.card .time b{font-size:17px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.card .time span{font-size:14px;color:var(--muted);font-weight:600}
+.card .ttl{display:block;font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--night);margin-top:6px}
+.card .loc{display:block;font-size:15px;margin-top:6px;font-weight:600}
+.card .addr{display:block;font-size:14px;color:var(--muted)}
+.card .tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--navy);color:var(--navy);line-height:1.3}
+.tag.qr{background:var(--navy);color:var(--white)}
+.tag.next{background:var(--green);border-color:var(--night)}
+.ev-body{padding:18px 20px calc(var(--sb) + 40px)}
+.ev-body .when{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em;margin-top:6px}
+.ev-body h2{font-size:30px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--navy);margin:6px 0 18px;word-break:break-word}
+.ev-times{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--navy);margin-bottom:22px}
+.ev-times div{padding:10px 12px;border-right:1px solid var(--navy)}
+.ev-times div:last-child{border-right:0}
+.ev-times small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.ev-times b{font-size:24px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.qr-box{display:block;width:100%;background:var(--white);border:1px solid var(--navy);padding:18px 18px 14px;text-align:center;margin-bottom:10px}
+.qr-box img{display:block;width:min(100%,250px);aspect-ratio:1;object-fit:contain;margin:0 auto;image-rendering:pixelated}
+.qr-box .cap{display:block;margin-top:10px;font-weight:800;color:var(--navy)}
+.qr-box .hint{display:block;font-size:13px;color:var(--muted)}
+.sec{margin-top:26px}
+.addr-block{font-size:18px;line-height:1.35;margin-bottom:12px;white-space:pre-line}
+.addr-block b{display:block;font-weight:800;color:var(--navy)}
+.kv{border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.kv dd{word-break:break-word}
+.ev-note{white-space:pre-line;background:var(--ice);padding:14px 16px;font-size:16px}
+.legs{border-left:2px solid var(--green);margin-left:6px;padding-left:18px}
+.leg{position:relative;padding:2px 0 14px}
+.leg::before{content:"";position:absolute;left:-25px;top:8px;width:12px;height:12px;background:var(--white);border:2px solid var(--night);border-radius:50%}
+.leg .lt{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.leg .lp{font-weight:700}
+.leg .lm{font-size:14px;color:var(--muted)}
+.leg-train{font-size:14px;font-weight:700;color:var(--night);background:var(--ice);display:inline-block;padding:3px 8px;margin:0 0 14px}
+.leg-change{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin:-4px 0 14px}
+.qrfull{position:fixed;inset:0;z-index:45;background:var(--white);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--st) + 20px) 20px calc(var(--sb) + 20px);text-align:center}
+.qrfull.on{display:flex}
+.qrfull img{width:min(88vw,420px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
+.qrfull .cap{margin-top:18px;font-size:22px;font-weight:800;color:var(--navy)}
+.qrfull .hint{margin-top:6px;color:var(--muted);font-size:15px}
+.qrfull button{margin-top:28px;min-width:200px}
+
+/* ---------- Sperrbildschirm ---------- */
+#lock{padding:calc(var(--st) + 56px) 24px calc(var(--sb) + 24px)}
+#lock .lock-in{max-width:420px;width:100%;margin:0 auto}
+#lock h1{font-size:52px;margin:14px 0 14px}
+#lock .lead{color:var(--muted);margin-bottom:28px}
+#lock .field input{height:56px}
+.check{display:flex;gap:12px;align-items:center;min-height:48px;font-size:16px;margin:-6px 0 14px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--navy);flex:0 0 auto}
+.lock-err{color:#b00020;font-weight:600;font-size:15px;margin-top:12px;min-height:22px}
+.btn[disabled]{opacity:.55}
+
 .del{margin-top:28px;color:#b00020;font-weight:700;min-height:52px;width:100%;border:1px solid rgba(176,0,32,.35)}
 
 /* ---------- Export ---------- */
@@ -188,7 +274,7 @@ h1 .n{font-weight:500;color:var(--blue)}
   <header class="top">
     <div class="brand">
       <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
-      <span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span>
+      <span class="brand-r"><span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span><button class="more" type="button" data-act="menu" aria-label="Menü" aria-haspopup="menu" aria-expanded="false"><i></i><i></i><i></i></button></span>
     </div>
     <h1>Kontakte <span class="n" id="count"></span></h1>
     <input class="search" id="q" type="search" placeholder="Suchen" aria-label="Kontakte durchsuchen" autocomplete="off" autocorrect="off">
@@ -201,6 +287,39 @@ h1 .n{font-weight:500;color:var(--blue)}
   <div class="dock">
     <button class="btn btn-primary" type="button" data-act="new"><span class="plus">+</span> Neuer Kontakt</button>
     <button class="btn btn-ghost" type="button" data-act="export" aria-label="Exportieren">Export</button>
+  </div>
+</section>
+
+<!-- ================= Agenda ================= -->
+<section class="view" id="agenda">
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
+      <span class="brand-r"><span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span><button class="more" type="button" data-act="menu" aria-label="Menü" aria-haspopup="menu" aria-expanded="false"><i></i><i></i><i></i></button></span>
+    </div>
+    <h1>Agenda <span class="n" id="agWho"></span></h1>
+    <p class="ag-sub" id="agSub"></p>
+  </header>
+  <div class="ag-list" id="agItems"></div>
+</section>
+
+<!-- ================= Termin ================= -->
+<section class="view" id="event">
+  <div class="edit-top">
+    <button type="button" data-act="agenda">‹ Agenda</button>
+    <span></span><span style="width:60px"></span>
+  </div>
+  <div class="ev-body">
+    <div id="evMain"></div>
+    <div class="sec field">
+      <span class="lbl">Eigene Fotos &amp; Tickets</span>
+      <div class="files-actions">
+        <label class="cam">Foto aufnehmen<input type="file" id="evCam" accept="image/*" capture="environment"></label>
+        <label class="add">Hinzufügen<input type="file" id="evAdd" multiple></label>
+      </div>
+      <div class="thumbs" id="evThumbs"></div>
+      <p class="files-empty" id="evEmpty">Liegt nur auf diesem iPhone. Zum Beispiel ein Screenshot vom Ticket oder ein Foto vom Schild am Eingang.</p>
+    </div>
   </div>
 </section>
 
@@ -304,6 +423,36 @@ h1 .n{font-weight:500;color:var(--blue)}
   </div>
 </div>
 
+<div class="qrfull" id="qrfull" role="dialog" aria-modal="true" aria-label="QR-Code">
+  <img id="qrImg" alt="QR-Code">
+  <div class="cap" id="qrCap"></div>
+  <div class="hint">Bildschirmhelligkeit hochdrehen, dann an den Scanner halten.</div>
+  <button class="btn btn-primary" type="button" data-act="qrclose">Schließen</button>
+</div>
+
+<div class="menu" id="menu" role="menu" aria-label="Navigation">
+  <button type="button" role="menuitem" data-act="go" data-to="list"><i class="mi s-c"></i>Kontakte</button>
+  <button type="button" role="menuitem" data-act="go" data-to="agenda"><i class="mi s-q"></i>Agenda</button>
+  <div class="sep"></div>
+  <button type="button" role="menuitem" class="m-lock" data-act="lock">Sperren</button>
+</div>
+
+<!-- ================= Sperrbildschirm ================= -->
+<section class="view" id="lock">
+  <div class="lock-in">
+    <span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span>
+    <h1>Davos</h1>
+    <p class="lead">Persönliche Agenda und Kontakte. Bitte mit dem Passwort entsperren.</p>
+    <form id="lockForm" novalidate>
+      <input type="text" name="username" value="Davos" autocomplete="username" hidden>
+      <div class="field"><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <label class="check"><input type="checkbox" id="pwKeep" checked> Auf diesem Gerät angemeldet bleiben</label>
+      <button class="btn btn-primary btn-wide" type="submit" id="pwGo">Entsperren</button>
+      <p class="lock-err" id="pwErr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="jsQR.js"></script>
@@ -315,7 +464,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 const K = { contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
 const ls = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ toast('Speichern fehlgeschlagen. Bitte sofort exportieren.'); return false; } }
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ setTimeout(() => toast('Speichern fehlgeschlagen. Bitte sofort exportieren.'), 0); return false; } }
 };
 let contacts = ls.get(K.contacts, []);
 const save = () => ls.set(K.contacts, contacts);
@@ -391,6 +540,9 @@ function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add
 let ui = ls.get(K.ui, { view:'list', id:null });
 function show(view, id){
   if (view !== 'scan') stopScan();
+  closeMenu();
+  if (ui.view === 'agenda' && view === 'event') agScroll = window.scrollY;
+  const back = ui.view === 'event' && view === 'agenda';
   ui = { view: view === 'scan' ? 'list' : view, id: id ?? null };
   ls.set(K.ui, ui);
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === view));
@@ -399,6 +551,8 @@ function show(view, id){
   if (view === 'edit') renderEdit(id);
   if (view === 'export') renderExport();
   if (view === 'scan') startScan();
+  if (view === 'agenda') renderAgenda(back ? agScroll : null);
+  if (view === 'event') renderEvent(id);
 }
 
 /* ---------- Liste ---------- */
@@ -565,9 +719,9 @@ async function renderFiles(){
     return `<button type="button" data-file="${f.id}"><span class="doc"></span><span class="fn">${esc(f.name)}</span></button>`;
   }).join('');
 }
-async function addFiles(fileList){
-  if (!current || !fileList || !fileList.length) return;
-  const cid = current.id, busy = $('#filesBusy');
+async function addFiles(fileList, cid = current && current.id){
+  if (!cid || !fileList || !fileList.length) return;
+  const busy = $('#filesBusy');
   busy.classList.add('on');
   let ok = 0;
   for (const file of fileList){
@@ -579,9 +733,14 @@ async function addFiles(fileList){
   }
   busy.classList.remove('on');
   if (ok){ const c = contacts.find(x => x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(ok === 1 ? 'Gespeichert.' : ok + ' Dateien gespeichert.'); }
-  renderFiles();
+  refreshFiles();
+}
+function refreshFiles(){
+  if ($('#edit').classList.contains('on')) renderFiles();
+  if ($('#event').classList.contains('on')) renderEvFiles();
 }
 ['#inCam', '#inAdd'].forEach(sel => $(sel).addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; }));
+['#evCam', '#evAdd'].forEach(sel => $(sel).addEventListener('change', e => { if (curEvent) addFiles([...e.target.files], 'ag:' + curEvent.id); e.target.value = ''; }));
 
 function fileName(c, f, n){
   const d = new Date(c.createdAt), who = (c.name || c.company || 'Kontakt').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
@@ -735,12 +894,242 @@ async function copyText(){
   markExported(); renderExport(); toast('Text kopiert. Jetzt z. B. in Claude oder eine Mail einfügen.');
 }
 
+/* ---------- Menü ---------- */
+function toggleMenu(btn){
+  const m = $('#menu');
+  if (m.classList.contains('on')) return closeMenu();
+  const r = btn.getBoundingClientRect();
+  m.style.top = Math.round(r.bottom + 6) + 'px';
+  m.querySelectorAll('[data-to]').forEach(b => {
+    const here = b.dataset.to === 'agenda' ? ['agenda','event'].includes(ui.view) : ['list','edit','export'].includes(ui.view);
+    if (here) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  m.classList.add('on');
+  btn.setAttribute('aria-expanded', 'true');
+  m.querySelector('button').focus({ preventScroll:true });
+}
+function closeMenu(){
+  $('#menu').classList.remove('on');
+  document.querySelectorAll('[data-act="menu"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+
+/* ---------- Schutz: Agenda liegt nur verschlüsselt auf dem Server (AES-256-GCM, Schlüssel aus dem Passwort) ---------- */
+const BUNDLE = 'agenda.enc.json';
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const KeyDB = {   // merkt sich den (nicht auslesbaren) Schlüssel, damit Karl nicht jedes Mal tippen muss
+  open(){ return new Promise((res, rej) => { const r = indexedDB.open('davos.lock', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async run(mode, fn){ const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('k', mode), r = fn(t.objectStore('k')); t.oncomplete = () => res(r && r.result); t.onerror = t.onabort = () => rej(t.error); }); },
+  get(){ return this.run('readonly', s => s.get('key')); },
+  set(v){ return this.run('readwrite', s => s.put(v, 'key')); },
+  clear(){ return this.run('readwrite', s => s.delete('key')); }
+};
+async function fetchBundle(){
+  try { const r = await fetch(BUNDLE, { cache:'no-store' }); if (!r.ok) return null; const b = await r.json(); return b && b.ct ? b : null; }
+  catch(e){ return null; }
+}
+async function deriveKey(pw, b){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt:fromB64(b.salt), iterations:b.iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+}
+async function openBundle(key, b){
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:fromB64(b.iv) }, key, fromB64(b.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function boot(){
+  if (window.DAVOS_DEMO_AGENDA){ setAgenda(window.DAVOS_DEMO_AGENDA); return enter(); }   // nur in vorschau.html
+  if (!window.crypto || !crypto.subtle){ showLock('Bitte die App über die sichere Adresse (https) öffnen.'); return; }
+  const [bundle, saved] = await Promise.all([fetchBundle(), KeyDB.get().catch(() => null)]);
+  if (saved && saved.key){
+    if (!bundle) return enter();   // schon einmal entsperrt, Agenda gerade nicht erreichbar
+    if (saved.salt === bundle.salt){
+      try { setAgenda(await openBundle(saved.key, bundle)); return enter(); } catch(e){}
+    }
+    await KeyDB.clear().catch(() => {});   // Passwort wurde geändert: neu fragen
+  }
+  showLock();
+}
+function showLock(msg){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'lock'));
+  closeMenu();
+  $('#pwErr').textContent = msg || '';
+  window.scrollTo(0, 0);
+}
+async function lockApp(){
+  await KeyDB.clear().catch(() => {});
+  agenda = null; curEvent = null;
+  showLock();
+}
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('#pw').value, go = $('#pwGo'), err = $('#pwErr');
+  if (!pw) { err.textContent = 'Bitte das Passwort eingeben.'; $('#pw').focus(); return; }
+  go.disabled = true; go.textContent = 'Wird geprüft …'; err.textContent = '';
+  try {
+    const bundle = await fetchBundle();
+    if (!bundle){ err.textContent = 'Die Agenda ist gerade nicht erreichbar. Bitte einmal mit Netz öffnen und nochmal versuchen.'; return; }
+    let key;
+    try { key = await deriveKey(pw, bundle); setAgenda(await openBundle(key, bundle)); }
+    catch(x){ err.textContent = 'Das Passwort passt nicht. Bitte noch einmal eingeben, auf Groß- und Kleinschreibung achten.'; $('#pw').select(); return; }
+    if ($('#pwKeep').checked) await KeyDB.set({ key, salt:bundle.salt }).catch(() => {});
+    $('#pw').blur();
+    enter();
+  } finally { go.disabled = false; go.textContent = 'Entsperren'; }
+});
+
+/* ---------- Agenda ---------- */
+let agenda = null, curEvent = null, agScroll = 0;
+const TYP = { event:'Event', bahn:'Bahn', termin:'Termin', hotel:'Hotel', flug:'Flug' };
+function setAgenda(data){
+  const list = (data.termine || []).map((t, i) => ({
+    ...t, id:String(t.id || 't' + i), typ:TYP[t.typ] ? t.typ : 'event',
+    qr:[].concat(t.qr || []).map(q => typeof q === 'string' ? { bild:q } : q).filter(q => q && q.bild),
+    strecke:[].concat(t.strecke || []), links:[].concat(t.links || []), dateien:[].concat(t.dateien || [])
+  })).filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t.datum || ''));
+  list.sort((a, b) => (a.datum + (a.von || '00:00')).localeCompare(b.datum + (b.von || '00:00')));
+  agenda = { person:data.person || '', titel:data.titel || '', hinweis:data.hinweis || '', stand:data.stand || '', termine:list };
+}
+const at = (datum, hm) => { const [y, m, d] = datum.split('-').map(Number), [h, mi] = (hm || '00:00').split(':').map(Number); return new Date(y, m - 1, d, h || 0, mi || 0); };
+const startOf = t => at(t.datum, t.von || '00:00');
+const endOf = t => at(t.datum, t.bis || (t.von ? t.von : '23:59'));
+const dayName = iso => at(iso).toLocaleDateString('de-CH', { weekday:'long' });
+const dayDate = iso => at(iso).toLocaleDateString('de-CH', { day:'numeric', month:'long' });
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+function evTitle(t){
+  if (t.titel) return t.titel;
+  if (t.typ === 'bahn' && t.strecke.length) return t.strecke[0].von + ' → ' + t.strecke[t.strecke.length - 1].nach;
+  return TYP[t.typ];
+}
+function evLine(t){
+  if (t.typ === 'bahn' && t.strecke.length){
+    const s = t.strecke[0], via = t.strecke.slice(0, -1).map(x => x.nach);
+    return [s.zug, s.gleisAb ? 'Gleis ' + s.gleisAb : '', via.length ? 'Umstieg ' + via.join(', ') : 'direkt'].filter(Boolean).join(' · ');
+  }
+  return t.ort || '';
+}
+function renderAgenda(restore){
+  $('#agWho').textContent = agenda && agenda.person ? agenda.person : '';
+  const box = $('#agItems');
+  if (!agenda){
+    $('#agSub').textContent = '';
+    box.innerHTML = `<div class="empty-state"><h2>Agenda nicht geladen</h2><p>Die Agenda ist gerade nicht erreichbar. Einmal mit Netz öffnen, danach geht es auch offline.</p></div>`;
+    return;
+  }
+  $('#agSub').textContent = [agenda.titel, agenda.stand ? 'Stand ' + agenda.stand : ''].filter(Boolean).join(' · ');
+  if (!agenda.termine.length){
+    box.innerHTML = `<div class="empty-state"><h2>Noch keine Termine</h2><p>Sobald die Agenda befüllt ist, steht hier alles nach Tagen sortiert.</p></div>`;
+    return;
+  }
+  const now = new Date(), today = todayISO();
+  const next = agenda.termine.find(t => endOf(t) > now);
+  const days = [];
+  agenda.termine.forEach(t => { const d = days[days.length - 1]; if (d && d.datum === t.datum) d.list.push(t); else days.push({ datum:t.datum, list:[t] }); });
+  box.innerHTML = (agenda.hinweis ? `<div class="remind on" style="margin-top:16px"><span>${esc(agenda.hinweis)}</span></div>` : '') + days.map(d => `
+    <section class="day" id="day-${d.datum}">
+      <div class="day-h"><b>${esc(dayName(d.datum))}</b><span>${esc(dayDate(d.datum))}</span>${d.datum === today ? '<span class="today">Heute</span>' : ''}</div>
+      ${d.list.map(t => cardHTML(t, now, next)).join('')}
+    </section>`).join('');
+  if (restore != null) window.scrollTo(0, restore);
+  else if (next && next !== agenda.termine[0]){
+    const el = box.querySelector(`[data-ev="${CSS.escape(next.id)}"]`);
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#agenda .top').offsetHeight - 70);
+  }
+}
+function cardHTML(t, now, next){
+  const past = endOf(t) < now, live = !past && startOf(t) <= now && t.von;
+  const time = t.von ? esc(t.von) + (t.bis ? ' – ' + esc(t.bis) : '') : 'Ganztägig';
+  const tags = [
+    live ? '<span class="tag next">Läuft gerade</span>' : t === next ? '<span class="tag next">Als Nächstes</span>' : '',
+    t.typ !== 'event' ? `<span class="tag">${TYP[t.typ]}</span>` : '',
+    t.qr.length ? `<span class="tag qr">${t.qr.length > 1 ? t.qr.length + ' QR-Codes' : 'QR-Code'}</span>` : ''
+  ].join('');
+  return `<button type="button" class="card t-${t.typ}${past ? ' past' : ''}" data-ev="${esc(t.id)}">
+    <span class="time"><b>${time}</b>${t.einlass ? `<span>Einlass ab ${esc(t.einlass)}</span>` : ''}</span>
+    <span class="ttl">${esc(evTitle(t))}</span>
+    ${evLine(t) ? `<span class="loc">${esc(evLine(t))}</span>` : ''}
+    ${t.adresse ? `<span class="addr">${esc(String(t.adresse).replace(/\n/g, ', '))}</span>` : ''}
+    ${tags ? `<span class="tags">${tags}</span>` : ''}
+  </button>`;
+}
+function renderEvent(id){
+  curEvent = agenda && agenda.termine.find(t => t.id === id);
+  if (!curEvent){ show('agenda'); return; }
+  const t = curEvent, bahn = t.typ === 'bahn';
+  const times = [[bahn ? 'Abfahrt' : 'Beginn', t.von], [bahn ? 'Ankunft' : 'Ende', t.bis], ['Einlass', t.einlass]].filter(x => x[1]);
+  const infos = Array.isArray(t.infos) ? t.infos.map(x => [x.label, x.text]) : Object.entries(t.infos || {});
+  const mapQ = [t.ort, String(t.adresse || '').replace(/\n/g, ', ')].filter(Boolean).join(', ');
+  const legs = t.strecke.map((s, i) => {
+    const prev = t.strecke[i - 1];
+    return (prev && prev.an && s.ab ? `<div class="leg-change">Umstieg ${Math.max(0, (at(t.datum, s.ab) - at(t.datum, prev.an)) / 60000)} Min.</div>` : '') + `
+      <div class="leg"><span class="lt">${esc(s.ab || '')}</span> <span class="lp">${esc(s.von || '')}</span>${s.gleisAb ? `<div class="lm">Gleis ${esc(s.gleisAb)}</div>` : ''}</div>
+      ${s.zug ? `<div class="leg-train">${esc(s.zug)}${s.richtung ? ' Richtung ' + esc(s.richtung) : ''}</div>` : ''}
+      <div class="leg"><span class="lt">${esc(s.an || '')}</span> <span class="lp">${esc(s.nach || '')}</span>${s.gleisAn ? `<div class="lm">Gleis ${esc(s.gleisAn)}</div>` : ''}</div>`;
+  }).join('');
+  $('#evMain').innerHTML = `
+    <span class="eyebrow">${esc([TYP[t.typ], t.veranstalter].filter(Boolean).join(' · '))}</span>
+    <div class="when">${esc(dayName(t.datum) + ', ' + dayDate(t.datum))}</div>
+    <h2>${esc(evTitle(t))}</h2>
+    ${times.length ? `<div class="ev-times">${times.map(([l, v]) => `<div><small>${l}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+    ${t.qr.map((q, i) => `<button type="button" class="qr-box" data-qr="${i}" aria-label="QR-Code groß anzeigen">
+        <img src="${esc(q.bild)}" alt="">
+        <span class="cap">${esc(q.titel || 'QR-Code für den Einlass')}</span>
+        <span class="hint">${esc(q.hinweis || 'Antippen für Vollbild')}</span></button>`).join('')}
+    ${legs ? `<div class="sec"><span class="lbl">Verbindung</span><div class="legs">${legs}</div></div>` : ''}
+    ${t.ort || t.adresse ? `<div class="sec"><span class="lbl">Ort</span>
+      <div class="addr-block">${t.ort ? `<b>${esc(t.ort)}</b>` : ''}${esc(t.adresse || '')}</div>
+      <button type="button" class="btn btn-ghost btn-wide" data-act="maps" data-url="${esc('https://maps.apple.com/?q=' + encodeURIComponent(mapQ))}">In Karten öffnen</button></div>` : ''}
+    ${infos.length ? `<div class="sec"><span class="lbl">Infos</span><dl class="kv">${infos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>` : ''}
+    ${t.notiz ? `<div class="sec"><span class="lbl">Notiz</span><div class="ev-note">${esc(t.notiz)}</div></div>` : ''}
+    ${t.dateien.length ? `<div class="sec"><span class="lbl">Dokumente</span><div class="stack">${t.dateien.map((f, i) => `<button type="button" class="btn btn-ghost btn-wide" data-evfile="${i}">${esc(f.titel || 'Dokument öffnen')}</button>`).join('')}</div></div>` : ''}
+    ${t.links.length ? `<div class="sec"><span class="lbl">Links</span><div class="stack">${t.links.map(l => `<a class="btn btn-ghost btn-wide" href="${esc(/^https?:\/\//i.test(l.url) ? l.url : '#')}" target="_blank" rel="noopener">${esc(l.titel || l.url)}</a>`).join('')}</div></div>` : ''}
+  `;
+  renderEvFiles();
+}
+async function renderEvFiles(){
+  if (!curEvent) return;
+  const cid = 'ag:' + curEvent.id;
+  let list = [];
+  try { list = await FDB.byContact(cid); } catch(e){}
+  if (!curEvent || 'ag:' + curEvent.id !== cid) return;
+  thumbUrls.forEach(u => URL.revokeObjectURL(u)); thumbUrls = [];
+  list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  $('#evEmpty').style.display = list.length ? 'none' : '';
+  $('#evThumbs').innerHTML = list.map(f => {
+    if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); thumbUrls.push(u); return `<button type="button" data-file="${f.id}" aria-label="${esc(f.name)}"><img src="${u}" alt=""></button>`; }
+    return `<button type="button" data-file="${f.id}"><span class="doc"></span><span class="fn">${esc(f.name)}</span></button>`;
+  }).join('');
+}
+function openQR(i){
+  const q = curEvent && curEvent.qr[i]; if (!q) return;
+  $('#qrImg').src = q.bild;
+  $('#qrCap').textContent = q.titel || evTitle(curEvent);
+  $('#qrfull').classList.add('on');
+}
+async function openEvFile(i){
+  const f = curEvent && curEvent.dateien[i]; if (!f || !f.datei) return;
+  try {
+    const blob = await (await fetch(f.datei)).blob();
+    const ext = (blob.type.split('/')[1] || 'bin').replace('jpeg', 'jpg').replace(/\+.*/, '');
+    const name = (f.titel || 'Dokument').replace(/[^\wäöüÄÖÜß -]+/g, '').trim().replace(/\s+/g, '-') + '.' + ext;
+    shareFiles([new File([blob], name, { type:blob.type })], f.titel || name);
+  } catch(e){ toast('Das Dokument lässt sich gerade nicht öffnen.'); }
+}
+
 /* ---------- Aktionen ---------- */
 document.addEventListener('click', e => {
+  if ($('#menu').classList.contains('on') && !e.target.closest('#menu') && !e.target.closest('[data-act="menu"]')){ closeMenu(); return; }
   const o = e.target.closest('[data-open]'); if (o) return show('edit', o.dataset.open);
+  const ev = e.target.closest('[data-ev]'); if (ev) return show('event', ev.dataset.ev);
+  const qb = e.target.closest('[data-qr]'); if (qb) return openQR(+qb.dataset.qr);
+  const ef = e.target.closest('[data-evfile]'); if (ef) return openEvFile(+ef.dataset.evfile);
   const fb = e.target.closest('[data-file]'); if (fb) return openViewer(fb.dataset.file);
   const a = e.target.closest('[data-act]'); if (!a) return;
   switch (a.dataset.act){
+    case 'menu': toggleMenu(a); break;
+    case 'go': show(a.dataset.to); break;
+    case 'agenda': show('agenda'); break;
+    case 'lock': lockApp(); break;
+    case 'qrclose': $('#qrfull').classList.remove('on'); break;
+    case 'maps': window.open(a.dataset.url, '_blank'); break;
     case 'new': show('scan'); break;
     case 'cancelScan': show('list'); break;
     case 'manual': { const c = createContact({}); show('edit', c.id); setTimeout(()=>$('#f-note').focus(), 50); break; }
@@ -753,7 +1142,7 @@ document.addEventListener('click', e => {
     case 'vshare': if (viewing){ const c = contacts.find(x => x.id === viewing.cid) || {}; shareFiles([new File([viewing.blob], c.createdAt ? fileName(c, viewing, 1) : viewing.name, { type:viewing.type })], viewing.name); } break;
     case 'vdelete':
       if (viewing && confirm('Diesen Anhang endgültig löschen?')){
-        FDB.del(viewing.id).then(() => { closeViewer(); renderFiles(); toast('Anhang gelöscht.'); });
+        FDB.del(viewing.id).then(() => { closeViewer(); refreshFiles(); toast('Anhang gelöscht.'); });
       }
       break;
     case 'delete': {
@@ -768,14 +1157,25 @@ document.addEventListener('click', e => {
   }
 });
 $('#q').addEventListener('input', renderList);
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeMenu(); $('#qrfull').classList.remove('on'); } });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden'){ clearTimeout(saveT); save(); if ($('#scan').classList.contains('on')) stopScan(); }
   else if ($('#scan').classList.contains('on') && !stream) startScan();
   else if ($('#list').classList.contains('on')) renderRemind();
 });
 
-/* ---------- Start: zurück dorthin, wo Karl war (z. B. nach LinkedIn) ---------- */
-show(ui.view === 'edit' && contacts.some(c => c.id === ui.id) ? 'edit' : ui.view === 'export' ? 'export' : 'list', ui.id);
+/* ---------- Start: erst entsperren, dann zurück dorthin, wo Karl war (z. B. nach LinkedIn) ---------- */
+function enter(){
+  $('#lock').classList.remove('on');
+  $('#pw').value = '';
+  const v = ui.view, id = ui.id;
+  if (v === 'edit' && contacts.some(c => c.id === id)) show('edit', id);
+  else if (v === 'event' && agenda && agenda.termine.some(t => t.id === id)) show('event', id);
+  else if (v === 'agenda' || v === 'event') show('agenda');
+  else if (v === 'export') show('export');
+  else show('list');
+}
+boot();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:'){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
