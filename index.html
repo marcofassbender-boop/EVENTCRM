@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Davos Kontakte</title>
+<meta name="description" content="Networking-Mini-CRM für das Weltwirtschaftsforum in Davos">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Davos">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --navy:#052599; --blue:#126AF8; --cyan:#00CCFF; --green:#69EE71;
+  --night:#160123; --ice:#DDF3FB; --white:#FFFFFF;
+  --line:rgba(5,37,153,.18); --muted:rgba(22,1,35,.58);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--white)}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:var(--night);font-size:17px;line-height:1.45;font-weight:500;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+  overscroll-behavior-y:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;font-size:17px;color:var(--night)}
+.view{display:none;min-height:100%;flex-direction:column}
+.view.on{display:flex}
+.wrap{padding:0 20px}
+
+/* ---------- Kopf ---------- */
+.top{padding:calc(var(--st) + 18px) 20px 14px;border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shapes{display:flex;gap:7px;align-items:center}
+.shapes i{display:block;width:12px;height:12px}
+.s-c{background:var(--blue);border-radius:50%}
+.s-q{background:var(--navy)}
+.s-t{width:0!important;height:0!important;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--green)}
+.s-b{width:4px!important;height:15px!important;background:var(--night);transform:rotate(20deg)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:38px;font-weight:800;line-height:.95;letter-spacing:-.035em;color:var(--navy);margin-top:12px}
+h1 .n{font-weight:500;color:var(--blue)}
+.search{margin-top:14px;width:100%;height:46px;border:1px solid var(--line);border-radius:0;padding:0 14px;background:var(--white);-webkit-appearance:none}
+.search:focus{outline:2px solid var(--blue);outline-offset:-2px}
+
+/* ---------- Export-Hinweis ---------- */
+.remind{display:none;margin:14px 20px 0;padding:12px 14px;background:var(--ice);border-left:4px solid var(--navy);font-size:15px;line-height:1.35;align-items:center;gap:12px;justify-content:space-between}
+.remind.on{display:flex}
+.remind.late{background:var(--green);border-left-color:var(--night)}
+.remind b{font-weight:800;color:var(--navy)}
+.remind button{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;color:var(--navy);padding:8px 0 8px 8px}
+
+/* ---------- Liste ---------- */
+.list{list-style:none;padding:6px 0 calc(var(--sb) + 150px)}
+.item{display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:flex-start;width:100%;text-align:left}
+.item:active{background:var(--ice)}
+.prio{flex:0 0 auto;width:12px;height:12px;margin-top:7px}
+.p-hoch{background:var(--green);outline:1px solid var(--night)}
+.p-mittel{background:var(--blue)}
+.p-niedrig{background:transparent;outline:1px solid var(--navy);outline-offset:-1px}
+.item .t{flex:1;min-width:0}
+.item .nm{font-weight:800;color:var(--navy);font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.item .nm.empty{color:var(--muted);font-weight:600;font-style:italic}
+.item .sub{color:var(--night);font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .meta{color:var(--muted);font-size:13px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.item .note{color:var(--muted);font-size:14px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty-state{padding:56px 20px 0;max-width:420px}
+.empty-state svg{display:block;margin-bottom:22px}
+.empty-state h2{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.1}
+.empty-state p{margin-top:10px;color:var(--muted)}
+
+/* ---------- Untere Leiste ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(var(--sb) + 14px);background:var(--white);border-top:1px solid var(--line);display:flex;gap:10px;z-index:6}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 20px;font-weight:800;font-size:18px;letter-spacing:-.01em;border-radius:0;text-decoration:none;transition:background .15s var(--ease),color .15s var(--ease)}
+.btn-primary{background:var(--navy);color:var(--white);flex:1}
+.btn-primary:active{background:var(--green);color:var(--navy)}
+.btn-ghost{border:1px solid var(--navy);color:var(--navy);background:var(--white)}
+.btn-ghost:active{background:var(--ice)}
+.btn-wide{width:100%}
+.plus{font-size:28px;font-weight:500;line-height:1;margin-top:-3px}
+
+/* ---------- Scanner ---------- */
+#scan{background:var(--night);color:var(--white);position:fixed;inset:0;z-index:20}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--st) + 18px) 20px calc(var(--sb) + 18px)}
+.scan-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.scan-head .eyebrow{color:var(--cyan)}
+.scan-x{min-height:48px;padding:0 16px;font-weight:700;color:var(--white);border:1px solid rgba(255,255,255,.6)}
+.frame{position:absolute;left:50%;top:46%;width:min(72vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(22,1,35,.55)}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.5)}
+.frame i{position:absolute;width:28px;height:28px;border-color:var(--green);border-style:solid;border-width:0}
+.frame i:nth-child(1){left:-2px;top:-2px;border-left-width:4px;border-top-width:4px}
+.frame i:nth-child(2){right:-2px;top:-2px;border-right-width:4px;border-top-width:4px}
+.frame i:nth-child(3){left:-2px;bottom:-2px;border-left-width:4px;border-bottom-width:4px}
+.frame i:nth-child(4){right:-2px;bottom:-2px;border-right-width:4px;border-bottom-width:4px}
+.frame .bar{position:absolute;left:8%;right:8%;height:2px;background:var(--cyan);top:50%;animation:sweep 1.6s steps(8) infinite}
+@keyframes sweep{0%{top:10%}50%{top:88%}100%{top:10%}}
+.scan-msg{position:relative;font-size:16px;line-height:1.4;max-width:340px}
+.scan-msg b{font-weight:800}
+.scan-foot{position:relative;display:flex;flex-direction:column;gap:10px}
+.scan-foot .btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.7)}
+.scan-err{display:none;position:relative;background:var(--white);color:var(--night);padding:16px;font-size:15px}
+.scan-err.on{display:block}
+.scan-err b{color:var(--navy);font-weight:800}
+
+/* ---------- Bearbeiten ---------- */
+.edit-top{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line);padding:calc(var(--st) + 8px) 12px 8px;display:flex;justify-content:space-between;align-items:center}
+.edit-top button{min-height:48px;padding:0 10px;font-weight:700;color:var(--navy)}
+.edit-top .done{background:var(--navy);color:var(--white);padding:0 20px}
+.saved{font-size:13px;color:var(--muted);transition:opacity .3s}
+.edit-body{padding:18px 20px calc(var(--sb) + 40px)}
+.edit-body .when{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.edit-body h2{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--navy);margin:6px 0 18px;word-break:break-word}
+.edit-body h2.empty{color:rgba(5,37,153,.35)}
+.li-btn{margin-bottom:8px}
+.li-btn .in{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--white);color:var(--navy);font-weight:800;font-size:15px}
+.li-url{font-size:13px;color:var(--muted);word-break:break-all;margin-bottom:22px}
+.rule{height:1px;background:var(--navy);margin:24px 0 18px;opacity:.9}
+.field{margin-bottom:18px}
+.field label,.lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:7px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:var(--white);-webkit-appearance:none;line-height:1.4}
+.field textarea{min-height:150px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:-2px;border-color:transparent}
+.tip{display:flex;gap:12px;background:var(--ice);padding:12px 14px;font-size:14px;line-height:1.4;margin-bottom:8px}
+.tip i{flex:0 0 auto;width:10px;height:10px;background:var(--green);border-radius:50%;margin-top:5px;outline:1px solid var(--night)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--navy);margin-bottom:22px}
+.seg button{min-height:52px;font-weight:700;color:var(--navy);border-right:1px solid var(--navy)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.seg button[data-p="hoch"][aria-pressed="true"]{background:var(--green);color:var(--navy)}
+.del{margin-top:28px;color:#b00020;font-weight:700;min-height:52px;width:100%;border:1px solid rgba(176,0,32,.35)}
+
+/* ---------- Export ---------- */
+.sheet-body{padding:18px 20px calc(var(--sb) + 40px)}
+.sheet-body h2{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--navy);margin-bottom:10px}
+.sheet-body p.lead{color:var(--muted);margin-bottom:20px}
+.stack{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.preview{width:100%;min-height:220px;border:1px solid var(--line);border-radius:0;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.45;background:var(--white);-webkit-appearance:none}
+.small{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:20px;right:20px;bottom:calc(var(--sb) + 100px);background:var(--night);color:var(--white);padding:14px 16px;font-weight:600;font-size:15px;z-index:30;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= Liste ================= -->
+<section class="view" id="list">
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
+      <span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span>
+    </div>
+    <h1>Kontakte <span class="n" id="count"></span></h1>
+    <input class="search" id="q" type="search" placeholder="Suchen" aria-label="Kontakte durchsuchen" autocomplete="off" autocorrect="off">
+  </header>
+  <div class="remind" id="remind">
+    <span id="remindText"></span>
+    <button type="button" data-act="export">Exportieren</button>
+  </div>
+  <ul class="list" id="items"></ul>
+  <div class="dock">
+    <button class="btn btn-primary" type="button" data-act="new"><span class="plus">+</span> Neuer Kontakt</button>
+    <button class="btn btn-ghost" type="button" data-act="export" aria-label="Exportieren">Export</button>
+  </div>
+</section>
+
+<!-- ================= Scanner ================= -->
+<section class="view" id="scan">
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="canvas" hidden></canvas>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="bar"></span></div>
+  <div class="scan-ui">
+    <div class="scan-head">
+      <span class="eyebrow">QR-Code scannen</span>
+      <button class="scan-x" type="button" data-act="cancelScan">Abbrechen</button>
+    </div>
+    <div class="scan-foot">
+      <p class="scan-msg" id="scanMsg">Halte den <b>LinkedIn-QR-Code</b> deines Gegenübers in den Rahmen.</p>
+      <div class="scan-err" id="scanErr"></div>
+      <button class="btn btn-ghost btn-wide" type="button" data-act="manual">Ohne QR-Code anlegen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Bearbeiten ================= -->
+<section class="view" id="edit">
+  <div class="edit-top">
+    <button type="button" data-act="back">‹ Liste</button>
+    <span class="saved" id="saved">Gespeichert</span>
+    <button type="button" class="done" data-act="back">Fertig</button>
+  </div>
+  <div class="edit-body">
+    <div class="when" id="eWhen"></div>
+    <h2 id="eTitle"></h2>
+
+    <div id="liBox">
+      <a class="btn btn-primary btn-wide li-btn" id="liOpen" href="#" rel="noopener"><span class="in">in</span> In LinkedIn vernetzen</a>
+      <div class="li-url" id="liUrl"></div>
+    </div>
+
+    <span class="lbl">Priorität</span>
+    <div class="seg" role="group" aria-label="Priorität">
+      <button type="button" data-p="hoch">Hoch</button>
+      <button type="button" data-p="mittel">Mittel</button>
+      <button type="button" data-p="niedrig">Niedrig</button>
+    </div>
+
+    <div class="field">
+      <label for="f-note">Gesprächsnotiz</label>
+      <div class="tip"><i></i><span>Ins Feld tippen, dann das <b>Mikrofon</b> der Tastatur. Sag <b>Name und Firma</b> gleich am Anfang mit, der LinkedIn-Link enthält den Namen nicht immer.</span></div>
+      <textarea id="f-note" data-f="note" autocapitalize="sentences"></textarea>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="field"><label for="f-name">Name</label><input id="f-name" data-f="name" autocomplete="off" autocapitalize="words"></div>
+    <div class="field"><label for="f-company">Firma</label><input id="f-company" data-f="company" autocomplete="off" autocapitalize="words"></div>
+    <div class="field"><label for="f-role">Rolle</label><input id="f-role" data-f="role" autocomplete="off"></div>
+    <div class="field"><label for="f-place">Ort / Anlass</label><input id="f-place" data-f="place" autocomplete="off"></div>
+    <div class="field"><label for="f-followup">Follow-up</label><textarea id="f-followup" data-f="followup" style="min-height:90px"></textarea></div>
+    <div class="field"><label for="f-linkedin">LinkedIn-Link</label><input id="f-linkedin" data-f="linkedin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+
+    <button type="button" class="del" data-act="delete">Kontakt löschen</button>
+  </div>
+</section>
+
+<!-- ================= Export ================= -->
+<section class="view" id="export">
+  <div class="edit-top">
+    <button type="button" data-act="back">‹ Liste</button>
+    <span></span><span style="width:60px"></span>
+  </div>
+  <div class="sheet-body">
+    <h2>Export</h2>
+    <p class="lead" id="exLead"></p>
+    <div class="stack">
+      <button class="btn btn-primary btn-wide" type="button" data-act="csv">CSV sichern oder senden</button>
+      <button class="btn btn-ghost btn-wide" type="button" data-act="copy">Als Text kopieren</button>
+    </div>
+    <span class="lbl">Vorschau Text</span>
+    <textarea class="preview" id="exText" readonly></textarea>
+    <p class="small">Die Daten liegen nur auf diesem iPhone. Bitte jeden Abend exportieren, zum Beispiel per Mail an dich selbst oder in die Dateien-App.</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="jsQR.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ---------- Speicher ---------- */
+const K = { contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
+const ls = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ toast('Speichern fehlgeschlagen. Bitte sofort exportieren.'); return false; } }
+};
+let contacts = ls.get(K.contacts, []);
+const save = () => ls.set(K.contacts, contacts);
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+/* ---------- Helfer ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, '0');
+const fmtShort = iso => { const d = new Date(iso); return d.toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit'}) + ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const fmtLong = iso => { const d = new Date(iso); return d.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'}) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' Uhr'; };
+const fmtExport = iso => { const d = new Date(iso); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), 2600); }
+
+/* ---------- Ansichten ---------- */
+let ui = ls.get(K.ui, { view:'list', id:null });
+function show(view, id){
+  if (view !== 'scan') stopScan();
+  ui = { view: view === 'scan' ? 'list' : view, id: id ?? null };
+  ls.set(K.ui, ui);
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === view));
+  window.scrollTo(0, 0);
+  if (view === 'list') renderList();
+  if (view === 'edit') renderEdit(id);
+  if (view === 'export') renderExport();
+  if (view === 'scan') startScan();
+}
+
+/* ---------- Liste ---------- */
+function renderList(){
+  const q = $('#q').value.trim().toLowerCase();
+  const sorted = [...contacts].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+  const rows = q ? sorted.filter(c => [c.name,c.company,c.role,c.place,c.note,c.followup,c.linkedin].join(' ').toLowerCase().includes(q)) : sorted;
+  $('#count').textContent = contacts.length ? contacts.length : '';
+  const ul = $('#items');
+  if (!contacts.length){
+    ul.innerHTML = `<li class="empty-state">
+      <svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><circle cx="18" cy="20" r="16" fill="#126AF8"/><rect x="40" y="6" width="28" height="28" fill="#052599"/><path d="M76 34 L88 6 L96 34Z" fill="#69EE71"/></svg>
+      <h2>Noch keine Kontakte</h2>
+      <p>Tippe unten auf „Neuer Kontakt“ und scanne den LinkedIn-QR-Code deines Gegenübers.</p></li>`;
+  } else if (!rows.length){
+    ul.innerHTML = `<li class="empty-state"><h2>Nichts gefunden</h2><p>Kein Kontakt passt zu „${esc(q)}“.</p></li>`;
+  } else {
+    ul.innerHTML = rows.map(c => {
+      const sub = [c.company, c.role].filter(Boolean).join(' · ');
+      return `<li><button class="item" type="button" data-open="${c.id}">
+        <span class="prio p-${esc(c.priority)}" title="Priorität ${esc(c.priority)}"></span>
+        <span class="t">
+          <span class="nm${c.name ? '' : ' empty'}">${esc(c.name || 'Name fehlt noch')}</span>
+          ${sub ? `<span class="sub" style="display:block">${esc(sub)}</span>` : ''}
+          <span class="meta"><span>${esc(fmtShort(c.createdAt))}</span>${c.place ? `<span>${esc(c.place)}</span>` : ''}</span>
+          ${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}
+        </span></button></li>`;
+    }).join('');
+  }
+  renderRemind();
+}
+function unexported(){
+  const last = ls.get(K.lastExport, null);
+  return contacts.filter(c => !last || (c.updatedAt || c.createdAt) > last).length;
+}
+function renderRemind(){
+  const n = unexported(), box = $('#remind');
+  box.classList.toggle('on', n > 0);
+  const late = new Date().getHours() >= 18;
+  box.classList.toggle('late', n > 0 && late);
+  $('#remindText').innerHTML = `<b>${n} ${n === 1 ? 'Kontakt' : 'Kontakte'}</b> seit dem letzten Export neu oder geändert.${late ? ' Zeit für den Abend-Export.' : ''}`;
+}
+
+/* ---------- Kontakt anlegen ---------- */
+function parseQR(text){
+  const out = { linkedin:'', name:'', company:'', role:'' };
+  const t = (text || '').trim();
+  if (/^BEGIN:VCARD/i.test(t)){
+    const line = k => { const m = t.match(new RegExp('^' + k + '(?:;[^:\\r\\n]*)?:(.*)$', 'im')); return m ? m[1].trim() : ''; };
+    out.name = line('FN') || line('N').split(';').filter(Boolean).reverse().join(' ');
+    out.company = line('ORG').split(';')[0] || '';
+    out.role = line('TITLE');
+    const urls = [...t.matchAll(/^(?:item\d+\.)?URL(?:;[^:\r\n]*)?:(.*)$/gim)].map(m => m[1].trim());
+    out.linkedin = urls.find(u => /linkedin\./i.test(u)) || urls[0] || '';
+  } else {
+    const m = t.match(/(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/[^\s"<>]+/i);
+    out.linkedin = m ? m[0] : t;
+  }
+  if (out.linkedin && /linkedin\.com/i.test(out.linkedin)){
+    let u = out.linkedin;
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try { const x = new URL(u); x.search = ''; x.hash = ''; u = x.toString(); } catch(e){}
+    out.linkedin = u;
+    if (!out.name) out.name = nameFromSlug(u);
+  }
+  return out;
+}
+function nameFromSlug(u){
+  const m = u.match(/linkedin\.com\/in\/([^\/?#]+)/i);
+  if (!m) return '';
+  let parts = decodeURIComponent(m[1]).split('-').filter(Boolean);
+  if (parts.length > 1 && /\d/.test(parts[parts.length-1])) parts.pop();   // Kennung wie "a1b2c3"
+  if (parts.length < 2 || parts.some(p => /\d/.test(p))) return '';
+  return parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+}
+function createContact(data){
+  const now = new Date().toISOString();
+  const c = {
+    id: uid(), createdAt: now, updatedAt: now,
+    name: data.name || '', company: data.company || '', role: data.role || '',
+    linkedin: data.linkedin || '', place: ls.get(K.lastPlace, ''),
+    note: '', followup: '', priority: 'mittel'
+  };
+  contacts.push(c); save();
+  return c;
+}
+
+/* ---------- Scanner ---------- */
+let stream = null, raf = 0, busy = false;
+async function startScan(){
+  $('#scanErr').classList.remove('on');
+  $('#scanMsg').style.display = '';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    return scanError('Die Kamera ist hier nicht verfügbar. Öffne die App über die sichere Adresse (https) oder lege den Kontakt ohne QR-Code an.');
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false });
+  } catch(e){
+    return scanError('<b>Kein Kamerazugriff.</b> Erlaube die Kamera unter Einstellungen › Safari › Kamera, oder lege den Kontakt ohne QR-Code an.');
+  }
+  if (!$('#scan').classList.contains('on')){ stopScan(); return; }
+  const v = $('#video'); v.srcObject = stream;
+  try { await v.play(); } catch(e){}
+  busy = false; tick();
+}
+function scanError(html){ $('#scanMsg').style.display = 'none'; const e = $('#scanErr'); e.innerHTML = html; e.classList.add('on'); }
+function stopScan(){
+  cancelAnimationFrame(raf); raf = 0;
+  if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+  const v = $('#video'); if (v) v.srcObject = null;
+}
+let frameN = 0;
+function tick(){
+  raf = requestAnimationFrame(tick);
+  if (busy || (++frameN % 2)) return;
+  const v = $('#video');
+  if (v.readyState < 2 || !v.videoWidth) return;
+  const scale = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+  const w = Math.round(v.videoWidth * scale), h = Math.round(v.videoHeight * scale);
+  const cv = $('#canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d', { willReadFrequently:true });
+  ctx.drawImage(v, 0, 0, w, h);
+  const img = ctx.getImageData(0, 0, w, h);
+  const code = window.jsQR && jsQR(img.data, w, h, { inversionAttempts:'attemptBoth' });
+  if (code && code.data){
+    busy = true;
+    if (navigator.vibrate) navigator.vibrate(40);
+    const c = createContact(parseQR(code.data));
+    show('edit', c.id);
+    toast(c.linkedin ? 'Kontakt angelegt. Jetzt in LinkedIn vernetzen.' : 'Kontakt angelegt.');
+  }
+}
+
+/* ---------- Bearbeiten ---------- */
+let current = null, saveT;
+function renderEdit(id){
+  current = contacts.find(c => c.id === id);
+  if (!current){ show('list'); return; }
+  $('#eWhen').textContent = fmtLong(current.createdAt);
+  updateTitle();
+  document.querySelectorAll('[data-f]').forEach(el => { el.value = current[el.dataset.f] || ''; });
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === current.priority)));
+  updateLinkedIn();
+  $('#saved').style.opacity = 0;
+}
+function updateTitle(){
+  const h = $('#eTitle');
+  h.textContent = current.name || 'Neuer Kontakt';
+  h.classList.toggle('empty', !current.name);
+}
+function updateLinkedIn(){
+  const u = current.linkedin;
+  $('#liBox').style.display = u ? '' : 'none';
+  $('#liUrl').textContent = u.replace(/^https?:\/\/(www\.)?/, '');
+  $('#liOpen').href = /^https?:\/\//i.test(u) ? u : 'https://' + u;
+}
+function touch(){
+  current.updatedAt = new Date().toISOString();
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { if (save()){ const s = $('#saved'); s.style.opacity = 1; setTimeout(()=>s.style.opacity = 0, 1200); } }, 250);
+}
+document.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => {
+  if (!current) return;
+  current[el.dataset.f] = el.value;
+  if (el.dataset.f === 'name') updateTitle();
+  if (el.dataset.f === 'linkedin') updateLinkedIn();
+  if (el.dataset.f === 'place') ls.set(K.lastPlace, el.value.trim());
+  touch();
+}));
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  current.priority = b.dataset.p;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  touch();
+}));
+// LinkedIn öffnen: erst die LinkedIn-App (Profil-Links), sonst die Webseite.
+$('#liOpen').addEventListener('click', e => {
+  e.preventDefault();
+  const web = $('#liOpen').href;
+  if (!navigator.onLine) toast('Kein Netz. LinkedIn öffnet sich, sobald Verbindung da ist.');
+  const m = web.match(/linkedin\.com\/in\/([^\/?#]+)/i);
+  if (m && /iPhone|iPad|iPod/.test(navigator.userAgent)){
+    let left = false;
+    const onHide = () => { if (document.visibilityState === 'hidden') left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    location.href = 'linkedin://in/' + m[1];
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!left) window.open(web, '_blank');
+    }, 1400);
+  } else {
+    window.open(web, '_blank');
+  }
+});
+
+/* ---------- Export ---------- */
+const COLS = [
+  ['Name','name'],['Firma','company'],['Rolle','role'],['LinkedIn','linkedin'],
+  ['Datum','createdAt'],['Ort / Anlass','place'],['Gesprächsnotiz','note'],['Follow-up','followup'],['Priorität','priority']
+];
+const prioLabel = p => ({hoch:'Hoch',mittel:'Mittel',niedrig:'Niedrig'}[p] || p);
+const val = (c, k) => k === 'createdAt' ? fmtExport(c.createdAt) : k === 'priority' ? prioLabel(c.priority) : (c[k] || '');
+const ordered = () => [...contacts].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+function toCSV(){
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+  return '﻿' + [COLS.map(c => q(c[0])).join(','), ...ordered().map(c => COLS.map(([,k]) => q(val(c,k))).join(','))].join('\r\n');
+}
+function toText(){
+  const d = new Date();
+  const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${contacts.length})`;
+  return head + '\n\n' + ordered().map(c => COLS.map(([l,k]) => `${l}: ${val(c,k)}`).join('\n')).join('\n\n---\n\n');
+}
+function renderExport(){
+  const n = contacts.length, last = ls.get(K.lastExport, null);
+  $('#exLead').textContent = `${n} ${n === 1 ? 'Kontakt' : 'Kontakte'} insgesamt. ` + (last ? `Letzter Export: ${fmtLong(last)}.` : 'Noch nie exportiert.');
+  $('#exText').value = n ? toText() : '';
+}
+function markExported(){ ls.set(K.lastExport, new Date().toISOString()); }
+async function exportCSV(){
+  if (!contacts.length) return toast('Noch keine Kontakte zum Exportieren.');
+  const d = new Date();
+  const name = `davos-kontakte-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
+  const file = new File([toCSV()], name, { type:'text/csv' });
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file], title:'Davos-Kontakte' }); markExported(); renderExport(); toast('CSV exportiert.'); }
+    catch(e){ if (e.name !== 'AbortError') downloadFile(file); }
+  } else downloadFile(file);
+}
+function downloadFile(file){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  markExported(); renderExport(); toast('CSV gespeichert.');
+}
+async function copyText(){
+  if (!contacts.length) return toast('Noch keine Kontakte zum Exportieren.');
+  const txt = toText();
+  try { await navigator.clipboard.writeText(txt); }
+  catch(e){ const ta = $('#exText'); ta.value = txt; ta.removeAttribute('readonly'); ta.select(); ta.setSelectionRange(0, txt.length); document.execCommand('copy'); ta.setAttribute('readonly',''); }
+  markExported(); renderExport(); toast('Text kopiert. Jetzt z. B. in Claude oder eine Mail einfügen.');
+}
+
+/* ---------- Aktionen ---------- */
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) return show('edit', o.dataset.open);
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  switch (a.dataset.act){
+    case 'new': show('scan'); break;
+    case 'cancelScan': show('list'); break;
+    case 'manual': { const c = createContact({}); show('edit', c.id); setTimeout(()=>$('#f-note').focus(), 50); break; }
+    case 'back': clearTimeout(saveT); save(); show('list'); break;
+    case 'export': show('export'); break;
+    case 'csv': exportCSV(); break;
+    case 'copy': copyText(); break;
+    case 'delete': {
+      const label = current.name || 'diesen Kontakt ohne Namen';
+      if (confirm(`„${label}“ endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
+        contacts = contacts.filter(c => c.id !== current.id); save(); current = null; show('list'); toast('Kontakt gelöscht.');
+      }
+      break;
+    }
+  }
+});
+$('#q').addEventListener('input', renderList);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden'){ clearTimeout(saveT); save(); if ($('#scan').classList.contains('on')) stopScan(); }
+  else if ($('#scan').classList.contains('on') && !stream) startScan();
+  else if ($('#list').classList.contains('on')) renderRemind();
+});
+
+/* ---------- Start: zurück dorthin, wo Karl war (z. B. nach LinkedIn) ---------- */
+show(ui.view === 'edit' && contacts.some(c => c.id === ui.id) ? 'edit' : ui.view === 'export' ? 'export' : 'list', ui.id);
+
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>
