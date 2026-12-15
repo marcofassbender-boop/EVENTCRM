@@ -164,6 +164,16 @@ h1 .n{font-weight:500;color:var(--blue)}
 .badge-img img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .badge-hint{display:none;font-size:14px;line-height:1.4;color:var(--muted);margin-bottom:18px}
 .badge-hint.on{display:block}
+.badge-ai{display:none;align-items:center;gap:12px;justify-content:space-between;margin:0 0 18px;padding:12px 14px;background:var(--ice);font-size:15px;line-height:1.35}
+.badge-ai.on{display:flex}
+.badge-ai.err{border-left:4px solid var(--navy)}
+.badge-ai button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:15px}
+.badge-ai .spin{flex:0 0 auto;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.badge-ai .spin{animation:none}}
+.ki-key{width:100%;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:var(--white);-webkit-appearance:none;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.ki-state{font-size:15px;font-weight:700;color:var(--navy);margin:-6px 0 18px}
+.sheet-body .small a{color:var(--navy)}
 .viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
 .viewer.on{display:flex}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
@@ -398,6 +408,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 
     <label class="badge-btn" id="badgeBtn">Badge oder Visitenkarte fotografieren<input type="file" class="badge-in" accept="image/*" capture="environment"></label>
     <figure class="badge-img" id="badgeImg"></figure>
+    <div class="badge-ai" id="badgeAi" role="status"></div>
     <p class="badge-hint" id="badgeHint">Im Foto auf den Namen <b>tippen und halten</b>, „Kopieren“ wählen und unten ins Feld einfügen. Firma und Rolle genauso.</p>
 
     <div class="field"><label for="f-name">Name</label><input id="f-name" data-f="name" autocomplete="off" autocapitalize="words"></div>
@@ -408,6 +419,29 @@ h1 .n{font-weight:500;color:var(--blue)}
     <div class="field"><label for="f-linkedin">LinkedIn-Link</label><input id="f-linkedin" data-f="linkedin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 
     <button type="button" class="del" data-act="delete">Kontakt löschen</button>
+  </div>
+</section>
+
+<!-- ================= KI-Erkennung ================= -->
+<section class="view" id="ki">
+  <div class="edit-top">
+    <button type="button" data-act="back">‹ Liste</button>
+    <span></span><span style="width:60px"></span>
+  </div>
+  <div class="sheet-body">
+    <h2>Badge-Erkennung</h2>
+    <p class="lead">Claude liest Name, Firma und Rolle aus dem Foto von Badge oder Visitenkarte und trägt sie in die leeren Felder ein. Dafür braucht die App einmal einen API-Schlüssel von Anthropic.</p>
+    <p class="ki-state" id="kiState"></p>
+    <div class="field">
+      <label for="kiKey">API-Schlüssel</label>
+      <input id="kiKey" class="ki-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-…">
+    </div>
+    <div class="stack">
+      <button class="btn btn-primary btn-wide" type="button" data-act="kisave">Schlüssel speichern</button>
+      <button class="btn btn-ghost btn-wide" type="button" data-act="kidel">Schlüssel entfernen</button>
+    </div>
+    <p class="small" style="margin-top:18px">Den Schlüssel gibt es unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> (eigenes Konto mit Guthaben). Er bleibt nur auf diesem iPhone und steht nicht im Quelltext. Ein Foto kostet weniger als einen Cent.</p>
+    <p class="small">Nur das Badge-Foto geht zur Erkennung an Anthropic, keine Notizen und keine anderen Kontakte. Ohne Netz oder ohne Schlüssel bleibt alles wie bisher: Name im Foto antippen und halten, kopieren, einfügen.</p>
   </div>
 </section>
 
@@ -451,6 +485,7 @@ h1 .n{font-weight:500;color:var(--blue)}
   <button type="button" role="menuitem" data-act="go" data-to="list"><i class="mi s-c"></i>Kontakte</button>
   <button type="button" role="menuitem" data-act="go" data-to="agenda"><i class="mi s-q"></i>Agenda</button>
   <div class="sep"></div>
+  <button type="button" role="menuitem" data-act="go" data-to="ki"><i class="mi s-t"></i>Badge-Erkennung</button>
   <button type="button" role="menuitem" class="m-lock" data-act="lock">Sperren</button>
 </div>
 
@@ -478,7 +513,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 'use strict';
 
 /* ---------- Speicher ---------- */
-const K = { contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
+const K = { kiKey:'davos.kiKey', contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
 const ls = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ setTimeout(() => toast('Speichern fehlgeschlagen. Bitte sofort exportieren.'), 0); return false; } }
@@ -567,6 +602,7 @@ function show(view, id){
   if (view === 'list') renderList();
   if (view === 'edit') renderEdit(id);
   if (view === 'export') renderExport();
+  if (view === 'ki') renderKi();
   if (view === 'scan') startScan();
   if (view === 'agenda') renderAgenda(back ? agScroll : null);
   if (view === 'event') renderEvent(id);
@@ -746,7 +782,104 @@ function renderBadge(f){
   else fig.innerHTML = '';
   fig.classList.toggle('on', !!f);
   $('#badgeHint').classList.toggle('on', !!f);
+  if (badgeJob !== (current && current.id)){
+    const empty = current && !(current.name || '').trim();
+    badgeStatus(f && empty && ls.get(K.kiKey, '') ? '<span style="flex:1">Name noch leer.</span><button type="button" data-act="badgeai">Mit Claude auslesen</button>' : '');
+  }
   $('#badgeBtn').firstChild.textContent = f ? 'Neues Foto von Badge oder Karte' : 'Badge oder Visitenkarte fotografieren';
+}
+/* ---------- Badge mit Claude auslesen ---------- */
+const BADGE_SCHEMA = { type:'object', additionalProperties:false, required:['name','company','role'], properties:{
+  name:{ type:'string', description:'Vor- und Nachname der Person, wie auf dem Badge, ohne Anrede. Leer, wenn nicht lesbar.' },
+  company:{ type:'string', description:'Organisation oder Firma. Leer, wenn nicht lesbar.' },
+  role:{ type:'string', description:'Funktion oder Titel, falls angegeben. Sonst leer.' } } };
+const BADGE_PROMPT = 'Das Foto zeigt ein Konferenz-Badge (z. B. WEF Davos) oder eine Visitenkarte. Lies Name, Organisation und Funktion der Person ab und gib sie genau so zurück, wie sie dort stehen. Erfinde nichts: Was nicht klar lesbar ist, bleibt leer. Ignoriere Veranstaltungslogos, Badge-Kategorien (z. B. Participant, Media, Staff), Barcodes und Sponsoren.';
+let badgeJob = null;
+function badgeStatus(html, mode){
+  const b = $('#badgeAi');
+  b.innerHTML = html; b.classList.toggle('on', !!html); b.classList.toggle('err', mode === 'err');
+}
+async function jpegBase64(blob, max = 1568){
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', .85).split(',')[1];
+  } finally { URL.revokeObjectURL(url); }
+}
+async function askClaude(b64, key, withFallback = true){
+  const headers = { 'content-type':'application/json', 'x-api-key':key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' };
+  const body = {
+    model:'claude-opus-5-5', max_tokens:2000,
+    output_config:{ effort:'low', format:{ type:'json_schema', schema:BADGE_SCHEMA } },
+    messages:[{ role:'user', content:[
+      { type:'image', source:{ type:'base64', media_type:'image/jpeg', data:b64 } },
+      { type:'text', text:BADGE_PROMPT } ] }]
+  };
+  if (withFallback){ headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  let res;
+  try { res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST', headers, body:JSON.stringify(body), signal:ctl.signal }); }
+  finally { clearTimeout(t); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok){
+    // Falls das Konto die Ausweich-Option nicht kennt: einmal ohne sie versuchen.
+    if (res.status === 400 && withFallback && /fallback/i.test(JSON.stringify(data))) return askClaude(b64, key, false);
+    const e = new Error((data.error && data.error.message) || ('HTTP ' + res.status)); e.status = res.status; throw e;
+  }
+  if (data.stop_reason === 'refusal'){ const e = new Error('refusal'); e.status = 'refusal'; throw e; }
+  const txt = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  const out = JSON.parse(txt);
+  return { name:String(out.name || '').trim(), company:String(out.company || '').trim(), role:String(out.role || '').trim() };
+}
+function badgeError(e){
+  if (!navigator.onLine || e.name === 'TypeError' || e.name === 'AbortError') return 'Gerade kein Netz. Später noch einmal versuchen, das Foto ist gespeichert.';
+  if (e.status === 401 || e.status === 403) return 'Der API-Schlüssel wird nicht angenommen. Bitte im Menü unter „Badge-Erkennung“ prüfen.';
+  if (e.status === 402 || /credit|balance/i.test(e.message)) return 'Das Guthaben im Anthropic-Konto ist aufgebraucht.';
+  if (e.status === 429 || e.status === 529) return 'Claude ist gerade ausgelastet. Gleich noch einmal versuchen.';
+  if (e.status === 'refusal') return 'Claude konnte dieses Foto nicht auslesen.';
+  return 'Das hat nicht geklappt. Noch einmal versuchen oder den Namen im Foto kopieren.';
+}
+async function readBadge(cid){
+  const key = ls.get(K.kiKey, '');
+  if (!key || badgeJob === cid) return;
+  badgeJob = cid;
+  let list = [];
+  try { list = await FDB.byContact(cid); } catch(e){}
+  const f = list.filter(isBadge).sort((a,b) => a.createdAt.localeCompare(b.createdAt)).pop();
+  if (!f){ badgeJob = null; return; }
+  const here = () => current && current.id === cid && $('#edit').classList.contains('on');
+  if (here()) badgeStatus('<span class="spin" aria-hidden="true"></span><span style="flex:1">Claude liest das Badge …</span>');
+  try {
+    const r = await askClaude(await jpegBase64(f.blob), key);
+    const c = contacts.find(x => x.id === cid); if (!c) return;
+    const filled = [];
+    for (const [k, label] of [['name','Name'],['company','Firma'],['role','Rolle']]){
+      if (r[k] && !(c[k] || '').trim()){ c[k] = r[k]; filled.push(label); }
+    }
+    if (filled.length){ c.updatedAt = new Date().toISOString(); save(); }
+    if (here()){
+      document.querySelectorAll('[data-f]').forEach(el => { el.value = current[el.dataset.f] || ''; });
+      updateTitle();
+      const found = [r.name, r.company, r.role].filter(Boolean).length;
+      badgeStatus(filled.length
+        ? `<span style="flex:1"><b>${filled.join(', ')}</b> aus dem Badge übernommen. Bitte kurz prüfen.</span>`
+        : found ? '<span style="flex:1">Die Felder waren schon ausgefüllt, nichts überschrieben.</span>'
+                : '<span style="flex:1">Auf dem Foto war nichts Lesbares. Näher ran und noch einmal fotografieren.</span>');
+    } else if (filled.length) toast('Badge ausgelesen: ' + (c.name || c.company));
+  } catch(e){
+    if (here()) badgeStatus(`<span style="flex:1">${esc(badgeError(e))}</span><button type="button" data-act="badgeai">Erneut</button>`, 'err');
+  } finally { badgeJob = null; }
+}
+function readBadgeNow(){ if (current) readBadge(current.id); }
+function renderKi(){
+  const k = ls.get(K.kiKey, '');
+  $('#kiKey').value = '';
+  $('#kiState').textContent = k ? `Eingerichtet (Schlüssel endet auf …${k.slice(-4)}).` : 'Noch kein Schlüssel hinterlegt.';
+  document.querySelector('[data-act="kidel"]').style.display = k ? '' : 'none';
 }
 async function addFiles(fileList, cid = current && current.id){
   if (!cid || !fileList || !fileList.length) return;
@@ -771,7 +904,9 @@ function refreshFiles(){
 document.querySelectorAll('.badge-in').forEach(el => el.addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = '';
   if (!f || !current) return;
+  const cid = current.id;
   await addFiles([new File([f], 'badge.' + ((f.name.match(/\.(\w+)$/) || [, 'jpg'])[1]), { type:f.type })]);
+  if (ls.get(K.kiKey, '')) readBadge(cid);
   const img = $('#badgeImg');
   if (img.classList.contains('on')) setTimeout(() => img.scrollIntoView({ behavior:'smooth', block:'start' }), 80);
 }));
@@ -1172,6 +1307,9 @@ document.addEventListener('click', e => {
     case 'manual': { const c = createContact({}); show('edit', c.id); setTimeout(()=>$('#f-note').focus(), 50); break; }
     case 'back': clearTimeout(saveT); save(); show('list'); break;
     case 'export': show('export'); break;
+    case 'kisave': { const k = $('#kiKey').value.trim(); if (!/^sk-ant-/.test(k)) { toast('Das sieht nicht wie ein Anthropic-Schlüssel aus (beginnt mit sk-ant-).'); break; } ls.set(K.kiKey, k); renderKi(); toast('Gespeichert. Badge-Fotos werden jetzt automatisch ausgelesen.'); break; }
+    case 'kidel': localStorage.removeItem(K.kiKey); renderKi(); toast('Schlüssel entfernt.'); break;
+    case 'badgeai': readBadgeNow(); break;
     case 'csv': exportCSV(); break;
     case 'copy': copyText(); break;
     case 'files': exportFiles(); break;
@@ -1210,6 +1348,7 @@ function enter(){
   else if (v === 'event' && agenda && agenda.termine.some(t => t.id === id)) show('event', id);
   else if (v === 'agenda' || v === 'event') show('agenda');
   else if (v === 'export') show('export');
+  else if (v === 'ki') show('ki');
   else show('list');
 }
 boot();

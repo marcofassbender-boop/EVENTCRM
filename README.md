@@ -38,8 +38,14 @@ Neuer Kontakt › QR-Code scannen › „In LinkedIn vernetzen“ › zurück in
 Tastatur-Mikrofon einsprechen, Felder ergänzen. Alles wird sofort gespeichert.
 
 Name fehlt (der LinkedIn-QR-Code enthält oft keinen)? Im Kontakt „Badge oder Visitenkarte fotografieren“.
-Das Foto erscheint groß über den Feldern; per Live Text auf den Namen tippen und halten, kopieren, einfügen.
-Alternativ ins Feld tippen › „Text scannen“. Im Export heißen diese Fotos `…_Badge-1.jpg`.
+Ist im Menü unter **Badge-Erkennung** ein Anthropic-API-Schlüssel hinterlegt, liest Claude (`claude-opus-5-5`)
+Name, Firma und Rolle aus dem Foto und füllt die leeren Felder (Ausgefülltes wird nie überschrieben).
+Der Schlüssel liegt nur im Speicher des iPhones, nie im Repository. Ohne Netz oder Schlüssel: im Foto
+auf den Namen tippen und halten (Live Text), kopieren, einfügen. Im Export heißen diese Fotos `…_Badge-1.jpg`.
+
+Hinweis: Die App ruft die Anthropic-API direkt aus dem Browser auf. Das ist nur vertretbar, weil der Schlüssel
+von Karl selbst eingetragen wird und nur auf seinem Gerät liegt. Am besten einen eigenen Schlüssel mit
+Ausgabenlimit (Console › Limits) anlegen.
 
 Fotos & Dateien: Im Kontakt „Foto aufnehmen“ (Kamera) oder „Hinzufügen“ (Fotomediathek, Dateien).
 Fotos werden auf max. 2560 px verkleinert und im Gerätespeicher (IndexedDB) abgelegt.

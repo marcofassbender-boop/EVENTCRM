@@ -214,6 +214,16 @@ h1 .n{font-weight:500;color:var(--blue)}
 .badge-img img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .badge-hint{display:none;font-size:14px;line-height:1.4;color:var(--muted);margin-bottom:18px}
 .badge-hint.on{display:block}
+.badge-ai{display:none;align-items:center;gap:12px;justify-content:space-between;margin:0 0 18px;padding:12px 14px;background:var(--ice);font-size:15px;line-height:1.35}
+.badge-ai.on{display:flex}
+.badge-ai.err{border-left:4px solid var(--navy)}
+.badge-ai button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:15px}
+.badge-ai .spin{flex:0 0 auto;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.badge-ai .spin{animation:none}}
+.ki-key{width:100%;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:var(--white);-webkit-appearance:none;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.ki-state{font-size:15px;font-weight:700;color:var(--navy);margin:-6px 0 18px}
+.sheet-body .small a{color:var(--navy)}
 .viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
 .viewer.on{display:flex}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
@@ -459,6 +469,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 
     &lt;label class=&quot;badge-btn&quot; id=&quot;badgeBtn&quot;&gt;Badge oder Visitenkarte fotografieren&lt;input type=&quot;file&quot; class=&quot;badge-in&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
     &lt;figure class=&quot;badge-img&quot; id=&quot;badgeImg&quot;&gt;&lt;/figure&gt;
+    &lt;div class=&quot;badge-ai&quot; id=&quot;badgeAi&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
     &lt;p class=&quot;badge-hint&quot; id=&quot;badgeHint&quot;&gt;Im Foto auf den Namen &lt;b&gt;tippen und halten&lt;/b&gt;, „Kopieren“ wählen und unten ins Feld einfügen. Firma und Rolle genauso.&lt;/p&gt;
 
     &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-name&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;f-name&quot; data-f=&quot;name&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
@@ -469,6 +480,29 @@ h1 .n{font-weight:500;color:var(--blue)}
     &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-linkedin&quot;&gt;LinkedIn-Link&lt;/label&gt;&lt;input id=&quot;f-linkedin&quot; data-f=&quot;linkedin&quot; type=&quot;url&quot; inputmode=&quot;url&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot;&gt;&lt;/div&gt;
 
     &lt;button type=&quot;button&quot; class=&quot;del&quot; data-act=&quot;delete&quot;&gt;Kontakt löschen&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ================= KI-Erkennung ================= --&gt;
+&lt;section class=&quot;view&quot; id=&quot;ki&quot;&gt;
+  &lt;div class=&quot;edit-top&quot;&gt;
+    &lt;button type=&quot;button&quot; data-act=&quot;back&quot;&gt;‹ Liste&lt;/button&gt;
+    &lt;span&gt;&lt;/span&gt;&lt;span style=&quot;width:60px&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sheet-body&quot;&gt;
+    &lt;h2&gt;Badge-Erkennung&lt;/h2&gt;
+    &lt;p class=&quot;lead&quot;&gt;Claude liest Name, Firma und Rolle aus dem Foto von Badge oder Visitenkarte und trägt sie in die leeren Felder ein. Dafür braucht die App einmal einen API-Schlüssel von Anthropic.&lt;/p&gt;
+    &lt;p class=&quot;ki-state&quot; id=&quot;kiState&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;kiKey&quot;&gt;API-Schlüssel&lt;/label&gt;
+      &lt;input id=&quot;kiKey&quot; class=&quot;ki-key&quot; type=&quot;password&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;sk-ant-…&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;stack&quot;&gt;
+      &lt;button class=&quot;btn btn-primary btn-wide&quot; type=&quot;button&quot; data-act=&quot;kisave&quot;&gt;Schlüssel speichern&lt;/button&gt;
+      &lt;button class=&quot;btn btn-ghost btn-wide&quot; type=&quot;button&quot; data-act=&quot;kidel&quot;&gt;Schlüssel entfernen&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;small&quot; style=&quot;margin-top:18px&quot;&gt;Den Schlüssel gibt es unter &lt;a href=&quot;https://console.anthropic.com/settings/keys&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;console.anthropic.com&lt;/a&gt; (eigenes Konto mit Guthaben). Er bleibt nur auf diesem iPhone und steht nicht im Quelltext. Ein Foto kostet weniger als einen Cent.&lt;/p&gt;
+    &lt;p class=&quot;small&quot;&gt;Nur das Badge-Foto geht zur Erkennung an Anthropic, keine Notizen und keine anderen Kontakte. Ohne Netz oder ohne Schlüssel bleibt alles wie bisher: Name im Foto antippen und halten, kopieren, einfügen.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/section&gt;
 
@@ -512,6 +546,7 @@ h1 .n{font-weight:500;color:var(--blue)}
   &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;go&quot; data-to=&quot;list&quot;&gt;&lt;i class=&quot;mi s-c&quot;&gt;&lt;/i&gt;Kontakte&lt;/button&gt;
   &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;go&quot; data-to=&quot;agenda&quot;&gt;&lt;i class=&quot;mi s-q&quot;&gt;&lt;/i&gt;Agenda&lt;/button&gt;
   &lt;div class=&quot;sep&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;go&quot; data-to=&quot;ki&quot;&gt;&lt;i class=&quot;mi s-t&quot;&gt;&lt;/i&gt;Badge-Erkennung&lt;/button&gt;
   &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; class=&quot;m-lock&quot; data-act=&quot;lock&quot;&gt;Sperren&lt;/button&gt;
 &lt;/div&gt;
 
@@ -10640,7 +10675,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 &#x27;use strict&#x27;;
 
 /* ---------- Speicher ---------- */
-const K = { contacts:&#x27;davos-demo.contacts.v1&#x27;, ui:&#x27;davos-demo.ui.v1&#x27;, lastExport:&#x27;davos-demo.lastExport&#x27;, lastPlace:&#x27;davos-demo.lastPlace&#x27; };
+const K = { kiKey:&#x27;davos-demo.kiKey&#x27;, contacts:&#x27;davos-demo.contacts.v1&#x27;, ui:&#x27;davos-demo.ui.v1&#x27;, lastExport:&#x27;davos-demo.lastExport&#x27;, lastPlace:&#x27;davos-demo.lastPlace&#x27; };
 const ls = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ setTimeout(() =&gt; toast(&#x27;Speichern fehlgeschlagen. Bitte sofort exportieren.&#x27;), 0); return false; } }
@@ -10766,6 +10801,7 @@ function show(view, id){
   if (view === &#x27;list&#x27;) renderList();
   if (view === &#x27;edit&#x27;) renderEdit(id);
   if (view === &#x27;export&#x27;) renderExport();
+  if (view === &#x27;ki&#x27;) renderKi();
   if (view === &#x27;scan&#x27;) startScan();
   if (view === &#x27;agenda&#x27;) renderAgenda(back ? agScroll : null);
   if (view === &#x27;event&#x27;) renderEvent(id);
@@ -10945,7 +10981,104 @@ function renderBadge(f){
   else fig.innerHTML = &#x27;&#x27;;
   fig.classList.toggle(&#x27;on&#x27;, !!f);
   $(&#x27;#badgeHint&#x27;).classList.toggle(&#x27;on&#x27;, !!f);
+  if (badgeJob !== (current &amp;&amp; current.id)){
+    const empty = current &amp;&amp; !(current.name || &#x27;&#x27;).trim();
+    badgeStatus(f &amp;&amp; empty &amp;&amp; ls.get(K.kiKey, &#x27;&#x27;) ? &#x27;&lt;span style=&quot;flex:1&quot;&gt;Name noch leer.&lt;/span&gt;&lt;button type=&quot;button&quot; data-act=&quot;badgeai&quot;&gt;Mit Claude auslesen&lt;/button&gt;&#x27; : &#x27;&#x27;);
+  }
   $(&#x27;#badgeBtn&#x27;).firstChild.textContent = f ? &#x27;Neues Foto von Badge oder Karte&#x27; : &#x27;Badge oder Visitenkarte fotografieren&#x27;;
+}
+/* ---------- Badge mit Claude auslesen ---------- */
+const BADGE_SCHEMA = { type:&#x27;object&#x27;, additionalProperties:false, required:[&#x27;name&#x27;,&#x27;company&#x27;,&#x27;role&#x27;], properties:{
+  name:{ type:&#x27;string&#x27;, description:&#x27;Vor- und Nachname der Person, wie auf dem Badge, ohne Anrede. Leer, wenn nicht lesbar.&#x27; },
+  company:{ type:&#x27;string&#x27;, description:&#x27;Organisation oder Firma. Leer, wenn nicht lesbar.&#x27; },
+  role:{ type:&#x27;string&#x27;, description:&#x27;Funktion oder Titel, falls angegeben. Sonst leer.&#x27; } } };
+const BADGE_PROMPT = &#x27;Das Foto zeigt ein Konferenz-Badge (z. B. WEF Davos) oder eine Visitenkarte. Lies Name, Organisation und Funktion der Person ab und gib sie genau so zurück, wie sie dort stehen. Erfinde nichts: Was nicht klar lesbar ist, bleibt leer. Ignoriere Veranstaltungslogos, Badge-Kategorien (z. B. Participant, Media, Staff), Barcodes und Sponsoren.&#x27;;
+let badgeJob = null;
+function badgeStatus(html, mode){
+  const b = $(&#x27;#badgeAi&#x27;);
+  b.innerHTML = html; b.classList.toggle(&#x27;on&#x27;, !!html); b.classList.toggle(&#x27;err&#x27;, mode === &#x27;err&#x27;);
+}
+async function jpegBase64(blob, max = 1568){
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) =&gt; { const i = new Image(); i.onload = () =&gt; res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement(&#x27;canvas&#x27;);
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    cv.getContext(&#x27;2d&#x27;).drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL(&#x27;image/jpeg&#x27;, .85).split(&#x27;,&#x27;)[1];
+  } finally { URL.revokeObjectURL(url); }
+}
+async function askClaude(b64, key, withFallback = true){
+  const headers = { &#x27;content-type&#x27;:&#x27;application/json&#x27;, &#x27;x-api-key&#x27;:key, &#x27;anthropic-version&#x27;:&#x27;2026-10-21&#x27;, &#x27;anthropic-dangerous-direct-browser-access&#x27;:&#x27;true&#x27; };
+  const body = {
+    model:&#x27;claude-opus-5-5&#x27;, max_tokens:2000,
+    output_config:{ effort:&#x27;low&#x27;, format:{ type:&#x27;json_schema&#x27;, schema:BADGE_SCHEMA } },
+    messages:[{ role:&#x27;user&#x27;, content:[
+      { type:&#x27;image&#x27;, source:{ type:&#x27;base64&#x27;, media_type:&#x27;image/jpeg&#x27;, data:b64 } },
+      { type:&#x27;text&#x27;, text:BADGE_PROMPT } ] }]
+  };
+  if (withFallback){ headers[&#x27;anthropic-beta&#x27;] = &#x27;server-side-fallback-2026-07-01&#x27;; body.fallbacks = &#x27;default&#x27;; }
+  const ctl = new AbortController(), t = setTimeout(() =&gt; ctl.abort(), 45000);
+  let res;
+  try { res = await fetch(&#x27;https://api.anthropic.com/v1/messages&#x27;, { method:&#x27;POST&#x27;, headers, body:JSON.stringify(body), signal:ctl.signal }); }
+  finally { clearTimeout(t); }
+  const data = await res.json().catch(() =&gt; ({}));
+  if (!res.ok){
+    // Falls das Konto die Ausweich-Option nicht kennt: einmal ohne sie versuchen.
+    if (res.status === 400 &amp;&amp; withFallback &amp;&amp; /fallback/i.test(JSON.stringify(data))) return askClaude(b64, key, false);
+    const e = new Error((data.error &amp;&amp; data.error.message) || (&#x27;HTTP &#x27; + res.status)); e.status = res.status; throw e;
+  }
+  if (data.stop_reason === &#x27;refusal&#x27;){ const e = new Error(&#x27;refusal&#x27;); e.status = &#x27;refusal&#x27;; throw e; }
+  const txt = (data.content || []).filter(b =&gt; b.type === &#x27;text&#x27;).map(b =&gt; b.text).join(&#x27;&#x27;);
+  const out = JSON.parse(txt);
+  return { name:String(out.name || &#x27;&#x27;).trim(), company:String(out.company || &#x27;&#x27;).trim(), role:String(out.role || &#x27;&#x27;).trim() };
+}
+function badgeError(e){
+  if (!navigator.onLine || e.name === &#x27;TypeError&#x27; || e.name === &#x27;AbortError&#x27;) return &#x27;Gerade kein Netz. Später noch einmal versuchen, das Foto ist gespeichert.&#x27;;
+  if (e.status === 401 || e.status === 403) return &#x27;Der API-Schlüssel wird nicht angenommen. Bitte im Menü unter „Badge-Erkennung“ prüfen.&#x27;;
+  if (e.status === 402 || /credit|balance/i.test(e.message)) return &#x27;Das Guthaben im Anthropic-Konto ist aufgebraucht.&#x27;;
+  if (e.status === 429 || e.status === 529) return &#x27;Claude ist gerade ausgelastet. Gleich noch einmal versuchen.&#x27;;
+  if (e.status === &#x27;refusal&#x27;) return &#x27;Claude konnte dieses Foto nicht auslesen.&#x27;;
+  return &#x27;Das hat nicht geklappt. Noch einmal versuchen oder den Namen im Foto kopieren.&#x27;;
+}
+async function readBadge(cid){
+  const key = ls.get(K.kiKey, &#x27;&#x27;);
+  if (!key || badgeJob === cid) return;
+  badgeJob = cid;
+  let list = [];
+  try { list = await FDB.byContact(cid); } catch(e){}
+  const f = list.filter(isBadge).sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt)).pop();
+  if (!f){ badgeJob = null; return; }
+  const here = () =&gt; current &amp;&amp; current.id === cid &amp;&amp; $(&#x27;#edit&#x27;).classList.contains(&#x27;on&#x27;);
+  if (here()) badgeStatus(&#x27;&lt;span class=&quot;spin&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;Claude liest das Badge …&lt;/span&gt;&#x27;);
+  try {
+    const r = await askClaude(await jpegBase64(f.blob), key);
+    const c = contacts.find(x =&gt; x.id === cid); if (!c) return;
+    const filled = [];
+    for (const [k, label] of [[&#x27;name&#x27;,&#x27;Name&#x27;],[&#x27;company&#x27;,&#x27;Firma&#x27;],[&#x27;role&#x27;,&#x27;Rolle&#x27;]]){
+      if (r[k] &amp;&amp; !(c[k] || &#x27;&#x27;).trim()){ c[k] = r[k]; filled.push(label); }
+    }
+    if (filled.length){ c.updatedAt = new Date().toISOString(); save(); }
+    if (here()){
+      document.querySelectorAll(&#x27;[data-f]&#x27;).forEach(el =&gt; { el.value = current[el.dataset.f] || &#x27;&#x27;; });
+      updateTitle();
+      const found = [r.name, r.company, r.role].filter(Boolean).length;
+      badgeStatus(filled.length
+        ? `&lt;span style=&quot;flex:1&quot;&gt;&lt;b&gt;${filled.join(&#x27;, &#x27;)}&lt;/b&gt; aus dem Badge übernommen. Bitte kurz prüfen.&lt;/span&gt;`
+        : found ? &#x27;&lt;span style=&quot;flex:1&quot;&gt;Die Felder waren schon ausgefüllt, nichts überschrieben.&lt;/span&gt;&#x27;
+                : &#x27;&lt;span style=&quot;flex:1&quot;&gt;Auf dem Foto war nichts Lesbares. Näher ran und noch einmal fotografieren.&lt;/span&gt;&#x27;);
+    } else if (filled.length) toast(&#x27;Badge ausgelesen: &#x27; + (c.name || c.company));
+  } catch(e){
+    if (here()) badgeStatus(`&lt;span style=&quot;flex:1&quot;&gt;${esc(badgeError(e))}&lt;/span&gt;&lt;button type=&quot;button&quot; data-act=&quot;badgeai&quot;&gt;Erneut&lt;/button&gt;`, &#x27;err&#x27;);
+  } finally { badgeJob = null; }
+}
+function readBadgeNow(){ if (current) readBadge(current.id); }
+function renderKi(){
+  const k = ls.get(K.kiKey, &#x27;&#x27;);
+  $(&#x27;#kiKey&#x27;).value = &#x27;&#x27;;
+  $(&#x27;#kiState&#x27;).textContent = k ? `Eingerichtet (Schlüssel endet auf …${k.slice(-4)}).` : &#x27;Noch kein Schlüssel hinterlegt.&#x27;;
+  document.querySelector(&#x27;[data-act=&quot;kidel&quot;]&#x27;).style.display = k ? &#x27;&#x27; : &#x27;none&#x27;;
 }
 async function addFiles(fileList, cid = current &amp;&amp; current.id){
   if (!cid || !fileList || !fileList.length) return;
@@ -10970,7 +11103,9 @@ function refreshFiles(){
 document.querySelectorAll(&#x27;.badge-in&#x27;).forEach(el =&gt; el.addEventListener(&#x27;change&#x27;, async e =&gt; {
   const f = e.target.files &amp;&amp; e.target.files[0]; e.target.value = &#x27;&#x27;;
   if (!f || !current) return;
+  const cid = current.id;
   await addFiles([new File([f], &#x27;badge.&#x27; + ((f.name.match(/\.(\w+)$/) || [, &#x27;jpg&#x27;])[1]), { type:f.type })]);
+  if (ls.get(K.kiKey, &#x27;&#x27;)) readBadge(cid);
   const img = $(&#x27;#badgeImg&#x27;);
   if (img.classList.contains(&#x27;on&#x27;)) setTimeout(() =&gt; img.scrollIntoView({ behavior:&#x27;smooth&#x27;, block:&#x27;start&#x27; }), 80);
 }));
@@ -11371,6 +11506,9 @@ document.addEventListener(&#x27;click&#x27;, e =&gt; {
     case &#x27;manual&#x27;: { const c = createContact({}); show(&#x27;edit&#x27;, c.id); setTimeout(()=&gt;$(&#x27;#f-note&#x27;).focus(), 50); break; }
     case &#x27;back&#x27;: clearTimeout(saveT); save(); show(&#x27;list&#x27;); break;
     case &#x27;export&#x27;: show(&#x27;export&#x27;); break;
+    case &#x27;kisave&#x27;: { const k = $(&#x27;#kiKey&#x27;).value.trim(); if (!/^sk-ant-/.test(k)) { toast(&#x27;Das sieht nicht wie ein Anthropic-Schlüssel aus (beginnt mit sk-ant-).&#x27;); break; } ls.set(K.kiKey, k); renderKi(); toast(&#x27;Gespeichert. Badge-Fotos werden jetzt automatisch ausgelesen.&#x27;); break; }
+    case &#x27;kidel&#x27;: localStorage.removeItem(K.kiKey); renderKi(); toast(&#x27;Schlüssel entfernt.&#x27;); break;
+    case &#x27;badgeai&#x27;: readBadgeNow(); break;
     case &#x27;csv&#x27;: exportCSV(); break;
     case &#x27;copy&#x27;: copyText(); break;
     case &#x27;files&#x27;: exportFiles(); break;
@@ -11409,6 +11547,7 @@ function enter(){
   else if (v === &#x27;event&#x27; &amp;&amp; agenda &amp;&amp; agenda.termine.some(t =&gt; t.id === id)) show(&#x27;event&#x27;, id);
   else if (v === &#x27;agenda&#x27; || v === &#x27;event&#x27;) show(&#x27;agenda&#x27;);
   else if (v === &#x27;export&#x27;) show(&#x27;export&#x27;);
+  else if (v === &#x27;ki&#x27;) show(&#x27;ki&#x27;);
   else show(&#x27;list&#x27;);
 }
 boot();
