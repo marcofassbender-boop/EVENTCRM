@@ -202,6 +202,18 @@ h1 .n{font-weight:500;color:var(--blue)}
 .files-empty{font-size:14px;color:var(--muted)}
 .files-busy{font-size:14px;color:var(--blue);font-weight:600;margin-top:8px;display:none}
 .files-busy.on{display:block}
+/* Badge / Visitenkarte */
+.name-miss{display:none;align-items:center;gap:10px;margin:-6px 0 18px;padding:12px 14px;background:var(--ice);border-left:4px solid var(--navy);font-size:15px;line-height:1.35;font-weight:600;color:var(--navy);cursor:pointer}
+.name-miss.on{display:flex}
+.name-miss b{text-decoration:underline;text-underline-offset:3px}
+.badge-btn{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em;cursor:pointer;margin-bottom:12px}
+.badge-btn:active{background:var(--ice)}
+.badge-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.badge-img{display:none;margin:0 0 8px;background:var(--ice);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.badge-img.on{display:block}
+.badge-img img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.badge-hint{display:none;font-size:14px;line-height:1.4;color:var(--muted);margin-bottom:18px}
+.badge-hint.on{display:block}
 .viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
 .viewer.on{display:flex}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
@@ -412,6 +424,7 @@ h1 .n{font-weight:500;color:var(--blue)}
   &lt;div class=&quot;edit-body&quot;&gt;
     &lt;div class=&quot;when&quot; id=&quot;eWhen&quot;&gt;&lt;/div&gt;
     &lt;h2 id=&quot;eTitle&quot;&gt;&lt;/h2&gt;
+    &lt;label class=&quot;name-miss&quot; id=&quot;nameMiss&quot;&gt;Name fehlt noch. &lt;b&gt;Badge oder Visitenkarte fotografieren&lt;/b&gt;&lt;input type=&quot;file&quot; class=&quot;badge-in&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
 
     &lt;div id=&quot;liBox&quot;&gt;
       &lt;a class=&quot;btn btn-primary btn-wide li-btn&quot; id=&quot;liOpen&quot; href=&quot;#&quot; rel=&quot;noopener&quot;&gt;&lt;span class=&quot;in&quot;&gt;in&lt;/span&gt; In LinkedIn vernetzen&lt;/a&gt;
@@ -443,6 +456,10 @@ h1 .n{font-weight:500;color:var(--blue)}
     &lt;/div&gt;
 
     &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+
+    &lt;label class=&quot;badge-btn&quot; id=&quot;badgeBtn&quot;&gt;Badge oder Visitenkarte fotografieren&lt;input type=&quot;file&quot; class=&quot;badge-in&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
+    &lt;figure class=&quot;badge-img&quot; id=&quot;badgeImg&quot;&gt;&lt;/figure&gt;
+    &lt;p class=&quot;badge-hint&quot; id=&quot;badgeHint&quot;&gt;Im Foto auf den Namen &lt;b&gt;tippen und halten&lt;/b&gt;, „Kopieren“ wählen und unten ins Feld einfügen. Firma und Rolle genauso.&lt;/p&gt;
 
     &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-name&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;f-name&quot; data-f=&quot;name&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-company&quot;&gt;Firma&lt;/label&gt;&lt;input id=&quot;f-company&quot; data-f=&quot;company&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
@@ -10912,11 +10929,23 @@ async function renderFiles(){
   if (!current || current.id !== cid) return;
   thumbUrls.forEach(u =&gt; URL.revokeObjectURL(u)); thumbUrls = [];
   list.sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt));
+  renderBadge(list.filter(isBadge).pop());
   $(&#x27;#filesEmpty&#x27;).style.display = list.length ? &#x27;none&#x27; : &#x27;&#x27;;
   $(&#x27;#thumbs&#x27;).innerHTML = list.map(f =&gt; {
     if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); thumbUrls.push(u); return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot; aria-label=&quot;${esc(f.name)}&quot;&gt;&lt;img src=&quot;${u}&quot; alt=&quot;&quot;&gt;&lt;/button&gt;`; }
     return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot;&gt;&lt;span class=&quot;doc&quot;&gt;&lt;/span&gt;&lt;span class=&quot;fn&quot;&gt;${esc(f.name)}&lt;/span&gt;&lt;/button&gt;`;
   }).join(&#x27;&#x27;);
+}
+const isBadge = f =&gt; /^badge\./i.test(f.name) &amp;&amp; /^image\//.test(f.type);
+let badgeUrl = &#x27;&#x27;;
+function renderBadge(f){
+  if (badgeUrl){ URL.revokeObjectURL(badgeUrl); badgeUrl = &#x27;&#x27;; }
+  const fig = $(&#x27;#badgeImg&#x27;);
+  if (f){ badgeUrl = URL.createObjectURL(f.blob); fig.innerHTML = `&lt;img src=&quot;${badgeUrl}&quot; alt=&quot;Badge oder Visitenkarte&quot;&gt;`; }
+  else fig.innerHTML = &#x27;&#x27;;
+  fig.classList.toggle(&#x27;on&#x27;, !!f);
+  $(&#x27;#badgeHint&#x27;).classList.toggle(&#x27;on&#x27;, !!f);
+  $(&#x27;#badgeBtn&#x27;).firstChild.textContent = f ? &#x27;Neues Foto von Badge oder Karte&#x27; : &#x27;Badge oder Visitenkarte fotografieren&#x27;;
 }
 async function addFiles(fileList, cid = current &amp;&amp; current.id){
   if (!cid || !fileList || !fileList.length) return;
@@ -10938,13 +10967,20 @@ function refreshFiles(){
   if ($(&#x27;#edit&#x27;).classList.contains(&#x27;on&#x27;)) renderFiles();
   if ($(&#x27;#event&#x27;).classList.contains(&#x27;on&#x27;)) renderEvFiles();
 }
+document.querySelectorAll(&#x27;.badge-in&#x27;).forEach(el =&gt; el.addEventListener(&#x27;change&#x27;, async e =&gt; {
+  const f = e.target.files &amp;&amp; e.target.files[0]; e.target.value = &#x27;&#x27;;
+  if (!f || !current) return;
+  await addFiles([new File([f], &#x27;badge.&#x27; + ((f.name.match(/\.(\w+)$/) || [, &#x27;jpg&#x27;])[1]), { type:f.type })]);
+  const img = $(&#x27;#badgeImg&#x27;);
+  if (img.classList.contains(&#x27;on&#x27;)) setTimeout(() =&gt; img.scrollIntoView({ behavior:&#x27;smooth&#x27;, block:&#x27;start&#x27; }), 80);
+}));
 [&#x27;#inCam&#x27;, &#x27;#inAdd&#x27;].forEach(sel =&gt; $(sel).addEventListener(&#x27;change&#x27;, e =&gt; { addFiles([...e.target.files]); e.target.value = &#x27;&#x27;; }));
 [&#x27;#evCam&#x27;, &#x27;#evAdd&#x27;].forEach(sel =&gt; $(sel).addEventListener(&#x27;change&#x27;, e =&gt; { if (curEvent) addFiles([...e.target.files], &#x27;ag:&#x27; + curEvent.id); e.target.value = &#x27;&#x27;; }));
 
 function fileName(c, f, n){
   const d = new Date(c.createdAt), who = (c.name || c.company || &#x27;Kontakt&#x27;).normalize(&#x27;NFD&#x27;).replace(/[̀-ͯ]/g, &#x27;&#x27;).replace(/[^\w]+/g, &#x27;-&#x27;).replace(/^-|-$/g, &#x27;&#x27;);
   const ext = (f.name.match(/\.(\w{1,5})$/) || [, f.type === &#x27;image/jpeg&#x27; ? &#x27;jpg&#x27; : &#x27;bin&#x27;])[1].toLowerCase();
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${n}.${ext}`;
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${isBadge(f) ? &#x27;Badge-&#x27; : &#x27;&#x27;}${n}.${ext}`;
 }
 async function openViewer(id){
   const f = await FDB.get(id); if (!f) return;
@@ -10974,6 +11010,7 @@ function updateTitle(){
   const h = $(&#x27;#eTitle&#x27;);
   h.textContent = current.name || &#x27;Neuer Kontakt&#x27;;
   h.classList.toggle(&#x27;empty&#x27;, !current.name);
+  $(&#x27;#nameMiss&#x27;).classList.toggle(&#x27;on&#x27;, !current.name.trim());
 }
 function updateLinkedIn(){
   const u = current.linkedin;

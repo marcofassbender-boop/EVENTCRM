@@ -37,6 +37,10 @@ Im Termin kann Karl unter „Eigene Fotos & Tickets“ auch selbst Screenshots a
 Neuer Kontakt › QR-Code scannen › „In LinkedIn vernetzen“ › zurück in die App › Notiz per
 Tastatur-Mikrofon einsprechen, Felder ergänzen. Alles wird sofort gespeichert.
 
+Name fehlt (der LinkedIn-QR-Code enthält oft keinen)? Im Kontakt „Badge oder Visitenkarte fotografieren“.
+Das Foto erscheint groß über den Feldern; per Live Text auf den Namen tippen und halten, kopieren, einfügen.
+Alternativ ins Feld tippen › „Text scannen“. Im Export heißen diese Fotos `…_Badge-1.jpg`.
+
 Fotos & Dateien: Im Kontakt „Foto aufnehmen“ (Kamera) oder „Hinzufügen“ (Fotomediathek, Dateien).
 Fotos werden auf max. 2560 px verkleinert und im Gerätespeicher (IndexedDB) abgelegt.
 
