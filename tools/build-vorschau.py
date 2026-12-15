@@ -15,6 +15,18 @@ for line in ['<link rel="manifest" href="manifest.json">',
              '<link rel="icon" type="image/png" href="icon-192.png">']:
     app = app.replace(line, '')
 
+# 1b) Ersatz-Speicher, wenn localStorage im Vorschau-Fenster gesperrt ist (dann gilt alles nur bis zum Neuladen)
+shim = '''<script>
+try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); }
+catch (e) {
+  const m = {};
+  Object.defineProperty(window, 'localStorage', { configurable:true, value:{
+    getItem:k => (k in m ? m[k] : null), setItem:(k, v) => { m[k] = String(v); }, removeItem:k => { delete m[k]; },
+    key:i => Object.keys(m)[i] ?? null, get length(){ return Object.keys(m).length; } } });
+}
+</script>'''
+app = app.replace('<style>', shim + '\n<style>', 1)
+
 # 2) Eigener Speicher für die Demo, damit echte Daten nie berührt werden
 app = app.replace("'davos.", "'davos-demo.")
 
@@ -22,18 +34,24 @@ app = app.replace("'davos.", "'davos-demo.")
 seed = r"""
 if (!ls.get('davos-demo.seeded', false)) {
   const ago = m => new Date(Date.now() - m * 60000).toISOString();
+  const C = (id, min, name, company, role, slug, place, note, followup, priority) =>
+    ({ id, createdAt:ago(min), updatedAt:ago(min), name, company, role, linkedin: slug ? 'https://www.linkedin.com/in/' + slug : '', place, note, followup, priority });
   contacts = [
-    { id:'d1', createdAt:ago(26*60), updatedAt:ago(26*60), name:'Anna Beispiel', company:'Musterbank AG', role:'Chief Digital Officer',
-      linkedin:'https://www.linkedin.com/in/anna-beispiel', place:'Belvedere, AI Lunch',
-      note:'Anna Beispiel von der Musterbank. Will ihren Vorstand zu KI-Agenten fit machen, Interesse an einem Workshop im Februar.',
-      followup:'Workshop-Angebot bis Ende Januar schicken', priority:'hoch' },
-    { id:'d2', createdAt:ago(190), updatedAt:ago(190), name:'Jonas Muster', company:'Beispiel Logistics', role:'Head of Strategy',
-      linkedin:'https://www.linkedin.com/in/jonas-muster', place:'Promenade, Panel Future of Work',
-      note:'Jonas Muster, Beispiel Logistics. Sucht Keynote-Speaker für Führungskräftetagung im Mai.',
-      followup:'Speaker-Profil von Karl schicken', priority:'mittel' },
-    { id:'d3', createdAt:ago(35), updatedAt:ago(35), name:'', company:'', role:'',
-      linkedin:'https://www.linkedin.com/in/xyz-123', place:'Kongresszentrum',
-      note:'', followup:'', priority:'mittel' }
+    C('d1', 26*60, 'Anna Beispiel', 'Musterbank AG', 'Chief Digital Officer', 'anna-beispiel', 'Belvedere, Welcome Dinner',
+      'Anna Beispiel von der Musterbank. Will ihren Vorstand zu KI-Agenten fit machen, Interesse an einem Workshop im Februar.', 'Workshop-Angebot bis Ende Januar schicken', 'hoch'),
+    C('d2', 25*60, 'Jonas Muster', 'Beispiel Logistics', 'Head of Strategy', 'jonas-muster', 'Belvedere, Welcome Dinner',
+      'Jonas Muster, Beispiel Logistics. Sucht Keynote-Speaker für Führungskräftetagung im Mai.', 'Speaker-Profil von Karl schicken', 'mittel'),
+    C('d3', 20*60, 'Dr. Sara Probe', 'Probe Pharma', 'CEO', 'sara-probe', 'Beispiel House, Breakfast',
+      'Sara Probe, CEO Probe Pharma. Spannende Frage zu Agenten in der Forschung. Kennt das Buch schon.', 'Buch signiert schicken, Termin im März', 'hoch'),
+    C('d4', 18*60, 'Tom Test', 'Testwerk GmbH', 'Geschäftsführer', 'tom-test-7a1b2c', 'Pavillon, Panel Future of Work',
+      'Tom Test, Testwerk. Mittelständler, 400 Leute. Will Workflow Engineers ausbilden.', '', 'mittel'),
+    C('d5', 6*60, 'Lea Probe', 'Beispiel-Wirtschaftsmagazin', 'Redakteurin', 'lea-probe', 'Pressezelt',
+      'Interview zu Agents in Management. Video kommt nächste Woche online.', 'Link zum Video teilen, wenn online', 'niedrig'),
+    C('d6', 190, 'Marc Dummy', 'Dummy Ventures', 'Partner', 'marc-dummy', 'Lunch Talk, Musterhaus',
+      'Marc Dummy, VC. Interesse an AI-Startups aus der China-Reise. Will Liste der besuchten Firmen.', 'Liste China AI Discovery Tour schicken', 'mittel'),
+    C('d7', 95, 'Julia Muster', 'Stadtwerke Beispielstadt', 'Leiterin Innovation', 'julia-muster', 'Pavillon, Panel Future of Work',
+      'Julia Muster, Stadtwerke. Fragt nach Smart Office Factory, eigenes Projekt läuft.', '', 'niedrig'),
+    C('d8', 35, '', '', '', 'xyz-123', 'Nightcap Reception', '', '', 'mittel')
   ];
   ls.set(K.contacts, contacts);
   ls.set(K.lastPlace, 'Kongresszentrum');
@@ -58,15 +76,30 @@ app = app.replace(anchor, anchor + seed)
 # 4) Beispiel-Agenda unverschlüsselt einbetten (nur Beispieldaten, nie die echte Agenda), kein Passwort in der Vorschau
 import base64, json, mimetypes
 vorlage = root / 'tools' / 'agenda-vorlage'
+assets = {}   # jede Datei nur einmal einbetten, Verweise als "asset:Pfad"
 def inline(v):
     if isinstance(v, list): return [inline(x) for x in v]
     if isinstance(v, dict): return {k: inline(x) for k, x in v.items()}
     if isinstance(v, str) and len(v) < 200 and '.' in v and (vorlage / v).is_file():
-        mime = mimetypes.guess_type(v)[0] or 'application/octet-stream'
-        return f'data:{mime};base64,' + base64.b64encode((vorlage / v).read_bytes()).decode()
+        if v not in assets:
+            mime = mimetypes.guess_type(v)[0] or 'application/octet-stream'
+            assets[v] = f'data:{mime};base64,' + base64.b64encode((vorlage / v).read_bytes()).decode()
+        return 'asset:' + v
     return v
-demo = json.dumps(inline(json.loads((vorlage / 'agenda.json').read_text(encoding='utf-8'))), ensure_ascii=False).replace('</', '<\\/')
-app = app.replace('</head>', '<script>window.DAVOS_DEMO_AGENDA = ' + demo + ';</script>\n</head>', 1)
+agenda_demo = inline(json.loads((vorlage / 'agenda.json').read_text(encoding='utf-8')))
+demo = json.dumps(agenda_demo, ensure_ascii=False).replace('</', '<\\/')
+demo_assets = json.dumps(assets).replace('</', '<\\/')
+shift = '''(function(){
+  var a = window.DAVOS_DEMO_AGENDA, A = ''' + demo_assets + ''';
+  (function res(o){ for (var k in o){ if (typeof o[k] === 'string' && o[k].indexOf('asset:') === 0) o[k] = A[o[k].slice(6)]; else if (o[k] && typeof o[k] === 'object') res(o[k]); } })(a);
+  var iso = function(x){ return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
+  var first = a.termine.map(function(t){ return t.datum; }).sort()[0].split('-').map(Number);
+  var t0 = new Date(); t0.setHours(0, 0, 0, 0); t0.setDate(t0.getDate() - 1);
+  var off = Math.round((t0 - new Date(first[0], first[1] - 1, first[2])) / 864e5);
+  a.termine.forEach(function(t){ var d = t.datum.split('-').map(Number); t.datum = iso(new Date(d[0], d[1] - 1, d[2] + off)); });
+  a.hinweis = 'Vorschau mit Dummy-Daten. Die Termine sind so verschoben, dass heute der zweite Tag ist.';
+})();'''
+app = app.replace('</head>', '<script>window.DAVOS_DEMO_AGENDA = ' + demo + ';\n' + shift + '</script>\n</head>', 1)
 
 # Service Worker in der Vorschau nicht registrieren
 app = app.replace("if ('serviceWorker' in navigator && location.protocol === 'https:')", "if (false)")
@@ -102,7 +135,7 @@ button:hover{{background:var(--green);color:var(--navy)}}
   <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
   <h1>Davos<br>Vorschau</h1>
   <div class="rule"></div>
-  <p>So sieht die App auf dem iPhone aus, mit Beispielkontakten und einer Beispielagenda. Alles ist klickbar:</p>
+  <p>So sieht die App auf dem iPhone aus, mit acht Beispielkontakten und einer Beispielagenda über vier Tage. Alles ist klickbar:</p>
   <ol>
     <li>Einen Kontakt antippen und bearbeiten</li>
     <li>„Neuer Kontakt“ › „Ohne QR-Code anlegen“</li>

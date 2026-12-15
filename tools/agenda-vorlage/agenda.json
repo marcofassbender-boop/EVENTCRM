@@ -2,7 +2,7 @@
   "person": "Karl",
   "titel": "WEF Davos 2027 · Beispieldaten",
   "stand": "08.12.2026",
-  "hinweis": "Beispielagenda. Echte Termine kommen in privat/agenda.json.",
+  "hinweis": "Beispielagenda mit Dummy-Daten. Echte Termine kommen in privat/agenda.json.",
   "termine": [
     {
       "id": "anreise",
@@ -15,20 +15,42 @@
         { "zug": "IC 3", "richtung": "Chur", "von": "Zürich HB", "ab": "08:37", "gleisAb": "31", "nach": "Landquart", "an": "09:42", "gleisAn": "2" },
         { "zug": "RE", "richtung": "Davos Platz", "von": "Landquart", "ab": "09:54", "gleisAb": "4", "nach": "Davos Platz", "an": "11:20", "gleisAn": "1" }
       ],
-      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Bahnticket 1. Klasse", "hinweis": "Bei der Kontrolle vorzeigen" }],
-      "infos": { "Platz": "Wagen 7, Platz 64 (Fenster)", "Klasse": "1. Klasse", "Buchung": "BEISPIEL-4711" },
+      "qr": [{ "bild": "bilder/qr-bahn.svg", "titel": "Bahnticket 1. Klasse", "hinweis": "Bei der Kontrolle vorzeigen" }],
+      "infos": { "Platz": "Wagen 7, Platz 64 (Fenster)", "Klasse": "1. Klasse", "Buchung": "DUMMY-4711" },
       "notiz": "In Landquart nur 12 Minuten zum Umsteigen, der RE fährt vom Nachbargleis."
+    },
+    {
+      "id": "hotel",
+      "typ": "hotel",
+      "datum": "2027-01-18",
+      "von": "11:45",
+      "titel": "Hotel Beispielhof, Check-in",
+      "ort": "Hotel Beispielhof",
+      "adresse": "Promenade 10\n7270 Davos Platz",
+      "infos": { "Zimmer": "Wird beim Check-in vergeben", "Buchung": "HB-2027-0815", "Abreise": "Donnerstag, Check-out bis 11:00", "Frühstück": "06:30 – 10:30" },
+      "notiz": "Gepäck kann schon vor 14:00 an der Rezeption bleiben."
     },
     {
       "id": "badge",
       "typ": "termin",
       "datum": "2027-01-18",
-      "von": "12:00",
-      "bis": "12:45",
-      "titel": "Badge abholen & Hotel-Check-in",
+      "von": "13:00",
+      "bis": "13:45",
+      "titel": "Badge abholen",
       "ort": "Akkreditierung (Beispiel)",
       "adresse": "Talstrasse 49a\n7270 Davos Platz",
-      "infos": { "Mitbringen": "Pass, Bestätigungsmail", "Hotel": "Check-in ab 14:00, Gepäck kann vorher abgegeben werden" }
+      "infos": { "Mitbringen": "Pass, Bestätigungsmail" }
+    },
+    {
+      "id": "briefing-team",
+      "typ": "termin",
+      "datum": "2027-01-18",
+      "von": "15:00",
+      "bis": "16:00",
+      "titel": "Team-Briefing Gedankenfabrik",
+      "ort": "Hotel Beispielhof, Lobby",
+      "adresse": "Promenade 10\n7270 Davos Platz",
+      "notiz": "Wochenplan durchgehen, Kernbotschaften zum Buch abstimmen, Fotos für LinkedIn planen."
     },
     {
       "id": "welcome-dinner",
@@ -41,10 +63,11 @@
       "veranstalter": "Beispiel-Gastgeber",
       "ort": "Hotel Belvedere, Salon",
       "adresse": "Promenade 89\n7270 Davos Platz",
-      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Einladung Welcome Dinner" }],
-      "infos": { "Dresscode": "Business, keine Krawatte", "Ansprechpartnerin": "Maria Beispiel, +41 00 000 00 00", "Tisch": "Tisch 4" },
-      "notiz": "Karl sitzt neben dem CDO der Musterbank. Kurz das Buch erwähnen.",
-      "links": [{ "titel": "Programm des Abends", "url": "https://example.com/programm" }]
+      "qr": [{ "bild": "bilder/qr-dinner.svg", "titel": "Einladung Welcome Dinner" }],
+      "infos": { "Dresscode": "Business, keine Krawatte", "Ansprechpartnerin": "Maria Muster, +41 00 000 00 00", "Tisch": "Tisch 4" },
+      "notiz": "Karl sitzt neben Anna Beispiel (Musterbank). Kurz das Buch erwähnen.",
+      "dateien": [{ "titel": "Programm des Abends (PDF)", "datei": "bilder/programm-dinner.pdf" }],
+      "links": [{ "titel": "Website des Gastgebers", "url": "https://example.com/programm" }]
     },
     {
       "id": "breakfast",
@@ -57,19 +80,56 @@
       "veranstalter": "Beispiel House",
       "ort": "Beispiel House",
       "adresse": "Promenade 67\n7270 Davos Platz",
-      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Zutritt Beispiel House" }],
+      "qr": [{ "bild": "bilder/qr-house.svg", "titel": "Zutritt Beispiel House", "hinweis": "Gilt die ganze Woche" }],
       "infos": { "Rolle": "Karl spricht 10 Minuten zum Einstieg", "Technik": "Keine Folien, Handmikro" }
     },
     {
       "id": "anna",
       "typ": "termin",
       "datum": "2027-01-19",
-      "von": "11:00",
-      "bis": "11:45",
+      "von": "10:30",
+      "bis": "11:15",
       "titel": "1:1 mit Anna Beispiel (Musterbank)",
       "ort": "Café an der Promenade (Beispiel)",
       "adresse": "Promenade 50\n7270 Davos Platz",
       "notiz": "Workshop im Februar besprechen. Angebot ist vorbereitet."
+    },
+    {
+      "id": "interview",
+      "typ": "termin",
+      "datum": "2027-01-19",
+      "von": "12:00",
+      "bis": "12:30",
+      "titel": "Interview Beispiel-Wirtschaftsmagazin",
+      "ort": "Pressezelt (Beispiel)",
+      "adresse": "Promenade 58\n7270 Davos Platz",
+      "infos": { "Journalistin": "Lea Probe", "Format": "Video, 3 Minuten, Englisch", "Thema": "Agents in Management" }
+    },
+    {
+      "id": "lunch-talk",
+      "typ": "event",
+      "datum": "2027-01-19",
+      "von": "13:00",
+      "bis": "14:30",
+      "einlass": "12:45",
+      "titel": "Lunch Talk: Reinvention in der Industrie",
+      "veranstalter": "Beispiel-Verband",
+      "ort": "Musterhaus Davos",
+      "adresse": "Promenade 77\n7270 Davos Platz",
+      "qr": [{ "bild": "bilder/qr-lunch.svg" }]
+    },
+    {
+      "id": "panel",
+      "typ": "event",
+      "datum": "2027-01-19",
+      "von": "16:00",
+      "bis": "17:00",
+      "einlass": "15:30",
+      "titel": "Panel: Future of Work",
+      "veranstalter": "Beispiel-Forum",
+      "ort": "Pavillon an der Promenade (Beispiel)",
+      "adresse": "Promenade 72\n7270 Davos Platz",
+      "infos": { "Rolle": "Panelist", "Treffpunkt Speaker": "15:15 am Seiteneingang", "Moderation": "Tom Test" }
     },
     {
       "id": "nightcap",
@@ -82,8 +142,19 @@
       "veranstalter": "Beispiel-Netzwerk",
       "ort": "Beispiel Lounge",
       "adresse": "Promenade 120\n7270 Davos Platz",
-      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Gästeliste-Code" }],
+      "qr": [{ "bild": "bilder/qr-nightcap.svg", "titel": "Gästeliste-Code" }],
       "infos": { "Begleitung": "Nicht möglich", "Garderobe": "Vorhanden" }
+    },
+    {
+      "id": "run",
+      "typ": "termin",
+      "datum": "2027-01-20",
+      "von": "07:00",
+      "bis": "07:45",
+      "titel": "Morgenlauf am See",
+      "ort": "Treffpunkt Hotel Beispielhof",
+      "adresse": "Promenade 10\n7270 Davos Platz",
+      "notiz": "Spikes mitnehmen, der Weg ist oft vereist."
     },
     {
       "id": "ai-lunch",
@@ -95,20 +166,48 @@
       "titel": "AI Lunch",
       "ort": "Hotel Belvedere",
       "adresse": "Promenade 89\n7270 Davos Platz",
-      "qr": [{ "bild": "bilder/beispiel-qr.svg" }]
+      "qr": [{ "bild": "bilder/qr-dinner.svg", "titel": "Einladung AI Lunch" }]
     },
     {
-      "id": "panel",
+      "id": "workshop",
       "typ": "event",
       "datum": "2027-01-20",
-      "von": "16:00",
-      "bis": "17:00",
-      "einlass": "15:30",
-      "titel": "Panel: Future of Work",
-      "veranstalter": "Beispiel-Forum",
-      "ort": "Pavillon an der Promenade (Beispiel)",
-      "adresse": "Promenade 72\n7270 Davos Platz",
-      "infos": { "Rolle": "Panelist", "Treffpunkt Speaker": "15:15 am Seiteneingang" }
+      "von": "15:00",
+      "bis": "16:30",
+      "einlass": "14:45",
+      "titel": "Workshop: OKRs on Steroids",
+      "veranstalter": "Gedankenfabrik",
+      "ort": "Beispiel House, Raum 2",
+      "adresse": "Promenade 67\n7270 Davos Platz",
+      "qr": [{ "bild": "bilder/qr-house.svg", "titel": "Zutritt Beispiel House" }],
+      "infos": { "Teilnehmende": "ca. 25", "Material": "Flipchart, Karten liegen bereit" }
+    },
+    {
+      "id": "gala",
+      "typ": "event",
+      "datum": "2027-01-20",
+      "von": "19:30",
+      "einlass": "19:00",
+      "titel": "Gala Night",
+      "veranstalter": "Beispiel-Stiftung",
+      "ort": "Kongresszentrum (Beispiel)",
+      "adresse": "Talstrasse 49a\n7270 Davos Platz",
+      "qr": [
+        { "bild": "bilder/qr-gala.svg", "titel": "Ticket Gala Night", "hinweis": "Eingang Süd" },
+        { "bild": "bilder/qr-nightcap.svg", "titel": "Garderobenmarke" }
+      ],
+      "infos": { "Dresscode": "Black Tie", "Shuttle": "Ab Hotel Beispielhof um 18:40" }
+    },
+    {
+      "id": "abschluss",
+      "typ": "termin",
+      "datum": "2027-01-21",
+      "von": "09:00",
+      "bis": "10:00",
+      "titel": "Abschlussfrühstück & Follow-ups",
+      "ort": "Hotel Beispielhof",
+      "adresse": "Promenade 10\n7270 Davos Platz",
+      "notiz": "Kontakte exportieren, Follow-ups verteilen."
     },
     {
       "id": "abreise",
@@ -121,7 +220,7 @@
         { "zug": "RE", "richtung": "Landquart", "von": "Davos Platz", "ab": "14:40", "gleisAb": "1", "nach": "Landquart", "an": "16:05", "gleisAn": "4" },
         { "zug": "IC 3", "richtung": "Basel SBB", "von": "Landquart", "ab": "16:18", "gleisAb": "2", "nach": "Zürich HB", "an": "17:23", "gleisAn": "33" }
       ],
-      "qr": [{ "bild": "bilder/beispiel-qr.svg", "titel": "Bahnticket Rückreise" }],
+      "qr": [{ "bild": "bilder/qr-bahn.svg", "titel": "Bahnticket Rückreise" }],
       "infos": { "Platz": "Wagen 8, Platz 21", "Klasse": "1. Klasse" }
     }
   ]
