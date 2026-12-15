@@ -31,10 +31,10 @@ button:hover{background:var(--green);color:var(--navy)}
   <div class="rule"></div>
   <p>So sieht die App auf dem iPhone aus, mit acht Beispielkontakten und einer Beispielagenda über vier Tage. Alles ist klickbar:</p>
   <ol>
-    <li>Einen Kontakt antippen und bearbeiten</li>
-    <li>„Neuer Kontakt“ › „Ohne QR-Code anlegen“</li>
-    <li>„Export“ zeigt CSV und Text</li>
-    <li>Drei Punkte oben rechts › „Agenda“, dann einen Termin antippen</li>
+    <li>Schedule: oben einen Tag wählen, dann einen Termin antippen</li>
+    <li>Unten „Kontakte“, dann das Plus: Foto und Notiz, speichern</li>
+    <li>Kontakt öffnen › drei Punkte › Bearbeiten oder Teilen (PDF)</li>
+    <li>„Mehr“ › Alle Kontakte exportieren</li>
   </ol>
   <button type="button" id="reset">Demo zurücksetzen</button>
   <p class="note">Die Kamera und der Sprung in die LinkedIn-App funktionieren nur auf dem iPhone. Die Demo speichert getrennt von den echten Daten. Die echte App fragt zuerst nach dem Passwort, die Vorschau nicht.</p>
@@ -202,28 +202,45 @@ h1 .n{font-weight:500;color:var(--blue)}
 .files-empty{font-size:14px;color:var(--muted)}
 .files-busy{font-size:14px;color:var(--blue);font-weight:600;margin-top:8px;display:none}
 .files-busy.on{display:block}
-/* Badge / Visitenkarte */
-.name-miss{display:none;align-items:center;gap:10px;margin:-6px 0 18px;padding:12px 14px;background:var(--ice);border-left:4px solid var(--navy);font-size:15px;line-height:1.35;font-weight:600;color:var(--navy);cursor:pointer}
-.name-miss.on{display:flex}
-.name-miss b{text-decoration:underline;text-underline-offset:3px}
-.badge-btn{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em;cursor:pointer;margin-bottom:12px}
-.badge-btn:active{background:var(--ice)}
-.badge-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.badge-img{display:none;margin:0 0 8px;background:var(--ice);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
-.badge-img.on{display:block}
-.badge-img img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
-.badge-hint{display:none;font-size:14px;line-height:1.4;color:var(--muted);margin-bottom:18px}
-.badge-hint.on{display:block}
-.badge-ai{display:none;align-items:center;gap:12px;justify-content:space-between;margin:0 0 18px;padding:12px 14px;background:var(--ice);font-size:15px;line-height:1.35}
-.badge-ai.on{display:flex}
-.badge-ai.err{border-left:4px solid var(--navy)}
-.badge-ai button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:15px}
-.badge-ai .spin{flex:0 0 auto;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.badge-ai .spin{animation:none}}
-.ki-key{width:100%;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:var(--white);-webkit-appearance:none;font-family:ui-monospace,Menlo,monospace;font-size:15px}
-.ki-state{font-size:15px;font-weight:700;color:var(--navy);margin:-6px 0 18px}
-.sheet-body .small a{color:var(--navy)}
+/* ---------- Leiste unten ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--white);border-top:1px solid var(--line);display:none;grid-template-columns:1fr 1fr 1fr;padding:6px 8px calc(var(--sb) + 6px)}
+.tabbar.on{display:grid}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:12px;font-weight:700;color:var(--muted)}
+.tabbar svg{width:25px;height:25px}
+.tabbar button[aria-current=&quot;page&quot;]{color:var(--navy)}
+.tabbar button[aria-current=&quot;page&quot;]::before{content:&quot;&quot;;position:absolute;top:-7px;left:50%;width:44px;height:3px;margin-left:-22px;background:var(--navy)}
+.tabbar .mid svg{width:28px;height:28px}
+.fab{position:fixed;right:20px;bottom:calc(var(--sb) + 86px);z-index:7;width:62px;height:62px;background:var(--navy);color:var(--white);font-size:36px;font-weight:400;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(5,37,153,.55)}
+.fab:active{background:var(--green);color:var(--navy)}
+/* Tage im Schedule */
+.days{display:flex;gap:6px;overflow-x:auto;padding:12px 20px 0;margin:2px -20px 0;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;min-width:58px;min-height:52px;padding:4px 10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.days button b{font-size:15px;font-weight:800;color:var(--navy)}
+.days button span{font-size:12px;color:var(--muted);font-weight:600}
+.days button.today span{color:var(--blue)}
+.days button[aria-pressed=&quot;true&quot;]{background:var(--navy);border-color:var(--navy)}
+.days button[aria-pressed=&quot;true&quot;] b,.days button[aria-pressed=&quot;true&quot;] span{color:var(--white)}
+/* Kontaktseite */
+.c-body{padding:14px 20px calc(var(--sb) + 40px)}
+.c-body .when{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.c-body h2{font-size:30px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--navy);margin:6px 0 4px;word-break:break-word}
+.c-body h2.empty{color:rgba(5,37,153,.35)}
+.c-body .rl{font-size:16px;margin-bottom:16px}
+.c-body .thumbs{margin:6px 0 18px}
+.c-note{white-space:pre-line;background:var(--ice);padding:14px 16px;font-size:16px;margin-bottom:18px}
+.top-more{width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:4px}
+.top-more i{display:block;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.top-more[aria-expanded=&quot;true&quot;]{background:var(--ice)}
+.more-f{border-top:1px solid var(--line);margin-top:8px}
+.more-f summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);cursor:pointer}
+.more-f summary::-webkit-details-marker{display:none}
+.more-f summary::after{content:&quot;+&quot;;font-size:24px;font-weight:500}
+.more-f[open] summary::after{content:&quot;–&quot;}
+.files-actions.three{grid-template-columns:1fr 1fr 1fr}
+.files-actions.three label,.files-actions.three button{font-size:14px;padding:0 6px;text-align:center;line-height:1.15}
+.files-actions .qr{border:1px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:800}
+.menu .red{color:#b00020}
 .viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
 .viewer.on{display:flex}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
@@ -254,7 +271,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 
 /* ---------- Agenda ---------- */
 .ag-sub{margin-top:8px;font-size:15px;color:var(--muted)}
-.ag-list{padding:0 0 calc(var(--sb) + 48px)}
+.ag-list{padding:0 0 calc(var(--sb) + 120px)}
 .day{padding:22px 20px 2px}
 .day-h{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:12px}
 .day-h b{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
@@ -352,12 +369,12 @@ h1 .n{font-weight:500;color:var(--blue)}
 &lt;/head&gt;
 &lt;body&gt;
 
-&lt;!-- ================= Liste ================= --&gt;
+&lt;!-- ================= Kontakte ================= --&gt;
 &lt;section class=&quot;view&quot; id=&quot;list&quot;&gt;
   &lt;header class=&quot;top&quot;&gt;
     &lt;div class=&quot;brand&quot;&gt;
       &lt;span class=&quot;eyebrow&quot;&gt;WEF Davos · Gedankenfabrik&lt;/span&gt;
-      &lt;span class=&quot;brand-r&quot;&gt;&lt;span class=&quot;shapes&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;s-c&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-q&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-t&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-b&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;button class=&quot;more&quot; type=&quot;button&quot; data-act=&quot;menu&quot; aria-label=&quot;Menü&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;&lt;/span&gt;
+      &lt;span class=&quot;shapes&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;s-c&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-q&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-t&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-b&quot;&gt;&lt;/i&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;h1&gt;Kontakte &lt;span class=&quot;n&quot; id=&quot;count&quot;&gt;&lt;/span&gt;&lt;/h1&gt;
     &lt;input class=&quot;search&quot; id=&quot;q&quot; type=&quot;search&quot; placeholder=&quot;Suchen&quot; aria-label=&quot;Kontakte durchsuchen&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot;&gt;
@@ -367,21 +384,19 @@ h1 .n{font-weight:500;color:var(--blue)}
     &lt;button type=&quot;button&quot; data-act=&quot;export&quot;&gt;Exportieren&lt;/button&gt;
   &lt;/div&gt;
   &lt;ul class=&quot;list&quot; id=&quot;items&quot;&gt;&lt;/ul&gt;
-  &lt;div class=&quot;dock&quot;&gt;
-    &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-act=&quot;new&quot;&gt;&lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt; Neuer Kontakt&lt;/button&gt;
-    &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-act=&quot;export&quot; aria-label=&quot;Exportieren&quot;&gt;Export&lt;/button&gt;
-  &lt;/div&gt;
+  &lt;button class=&quot;fab&quot; type=&quot;button&quot; data-act=&quot;new&quot; aria-label=&quot;Neuer Kontakt&quot;&gt;+&lt;/button&gt;
 &lt;/section&gt;
 
-&lt;!-- ================= Agenda ================= --&gt;
+&lt;!-- ================= Schedule ================= --&gt;
 &lt;section class=&quot;view&quot; id=&quot;agenda&quot;&gt;
   &lt;header class=&quot;top&quot;&gt;
     &lt;div class=&quot;brand&quot;&gt;
-      &lt;span class=&quot;eyebrow&quot;&gt;WEF Davos · Gedankenfabrik&lt;/span&gt;
-      &lt;span class=&quot;brand-r&quot;&gt;&lt;span class=&quot;shapes&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;s-c&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-q&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-t&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-b&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;button class=&quot;more&quot; type=&quot;button&quot; data-act=&quot;menu&quot; aria-label=&quot;Menü&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;&lt;/span&gt;
+      &lt;span class=&quot;eyebrow&quot; id=&quot;agWho&quot;&gt;WEF Davos · Gedankenfabrik&lt;/span&gt;
+      &lt;span class=&quot;shapes&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;s-c&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-q&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-t&quot;&gt;&lt;/i&gt;&lt;i class=&quot;s-b&quot;&gt;&lt;/i&gt;&lt;/span&gt;
     &lt;/div&gt;
-    &lt;h1&gt;Agenda &lt;span class=&quot;n&quot; id=&quot;agWho&quot;&gt;&lt;/span&gt;&lt;/h1&gt;
+    &lt;h1 id=&quot;agTitle&quot;&gt;Schedule&lt;/h1&gt;
     &lt;p class=&quot;ag-sub&quot; id=&quot;agSub&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;days&quot; id=&quot;agDays&quot; role=&quot;group&quot; aria-label=&quot;Tag wählen&quot;&gt;&lt;/div&gt;
   &lt;/header&gt;
   &lt;div class=&quot;ag-list&quot; id=&quot;agItems&quot;&gt;&lt;/div&gt;
 &lt;/section&gt;
@@ -413,103 +428,82 @@ h1 .n{font-weight:500;color:var(--blue)}
   &lt;div class=&quot;frame&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;bar&quot;&gt;&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;scan-ui&quot;&gt;
     &lt;div class=&quot;scan-head&quot;&gt;
-      &lt;span class=&quot;eyebrow&quot;&gt;QR-Code scannen&lt;/span&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;LinkedIn-QR scannen&lt;/span&gt;
       &lt;button class=&quot;scan-x&quot; type=&quot;button&quot; data-act=&quot;cancelScan&quot;&gt;Abbrechen&lt;/button&gt;
     &lt;/div&gt;
     &lt;div class=&quot;scan-foot&quot;&gt;
       &lt;p class=&quot;scan-msg&quot; id=&quot;scanMsg&quot;&gt;Halte den &lt;b&gt;LinkedIn-QR-Code&lt;/b&gt; deines Gegenübers in den Rahmen.&lt;/p&gt;
       &lt;div class=&quot;scan-err&quot; id=&quot;scanErr&quot;&gt;&lt;/div&gt;
-      &lt;button class=&quot;btn btn-ghost btn-wide&quot; type=&quot;button&quot; data-act=&quot;manual&quot;&gt;Ohne QR-Code anlegen&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/section&gt;
 
-&lt;!-- ================= Bearbeiten ================= --&gt;
+&lt;!-- ================= Neuer Kontakt / Bearbeiten ================= --&gt;
 &lt;section class=&quot;view&quot; id=&quot;edit&quot;&gt;
   &lt;div class=&quot;edit-top&quot;&gt;
-    &lt;button type=&quot;button&quot; data-act=&quot;back&quot;&gt;‹ Liste&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;eLeft&quot; data-act=&quot;ecancel&quot;&gt;Abbrechen&lt;/button&gt;
     &lt;span class=&quot;saved&quot; id=&quot;saved&quot;&gt;Gespeichert&lt;/span&gt;
-    &lt;button type=&quot;button&quot; class=&quot;done&quot; data-act=&quot;back&quot;&gt;Fertig&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;done&quot; id=&quot;eRight&quot; data-act=&quot;esave&quot;&gt;Speichern&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class=&quot;edit-body&quot;&gt;
     &lt;div class=&quot;when&quot; id=&quot;eWhen&quot;&gt;&lt;/div&gt;
     &lt;h2 id=&quot;eTitle&quot;&gt;&lt;/h2&gt;
-    &lt;label class=&quot;name-miss&quot; id=&quot;nameMiss&quot;&gt;Name fehlt noch. &lt;b&gt;Badge oder Visitenkarte fotografieren&lt;/b&gt;&lt;input type=&quot;file&quot; class=&quot;badge-in&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
-
-    &lt;div id=&quot;liBox&quot;&gt;
-      &lt;a class=&quot;btn btn-primary btn-wide li-btn&quot; id=&quot;liOpen&quot; href=&quot;#&quot; rel=&quot;noopener&quot;&gt;&lt;span class=&quot;in&quot;&gt;in&lt;/span&gt; In LinkedIn vernetzen&lt;/a&gt;
-      &lt;div class=&quot;li-url&quot; id=&quot;liUrl&quot;&gt;&lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;span class=&quot;lbl&quot;&gt;Priorität&lt;/span&gt;
-    &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Priorität&quot;&gt;
-      &lt;button type=&quot;button&quot; data-p=&quot;hoch&quot;&gt;Hoch&lt;/button&gt;
-      &lt;button type=&quot;button&quot; data-p=&quot;mittel&quot;&gt;Mittel&lt;/button&gt;
-      &lt;button type=&quot;button&quot; data-p=&quot;niedrig&quot;&gt;Niedrig&lt;/button&gt;
-    &lt;/div&gt;
 
     &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;f-note&quot;&gt;Gesprächsnotiz&lt;/label&gt;
-      &lt;div class=&quot;tip&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;Ins Feld tippen, dann das &lt;b&gt;Mikrofon&lt;/b&gt; der Tastatur. Sag &lt;b&gt;Name und Firma&lt;/b&gt; gleich am Anfang mit, der LinkedIn-Link enthält den Namen nicht immer.&lt;/span&gt;&lt;/div&gt;
-      &lt;textarea id=&quot;f-note&quot; data-f=&quot;note&quot; autocapitalize=&quot;sentences&quot;&gt;&lt;/textarea&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;span class=&quot;lbl&quot;&gt;Fotos &amp;amp; Dateien&lt;/span&gt;
-      &lt;div class=&quot;files-actions&quot;&gt;
+      &lt;span class=&quot;lbl&quot;&gt;Fotos&lt;/span&gt;
+      &lt;div class=&quot;files-actions three&quot;&gt;
         &lt;label class=&quot;cam&quot;&gt;Foto aufnehmen&lt;input type=&quot;file&quot; id=&quot;inCam&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
         &lt;label class=&quot;add&quot;&gt;Hinzufügen&lt;input type=&quot;file&quot; id=&quot;inAdd&quot; multiple&gt;&lt;/label&gt;
+        &lt;button type=&quot;button&quot; class=&quot;qr&quot; data-act=&quot;scanli&quot;&gt;LinkedIn-QR scannen&lt;/button&gt;
       &lt;/div&gt;
       &lt;div class=&quot;thumbs&quot; id=&quot;thumbs&quot;&gt;&lt;/div&gt;
-      &lt;p class=&quot;files-empty&quot; id=&quot;filesEmpty&quot;&gt;Noch nichts angehängt. Ein gemeinsames Foto oder die Visitenkarte, zum Beispiel für einen LinkedIn-Beitrag.&lt;/p&gt;
+      &lt;p class=&quot;files-empty&quot; id=&quot;filesEmpty&quot;&gt;Badge, Visitenkarte, ein gemeinsames Foto. Ist auf einem Foto ein LinkedIn-QR-Code, speichert die App den Link mit.&lt;/p&gt;
       &lt;p class=&quot;files-busy&quot; id=&quot;filesBusy&quot;&gt;Wird gespeichert …&lt;/p&gt;
     &lt;/div&gt;
 
-    &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;liBox&quot;&gt;
+      &lt;a class=&quot;btn btn-primary btn-wide li-btn&quot; id=&quot;liOpen&quot; data-li href=&quot;#&quot; rel=&quot;noopener&quot;&gt;&lt;span class=&quot;in&quot;&gt;in&lt;/span&gt; In LinkedIn vernetzen&lt;/a&gt;
+      &lt;div class=&quot;li-url&quot; id=&quot;liUrl&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
 
-    &lt;label class=&quot;badge-btn&quot; id=&quot;badgeBtn&quot;&gt;Badge oder Visitenkarte fotografieren&lt;input type=&quot;file&quot; class=&quot;badge-in&quot; accept=&quot;image/*&quot; capture=&quot;environment&quot;&gt;&lt;/label&gt;
-    &lt;figure class=&quot;badge-img&quot; id=&quot;badgeImg&quot;&gt;&lt;/figure&gt;
-    &lt;div class=&quot;badge-ai&quot; id=&quot;badgeAi&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
-    &lt;p class=&quot;badge-hint&quot; id=&quot;badgeHint&quot;&gt;Im Foto auf den Namen &lt;b&gt;tippen und halten&lt;/b&gt;, „Kopieren“ wählen und unten ins Feld einfügen. Firma und Rolle genauso.&lt;/p&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label for=&quot;f-note&quot;&gt;Notizen&lt;/label&gt;
+      &lt;div class=&quot;tip&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;Ins Feld tippen, dann das &lt;b&gt;Mikrofon&lt;/b&gt; der Tastatur: wo, wer, worüber ihr gesprochen habt.&lt;/span&gt;&lt;/div&gt;
+      &lt;textarea id=&quot;f-note&quot; data-f=&quot;note&quot; autocapitalize=&quot;sentences&quot;&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
 
-    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-name&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;f-name&quot; data-f=&quot;name&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-company&quot;&gt;Firma&lt;/label&gt;&lt;input id=&quot;f-company&quot; data-f=&quot;company&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-role&quot;&gt;Rolle&lt;/label&gt;&lt;input id=&quot;f-role&quot; data-f=&quot;role&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-place&quot;&gt;Ort / Anlass&lt;/label&gt;&lt;input id=&quot;f-place&quot; data-f=&quot;place&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-followup&quot;&gt;Follow-up&lt;/label&gt;&lt;textarea id=&quot;f-followup&quot; data-f=&quot;followup&quot; style=&quot;min-height:90px&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
-    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-linkedin&quot;&gt;LinkedIn-Link&lt;/label&gt;&lt;input id=&quot;f-linkedin&quot; data-f=&quot;linkedin&quot; type=&quot;url&quot; inputmode=&quot;url&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot;&gt;&lt;/div&gt;
-
-    &lt;button type=&quot;button&quot; class=&quot;del&quot; data-act=&quot;delete&quot;&gt;Kontakt löschen&lt;/button&gt;
+    &lt;details class=&quot;more-f&quot; id=&quot;moreF&quot;&gt;
+      &lt;summary&gt;Weitere Felder&lt;/summary&gt;
+      &lt;span class=&quot;lbl&quot;&gt;Priorität&lt;/span&gt;
+      &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Priorität&quot;&gt;
+        &lt;button type=&quot;button&quot; data-p=&quot;hoch&quot;&gt;Hoch&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-p=&quot;mittel&quot;&gt;Mittel&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-p=&quot;niedrig&quot;&gt;Niedrig&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-name&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;f-name&quot; data-f=&quot;name&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-company&quot;&gt;Firma&lt;/label&gt;&lt;input id=&quot;f-company&quot; data-f=&quot;company&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-role&quot;&gt;Rolle&lt;/label&gt;&lt;input id=&quot;f-role&quot; data-f=&quot;role&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-place&quot;&gt;Ort / Anlass&lt;/label&gt;&lt;input id=&quot;f-place&quot; data-f=&quot;place&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-followup&quot;&gt;Nächster Schritt&lt;/label&gt;&lt;textarea id=&quot;f-followup&quot; data-f=&quot;followup&quot; style=&quot;min-height:90px&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;f-linkedin&quot;&gt;LinkedIn-Link&lt;/label&gt;&lt;input id=&quot;f-linkedin&quot; data-f=&quot;linkedin&quot; type=&quot;url&quot; inputmode=&quot;url&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot;&gt;&lt;/div&gt;
+    &lt;/details&gt;
   &lt;/div&gt;
 &lt;/section&gt;
 
-&lt;!-- ================= KI-Erkennung ================= --&gt;
-&lt;section class=&quot;view&quot; id=&quot;ki&quot;&gt;
+&lt;!-- ================= Kontakt ================= --&gt;
+&lt;section class=&quot;view&quot; id=&quot;contact&quot;&gt;
   &lt;div class=&quot;edit-top&quot;&gt;
-    &lt;button type=&quot;button&quot; data-act=&quot;back&quot;&gt;‹ Liste&lt;/button&gt;
-    &lt;span&gt;&lt;/span&gt;&lt;span style=&quot;width:60px&quot;&gt;&lt;/span&gt;
+    &lt;button type=&quot;button&quot; data-act=&quot;tolist&quot;&gt;‹ Kontakte&lt;/button&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;top-more&quot; data-act=&quot;cmenu&quot; aria-label=&quot;Kontakt-Menü&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;sheet-body&quot;&gt;
-    &lt;h2&gt;Badge-Erkennung&lt;/h2&gt;
-    &lt;p class=&quot;lead&quot;&gt;Claude liest Name, Firma und Rolle aus dem Foto von Badge oder Visitenkarte und trägt sie in die leeren Felder ein. Dafür braucht die App einmal einen API-Schlüssel von Anthropic.&lt;/p&gt;
-    &lt;p class=&quot;ki-state&quot; id=&quot;kiState&quot;&gt;&lt;/p&gt;
-    &lt;div class=&quot;field&quot;&gt;
-      &lt;label for=&quot;kiKey&quot;&gt;API-Schlüssel&lt;/label&gt;
-      &lt;input id=&quot;kiKey&quot; class=&quot;ki-key&quot; type=&quot;password&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;sk-ant-…&quot;&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;stack&quot;&gt;
-      &lt;button class=&quot;btn btn-primary btn-wide&quot; type=&quot;button&quot; data-act=&quot;kisave&quot;&gt;Schlüssel speichern&lt;/button&gt;
-      &lt;button class=&quot;btn btn-ghost btn-wide&quot; type=&quot;button&quot; data-act=&quot;kidel&quot;&gt;Schlüssel entfernen&lt;/button&gt;
-    &lt;/div&gt;
-    &lt;p class=&quot;small&quot; style=&quot;margin-top:18px&quot;&gt;Den Schlüssel gibt es unter &lt;a href=&quot;https://console.anthropic.com/settings/keys&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;console.anthropic.com&lt;/a&gt; (eigenes Konto mit Guthaben). Er bleibt nur auf diesem iPhone und steht nicht im Quelltext. Ein Foto kostet weniger als einen Cent.&lt;/p&gt;
-    &lt;p class=&quot;small&quot;&gt;Nur das Badge-Foto geht zur Erkennung an Anthropic, keine Notizen und keine anderen Kontakte. Ohne Netz oder ohne Schlüssel bleibt alles wie bisher: Name im Foto antippen und halten, kopieren, einfügen.&lt;/p&gt;
-  &lt;/div&gt;
+  &lt;div class=&quot;c-body&quot; id=&quot;cBody&quot;&gt;&lt;/div&gt;
 &lt;/section&gt;
 
 &lt;!-- ================= Export ================= --&gt;
 &lt;section class=&quot;view&quot; id=&quot;export&quot;&gt;
   &lt;div class=&quot;edit-top&quot;&gt;
-    &lt;button type=&quot;button&quot; data-act=&quot;back&quot;&gt;‹ Liste&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-act=&quot;tolist&quot;&gt;‹ Kontakte&lt;/button&gt;
     &lt;span&gt;&lt;/span&gt;&lt;span style=&quot;width:60px&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class=&quot;sheet-body&quot;&gt;
@@ -542,13 +536,13 @@ h1 .n{font-weight:500;color:var(--blue)}
   &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-act=&quot;qrclose&quot;&gt;Schließen&lt;/button&gt;
 &lt;/div&gt;
 
-&lt;div class=&quot;menu&quot; id=&quot;menu&quot; role=&quot;menu&quot; aria-label=&quot;Navigation&quot;&gt;
-  &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;go&quot; data-to=&quot;list&quot;&gt;&lt;i class=&quot;mi s-c&quot;&gt;&lt;/i&gt;Kontakte&lt;/button&gt;
-  &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;go&quot; data-to=&quot;agenda&quot;&gt;&lt;i class=&quot;mi s-q&quot;&gt;&lt;/i&gt;Agenda&lt;/button&gt;
-  &lt;div class=&quot;sep&quot;&gt;&lt;/div&gt;
-  &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;go&quot; data-to=&quot;ki&quot;&gt;&lt;i class=&quot;mi s-t&quot;&gt;&lt;/i&gt;Badge-Erkennung&lt;/button&gt;
-  &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; class=&quot;m-lock&quot; data-act=&quot;lock&quot;&gt;Sperren&lt;/button&gt;
-&lt;/div&gt;
+&lt;div class=&quot;menu&quot; id=&quot;menu&quot; role=&quot;menu&quot; aria-label=&quot;Menü&quot;&gt;&lt;/div&gt;
+
+&lt;nav class=&quot;tabbar&quot; id=&quot;tabbar&quot; aria-label=&quot;Hauptmenü&quot;&gt;
+  &lt;button type=&quot;button&quot; data-act=&quot;go&quot; data-to=&quot;list&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M4 21c1-4 4-6 8-6s7 2 8 6&quot;/&gt;&lt;/svg&gt;Kontakte&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;mid&quot; data-act=&quot;go&quot; data-to=&quot;agenda&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;16&quot;/&gt;&lt;path d=&quot;M3 10h18M8 3v4M16 3v4&quot;/&gt;&lt;/svg&gt;Schedule&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-act=&quot;mehr&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;5&quot; cy=&quot;12&quot; r=&quot;1.5&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1.5&quot;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;12&quot; r=&quot;1.5&quot;/&gt;&lt;/svg&gt;Mehr&lt;/button&gt;
+&lt;/nav&gt;
 
 &lt;!-- ================= Sperrbildschirm ================= --&gt;
 &lt;section class=&quot;view&quot; id=&quot;lock&quot;&gt;
@@ -10675,7 +10669,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 &#x27;use strict&#x27;;
 
 /* ---------- Speicher ---------- */
-const K = { kiKey:&#x27;davos-demo.kiKey&#x27;, contacts:&#x27;davos-demo.contacts.v1&#x27;, ui:&#x27;davos-demo.ui.v1&#x27;, lastExport:&#x27;davos-demo.lastExport&#x27;, lastPlace:&#x27;davos-demo.lastPlace&#x27; };
+const K = { contacts:&#x27;davos-demo.contacts.v1&#x27;, ui:&#x27;davos-demo.ui.v1&#x27;, lastExport:&#x27;davos-demo.lastExport&#x27;, lastPlace:&#x27;davos-demo.lastPlace&#x27; };
 const ls = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ setTimeout(() =&gt; toast(&#x27;Speichern fehlgeschlagen. Bitte sofort exportieren.&#x27;), 0); return false; } }
@@ -10718,7 +10712,9 @@ if (!ls.get(&#x27;davos-demo.seeded&#x27;, false)) {
   }, 0);
 }
 
+try { localStorage.removeItem(&#x27;davos-demo.kiKey&#x27;); } catch(e){}   // früherer API-Schlüssel, wird nicht mehr gebraucht
 const save = () =&gt; ls.set(K.contacts, contacts);
+const live = () =&gt; contacts.filter(c =&gt; !c.draft);   // Entwürfe (Neuer Kontakt, noch nicht gespeichert) zählen nirgends mit
 if (navigator.storage &amp;&amp; navigator.storage.persist) navigator.storage.persist().catch(()=&gt;{});
 
 /* ---------- Fotos &amp; Dateien (IndexedDB, für größere Daten) ---------- */
@@ -10788,20 +10784,24 @@ let toastT;
 function toast(msg){ const t = $(&#x27;#toast&#x27;); t.textContent = msg; t.classList.add(&#x27;on&#x27;); clearTimeout(toastT); toastT = setTimeout(()=&gt;t.classList.remove(&#x27;on&#x27;), 2600); }
 
 /* ---------- Ansichten ---------- */
-let ui = ls.get(K.ui, { view:&#x27;list&#x27;, id:null });
+let ui = ls.get(K.ui, { view:&#x27;agenda&#x27;, id:null });
+const TOP = [&#x27;list&#x27;, &#x27;agenda&#x27;];
 function show(view, id){
   if (view !== &#x27;scan&#x27;) stopScan();
   closeMenu();
   if (ui.view === &#x27;agenda&#x27; &amp;&amp; view === &#x27;event&#x27;) agScroll = window.scrollY;
   const back = ui.view === &#x27;event&#x27; &amp;&amp; view === &#x27;agenda&#x27;;
-  ui = { view: view === &#x27;scan&#x27; ? &#x27;list&#x27; : view, id: id ?? null };
-  ls.set(K.ui, ui);
+  if (view !== &#x27;scan&#x27;){ ui = { view, id: id ?? null }; ls.set(K.ui, ui); }   // beim Scannen bleibt der Kontakt gemerkt
   document.querySelectorAll(&#x27;.view&#x27;).forEach(v =&gt; v.classList.toggle(&#x27;on&#x27;, v.id === view));
+  $(&#x27;#tabbar&#x27;).classList.toggle(&#x27;on&#x27;, TOP.includes(view));
+  document.querySelectorAll(&#x27;#tabbar [data-to]&#x27;).forEach(b =&gt; {
+    if (b.dataset.to === view) b.setAttribute(&#x27;aria-current&#x27;, &#x27;page&#x27;); else b.removeAttribute(&#x27;aria-current&#x27;);
+  });
   window.scrollTo(0, 0);
   if (view === &#x27;list&#x27;) renderList();
   if (view === &#x27;edit&#x27;) renderEdit(id);
+  if (view === &#x27;contact&#x27;) renderContact(id);
   if (view === &#x27;export&#x27;) renderExport();
-  if (view === &#x27;ki&#x27;) renderKi();
   if (view === &#x27;scan&#x27;) startScan();
   if (view === &#x27;agenda&#x27;) renderAgenda(back ? agScroll : null);
   if (view === &#x27;event&#x27;) renderEvent(id);
@@ -10810,15 +10810,16 @@ function show(view, id){
 /* ---------- Liste ---------- */
 function renderList(){
   const q = $(&#x27;#q&#x27;).value.trim().toLowerCase();
-  const sorted = [...contacts].sort((a,b) =&gt; b.createdAt.localeCompare(a.createdAt));
+  const all = live();
+  const sorted = [...all].sort((a,b) =&gt; b.createdAt.localeCompare(a.createdAt));
   const rows = q ? sorted.filter(c =&gt; [c.name,c.company,c.role,c.place,c.note,c.followup,c.linkedin].join(&#x27; &#x27;).toLowerCase().includes(q)) : sorted;
-  $(&#x27;#count&#x27;).textContent = contacts.length ? contacts.length : &#x27;&#x27;;
+  $(&#x27;#count&#x27;).textContent = all.length ? all.length : &#x27;&#x27;;
   const ul = $(&#x27;#items&#x27;);
-  if (!contacts.length){
+  if (!all.length){
     ul.innerHTML = `&lt;li class=&quot;empty-state&quot;&gt;
       &lt;svg width=&quot;96&quot; height=&quot;40&quot; viewBox=&quot;0 0 96 40&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;18&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;#126AF8&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;6&quot; width=&quot;28&quot; height=&quot;28&quot; fill=&quot;#052599&quot;/&gt;&lt;path d=&quot;M76 34 L88 6 L96 34Z&quot; fill=&quot;#69EE71&quot;/&gt;&lt;/svg&gt;
       &lt;h2&gt;Noch keine Kontakte&lt;/h2&gt;
-      &lt;p&gt;Tippe unten auf „Neuer Kontakt“ und scanne den LinkedIn-QR-Code deines Gegenübers.&lt;/p&gt;&lt;/li&gt;`;
+      &lt;p&gt;Tippe unten rechts auf das Plus, mach ein Foto vom Badge und sprich deine Notizen ein.&lt;/p&gt;&lt;/li&gt;`;
   } else if (!rows.length){
     ul.innerHTML = `&lt;li class=&quot;empty-state&quot;&gt;&lt;h2&gt;Nichts gefunden&lt;/h2&gt;&lt;p&gt;Kein Kontakt passt zu „${esc(q)}“.&lt;/p&gt;&lt;/li&gt;`;
   } else {
@@ -10827,7 +10828,7 @@ function renderList(){
       return `&lt;li&gt;&lt;button class=&quot;item&quot; type=&quot;button&quot; data-open=&quot;${c.id}&quot;&gt;
         &lt;span class=&quot;prio p-${esc(c.priority)}&quot; title=&quot;Priorität ${esc(c.priority)}&quot;&gt;&lt;/span&gt;
         &lt;span class=&quot;t&quot;&gt;
-          &lt;span class=&quot;nm${c.name ? &#x27;&#x27; : &#x27; empty&#x27;}&quot;&gt;${esc(c.name || &#x27;Name fehlt noch&#x27;)}&lt;/span&gt;
+          &lt;span class=&quot;nm${c.name ? &#x27;&#x27; : &#x27; empty&#x27;}&quot;&gt;${esc(c.name || &#x27;Name folgt&#x27;)}&lt;/span&gt;
           ${sub ? `&lt;span class=&quot;sub&quot; style=&quot;display:block&quot;&gt;${esc(sub)}&lt;/span&gt;` : &#x27;&#x27;}
           &lt;span class=&quot;meta&quot;&gt;&lt;span&gt;${esc(fmtShort(c.createdAt))}&lt;/span&gt;${c.place ? `&lt;span&gt;${esc(c.place)}&lt;/span&gt;` : &#x27;&#x27;}&lt;span class=&quot;att&quot; data-att=&quot;${c.id}&quot;&gt;&lt;/span&gt;&lt;/span&gt;
           ${c.note ? `&lt;span class=&quot;note&quot;&gt;${esc(c.note)}&lt;/span&gt;` : &#x27;&#x27;}
@@ -10841,7 +10842,7 @@ function renderList(){
 }
 function unexported(){
   const last = ls.get(K.lastExport, null);
-  return contacts.filter(c =&gt; !last || (c.updatedAt || c.createdAt) &gt; last).length;
+  return live().filter(c =&gt; !last || (c.updatedAt || c.createdAt) &gt; last).length;
 }
 function renderRemind(){
   const n = unexported(), box = $(&#x27;#remind&#x27;);
@@ -10883,13 +10884,22 @@ function nameFromSlug(u){
   if (parts.length &lt; 2 || parts.some(p =&gt; /\d/.test(p))) return &#x27;&#x27;;
   return parts.map(p =&gt; p.charAt(0).toUpperCase() + p.slice(1)).join(&#x27; &#x27;);
 }
+// QR-Inhalt in einen Kontakt übernehmen: Link immer, Name/Firma/Rolle nur in leere Felder
+function applyQR(c, text){
+  const r = parseQR(text), isLi = /linkedin\.com/i.test(r.linkedin || &#x27;&#x27;);
+  if (!isLi &amp;&amp; !r.name) return false;   // weder LinkedIn noch Visitenkarte (vCard)
+  if (isLi || /^https?:\/\//i.test(r.linkedin || &#x27;&#x27;)) c.linkedin = r.linkedin;
+  for (const k of [&#x27;name&#x27;, &#x27;company&#x27;, &#x27;role&#x27;]) if (r[k] &amp;&amp; !(c[k] || &#x27;&#x27;).trim()) c[k] = r[k];
+  c.updatedAt = new Date().toISOString(); save();
+  return true;
+}
 function createContact(data){
   const now = new Date().toISOString();
   const c = {
     id: uid(), createdAt: now, updatedAt: now,
     name: data.name || &#x27;&#x27;, company: data.company || &#x27;&#x27;, role: data.role || &#x27;&#x27;,
     linkedin: data.linkedin || &#x27;&#x27;, place: ls.get(K.lastPlace, &#x27;&#x27;),
-    note: &#x27;&#x27;, followup: &#x27;&#x27;, priority: &#x27;mittel&#x27;
+    note: &#x27;&#x27;, followup: &#x27;&#x27;, priority: &#x27;mittel&#x27;, draft: !!data.draft
   };
   contacts.push(c); save();
   return c;
@@ -10935,9 +10945,11 @@ function tick(){
   if (code &amp;&amp; code.data){
     busy = true;
     if (navigator.vibrate) navigator.vibrate(40);
-    const c = createContact(parseQR(code.data));
+    const c = contacts.find(x =&gt; x.id === ui.id);
+    if (!c){ show(&#x27;list&#x27;); return; }
+    const got = applyQR(c, code.data);
     show(&#x27;edit&#x27;, c.id);
-    toast(c.linkedin ? &#x27;Kontakt angelegt. Jetzt in LinkedIn vernetzen.&#x27; : &#x27;Kontakt angelegt.&#x27;);
+    toast(got ? &#x27;LinkedIn-Link gespeichert. Jetzt vernetzen.&#x27; : &#x27;Das war kein LinkedIn-Code.&#x27;);
   }
 }
 
@@ -10947,6 +10959,11 @@ function renderEdit(id){
   current = contacts.find(c =&gt; c.id === id);
   if (!current){ show(&#x27;list&#x27;); return; }
   $(&#x27;#eWhen&#x27;).textContent = fmtLong(current.createdAt);
+  const isNew = !!current.draft;
+  $(&#x27;#eLeft&#x27;).textContent = isNew ? &#x27;Abbrechen&#x27; : &#x27;‹ Kontakt&#x27;;
+  $(&#x27;#eLeft&#x27;).dataset.act = isNew ? &#x27;ecancel&#x27; : &#x27;esave&#x27;;
+  $(&#x27;#eRight&#x27;).textContent = isNew ? &#x27;Speichern&#x27; : &#x27;Fertig&#x27;;
+  $(&#x27;#moreF&#x27;).open = !isNew &amp;&amp; [&#x27;name&#x27;,&#x27;company&#x27;,&#x27;role&#x27;,&#x27;place&#x27;,&#x27;followup&#x27;].some(k =&gt; (current[k] || &#x27;&#x27;).trim());
   updateTitle();
   document.querySelectorAll(&#x27;[data-f]&#x27;).forEach(el =&gt; { el.value = current[el.dataset.f] || &#x27;&#x27;; });
   document.querySelectorAll(&#x27;.seg button&#x27;).forEach(b =&gt; b.setAttribute(&#x27;aria-pressed&#x27;, String(b.dataset.p === current.priority)));
@@ -10965,157 +10982,60 @@ async function renderFiles(){
   if (!current || current.id !== cid) return;
   thumbUrls.forEach(u =&gt; URL.revokeObjectURL(u)); thumbUrls = [];
   list.sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt));
-  renderBadge(list.filter(isBadge).pop());
   $(&#x27;#filesEmpty&#x27;).style.display = list.length ? &#x27;none&#x27; : &#x27;&#x27;;
   $(&#x27;#thumbs&#x27;).innerHTML = list.map(f =&gt; {
     if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); thumbUrls.push(u); return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot; aria-label=&quot;${esc(f.name)}&quot;&gt;&lt;img src=&quot;${u}&quot; alt=&quot;&quot;&gt;&lt;/button&gt;`; }
     return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot;&gt;&lt;span class=&quot;doc&quot;&gt;&lt;/span&gt;&lt;span class=&quot;fn&quot;&gt;${esc(f.name)}&lt;/span&gt;&lt;/button&gt;`;
   }).join(&#x27;&#x27;);
 }
-const isBadge = f =&gt; /^badge\./i.test(f.name) &amp;&amp; /^image\//.test(f.type);
-let badgeUrl = &#x27;&#x27;;
-function renderBadge(f){
-  if (badgeUrl){ URL.revokeObjectURL(badgeUrl); badgeUrl = &#x27;&#x27;; }
-  const fig = $(&#x27;#badgeImg&#x27;);
-  if (f){ badgeUrl = URL.createObjectURL(f.blob); fig.innerHTML = `&lt;img src=&quot;${badgeUrl}&quot; alt=&quot;Badge oder Visitenkarte&quot;&gt;`; }
-  else fig.innerHTML = &#x27;&#x27;;
-  fig.classList.toggle(&#x27;on&#x27;, !!f);
-  $(&#x27;#badgeHint&#x27;).classList.toggle(&#x27;on&#x27;, !!f);
-  if (badgeJob !== (current &amp;&amp; current.id)){
-    const empty = current &amp;&amp; !(current.name || &#x27;&#x27;).trim();
-    badgeStatus(f &amp;&amp; empty &amp;&amp; ls.get(K.kiKey, &#x27;&#x27;) ? &#x27;&lt;span style=&quot;flex:1&quot;&gt;Name noch leer.&lt;/span&gt;&lt;button type=&quot;button&quot; data-act=&quot;badgeai&quot;&gt;Mit Claude auslesen&lt;/button&gt;&#x27; : &#x27;&#x27;);
-  }
-  $(&#x27;#badgeBtn&#x27;).firstChild.textContent = f ? &#x27;Neues Foto von Badge oder Karte&#x27; : &#x27;Badge oder Visitenkarte fotografieren&#x27;;
-}
-/* ---------- Badge mit Claude auslesen ---------- */
-const BADGE_SCHEMA = { type:&#x27;object&#x27;, additionalProperties:false, required:[&#x27;name&#x27;,&#x27;company&#x27;,&#x27;role&#x27;], properties:{
-  name:{ type:&#x27;string&#x27;, description:&#x27;Vor- und Nachname der Person, wie auf dem Badge, ohne Anrede. Leer, wenn nicht lesbar.&#x27; },
-  company:{ type:&#x27;string&#x27;, description:&#x27;Organisation oder Firma. Leer, wenn nicht lesbar.&#x27; },
-  role:{ type:&#x27;string&#x27;, description:&#x27;Funktion oder Titel, falls angegeben. Sonst leer.&#x27; } } };
-const BADGE_PROMPT = &#x27;Das Foto zeigt ein Konferenz-Badge (z. B. WEF Davos) oder eine Visitenkarte. Lies Name, Organisation und Funktion der Person ab und gib sie genau so zurück, wie sie dort stehen. Erfinde nichts: Was nicht klar lesbar ist, bleibt leer. Ignoriere Veranstaltungslogos, Badge-Kategorien (z. B. Participant, Media, Staff), Barcodes und Sponsoren.&#x27;;
-let badgeJob = null;
-function badgeStatus(html, mode){
-  const b = $(&#x27;#badgeAi&#x27;);
-  b.innerHTML = html; b.classList.toggle(&#x27;on&#x27;, !!html); b.classList.toggle(&#x27;err&#x27;, mode === &#x27;err&#x27;);
-}
-async function jpegBase64(blob, max = 1568){
-  const url = URL.createObjectURL(blob);
-  try {
-    const img = await new Promise((res, rej) =&gt; { const i = new Image(); i.onload = () =&gt; res(i); i.onerror = rej; i.src = url; });
-    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-    const cv = document.createElement(&#x27;canvas&#x27;);
-    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
-    cv.getContext(&#x27;2d&#x27;).drawImage(img, 0, 0, cv.width, cv.height);
-    return cv.toDataURL(&#x27;image/jpeg&#x27;, .85).split(&#x27;,&#x27;)[1];
-  } finally { URL.revokeObjectURL(url); }
-}
-async function askClaude(b64, key, withFallback = true){
-  const headers = { &#x27;content-type&#x27;:&#x27;application/json&#x27;, &#x27;x-api-key&#x27;:key, &#x27;anthropic-version&#x27;:&#x27;2026-10-21&#x27;, &#x27;anthropic-dangerous-direct-browser-access&#x27;:&#x27;true&#x27; };
-  const body = {
-    model:&#x27;claude-opus-5-5&#x27;, max_tokens:2000,
-    output_config:{ effort:&#x27;low&#x27;, format:{ type:&#x27;json_schema&#x27;, schema:BADGE_SCHEMA } },
-    messages:[{ role:&#x27;user&#x27;, content:[
-      { type:&#x27;image&#x27;, source:{ type:&#x27;base64&#x27;, media_type:&#x27;image/jpeg&#x27;, data:b64 } },
-      { type:&#x27;text&#x27;, text:BADGE_PROMPT } ] }]
-  };
-  if (withFallback){ headers[&#x27;anthropic-beta&#x27;] = &#x27;server-side-fallback-2026-07-01&#x27;; body.fallbacks = &#x27;default&#x27;; }
-  const ctl = new AbortController(), t = setTimeout(() =&gt; ctl.abort(), 45000);
-  let res;
-  try { res = await fetch(&#x27;https://api.anthropic.com/v1/messages&#x27;, { method:&#x27;POST&#x27;, headers, body:JSON.stringify(body), signal:ctl.signal }); }
-  finally { clearTimeout(t); }
-  const data = await res.json().catch(() =&gt; ({}));
-  if (!res.ok){
-    // Falls das Konto die Ausweich-Option nicht kennt: einmal ohne sie versuchen.
-    if (res.status === 400 &amp;&amp; withFallback &amp;&amp; /fallback/i.test(JSON.stringify(data))) return askClaude(b64, key, false);
-    const e = new Error((data.error &amp;&amp; data.error.message) || (&#x27;HTTP &#x27; + res.status)); e.status = res.status; throw e;
-  }
-  if (data.stop_reason === &#x27;refusal&#x27;){ const e = new Error(&#x27;refusal&#x27;); e.status = &#x27;refusal&#x27;; throw e; }
-  const txt = (data.content || []).filter(b =&gt; b.type === &#x27;text&#x27;).map(b =&gt; b.text).join(&#x27;&#x27;);
-  const out = JSON.parse(txt);
-  return { name:String(out.name || &#x27;&#x27;).trim(), company:String(out.company || &#x27;&#x27;).trim(), role:String(out.role || &#x27;&#x27;).trim() };
-}
-function badgeError(e){
-  if (!navigator.onLine || e.name === &#x27;TypeError&#x27; || e.name === &#x27;AbortError&#x27;) return &#x27;Gerade kein Netz. Später noch einmal versuchen, das Foto ist gespeichert.&#x27;;
-  if (e.status === 401 || e.status === 403) return &#x27;Der API-Schlüssel wird nicht angenommen. Bitte im Menü unter „Badge-Erkennung“ prüfen.&#x27;;
-  if (e.status === 402 || /credit|balance/i.test(e.message)) return &#x27;Das Guthaben im Anthropic-Konto ist aufgebraucht.&#x27;;
-  if (e.status === 429 || e.status === 529) return &#x27;Claude ist gerade ausgelastet. Gleich noch einmal versuchen.&#x27;;
-  if (e.status === &#x27;refusal&#x27;) return &#x27;Claude konnte dieses Foto nicht auslesen.&#x27;;
-  return &#x27;Das hat nicht geklappt. Noch einmal versuchen oder den Namen im Foto kopieren.&#x27;;
-}
-async function readBadge(cid){
-  const key = ls.get(K.kiKey, &#x27;&#x27;);
-  if (!key || badgeJob === cid) return;
-  badgeJob = cid;
-  let list = [];
-  try { list = await FDB.byContact(cid); } catch(e){}
-  const f = list.filter(isBadge).sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt)).pop();
-  if (!f){ badgeJob = null; return; }
-  const here = () =&gt; current &amp;&amp; current.id === cid &amp;&amp; $(&#x27;#edit&#x27;).classList.contains(&#x27;on&#x27;);
-  if (here()) badgeStatus(&#x27;&lt;span class=&quot;spin&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;Claude liest das Badge …&lt;/span&gt;&#x27;);
-  try {
-    const r = await askClaude(await jpegBase64(f.blob), key);
-    const c = contacts.find(x =&gt; x.id === cid); if (!c) return;
-    const filled = [];
-    for (const [k, label] of [[&#x27;name&#x27;,&#x27;Name&#x27;],[&#x27;company&#x27;,&#x27;Firma&#x27;],[&#x27;role&#x27;,&#x27;Rolle&#x27;]]){
-      if (r[k] &amp;&amp; !(c[k] || &#x27;&#x27;).trim()){ c[k] = r[k]; filled.push(label); }
-    }
-    if (filled.length){ c.updatedAt = new Date().toISOString(); save(); }
-    if (here()){
-      document.querySelectorAll(&#x27;[data-f]&#x27;).forEach(el =&gt; { el.value = current[el.dataset.f] || &#x27;&#x27;; });
-      updateTitle();
-      const found = [r.name, r.company, r.role].filter(Boolean).length;
-      badgeStatus(filled.length
-        ? `&lt;span style=&quot;flex:1&quot;&gt;&lt;b&gt;${filled.join(&#x27;, &#x27;)}&lt;/b&gt; aus dem Badge übernommen. Bitte kurz prüfen.&lt;/span&gt;`
-        : found ? &#x27;&lt;span style=&quot;flex:1&quot;&gt;Die Felder waren schon ausgefüllt, nichts überschrieben.&lt;/span&gt;&#x27;
-                : &#x27;&lt;span style=&quot;flex:1&quot;&gt;Auf dem Foto war nichts Lesbares. Näher ran und noch einmal fotografieren.&lt;/span&gt;&#x27;);
-    } else if (filled.length) toast(&#x27;Badge ausgelesen: &#x27; + (c.name || c.company));
-  } catch(e){
-    if (here()) badgeStatus(`&lt;span style=&quot;flex:1&quot;&gt;${esc(badgeError(e))}&lt;/span&gt;&lt;button type=&quot;button&quot; data-act=&quot;badgeai&quot;&gt;Erneut&lt;/button&gt;`, &#x27;err&#x27;);
-  } finally { badgeJob = null; }
-}
-function readBadgeNow(){ if (current) readBadge(current.id); }
-function renderKi(){
-  const k = ls.get(K.kiKey, &#x27;&#x27;);
-  $(&#x27;#kiKey&#x27;).value = &#x27;&#x27;;
-  $(&#x27;#kiState&#x27;).textContent = k ? `Eingerichtet (Schlüssel endet auf …${k.slice(-4)}).` : &#x27;Noch kein Schlüssel hinterlegt.&#x27;;
-  document.querySelector(&#x27;[data-act=&quot;kidel&quot;]&#x27;).style.display = k ? &#x27;&#x27; : &#x27;none&#x27;;
-}
 async function addFiles(fileList, cid = current &amp;&amp; current.id){
   if (!cid || !fileList || !fileList.length) return;
   const busy = $(&#x27;#filesBusy&#x27;);
   busy.classList.add(&#x27;on&#x27;);
-  let ok = 0;
+  let ok = 0, foundLi = false;
   for (const file of fileList){
     try {
       const p = await prepareFile(file);
       await FDB.put({ id:uid(), cid, name:p.name, type:p.type, size:p.blob.size, blob:p.blob, createdAt:new Date().toISOString() });
       ok++;
+      const c = contacts.find(x =&gt; x.id === cid);
+      if (c &amp;&amp; !c.linkedin &amp;&amp; /^image\//.test(p.type)){
+        const q = await qrInImage(p.blob);
+        if (q &amp;&amp; applyQR(c, q)){ foundLi = true; if (current &amp;&amp; current.id === cid){ document.querySelectorAll(&#x27;[data-f]&#x27;).forEach(el =&gt; { el.value = current[el.dataset.f] || &#x27;&#x27;; }); updateTitle(); updateLinkedIn(); } }
+      }
     } catch(e){ toast(&#x27;Eine Datei konnte nicht gespeichert werden. Ist der Speicher voll?&#x27;); }
   }
   busy.classList.remove(&#x27;on&#x27;);
-  if (ok){ const c = contacts.find(x =&gt; x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(ok === 1 ? &#x27;Gespeichert.&#x27; : ok + &#x27; Dateien gespeichert.&#x27;); }
+  if (ok){ const c = contacts.find(x =&gt; x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(foundLi ? &#x27;Foto gespeichert, LinkedIn-Link erkannt.&#x27; : ok === 1 ? &#x27;Gespeichert.&#x27; : ok + &#x27; Dateien gespeichert.&#x27;); }
   refreshFiles();
+}
+async function qrInImage(blob){
+  if (!window.jsQR) return &#x27;&#x27;;
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) =&gt; { const i = new Image(); i.onload = () =&gt; res(i); i.onerror = rej; i.src = url; });
+    for (const max of [1000, 1800]){
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement(&#x27;canvas&#x27;); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+      const g = cv.getContext(&#x27;2d&#x27;, { willReadFrequently:true }); g.drawImage(img, 0, 0, cv.width, cv.height);
+      const code = jsQR(g.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts:&#x27;attemptBoth&#x27; });
+      if (code &amp;&amp; code.data) return code.data;
+    }
+  } catch(e){} finally { URL.revokeObjectURL(url); }
+  return &#x27;&#x27;;
 }
 function refreshFiles(){
   if ($(&#x27;#edit&#x27;).classList.contains(&#x27;on&#x27;)) renderFiles();
+  if ($(&#x27;#contact&#x27;).classList.contains(&#x27;on&#x27;)) renderContact(ui.id);
   if ($(&#x27;#event&#x27;).classList.contains(&#x27;on&#x27;)) renderEvFiles();
 }
-document.querySelectorAll(&#x27;.badge-in&#x27;).forEach(el =&gt; el.addEventListener(&#x27;change&#x27;, async e =&gt; {
-  const f = e.target.files &amp;&amp; e.target.files[0]; e.target.value = &#x27;&#x27;;
-  if (!f || !current) return;
-  const cid = current.id;
-  await addFiles([new File([f], &#x27;badge.&#x27; + ((f.name.match(/\.(\w+)$/) || [, &#x27;jpg&#x27;])[1]), { type:f.type })]);
-  if (ls.get(K.kiKey, &#x27;&#x27;)) readBadge(cid);
-  const img = $(&#x27;#badgeImg&#x27;);
-  if (img.classList.contains(&#x27;on&#x27;)) setTimeout(() =&gt; img.scrollIntoView({ behavior:&#x27;smooth&#x27;, block:&#x27;start&#x27; }), 80);
-}));
 [&#x27;#inCam&#x27;, &#x27;#inAdd&#x27;].forEach(sel =&gt; $(sel).addEventListener(&#x27;change&#x27;, e =&gt; { addFiles([...e.target.files]); e.target.value = &#x27;&#x27;; }));
 [&#x27;#evCam&#x27;, &#x27;#evAdd&#x27;].forEach(sel =&gt; $(sel).addEventListener(&#x27;change&#x27;, e =&gt; { if (curEvent) addFiles([...e.target.files], &#x27;ag:&#x27; + curEvent.id); e.target.value = &#x27;&#x27;; }));
 
 function fileName(c, f, n){
   const d = new Date(c.createdAt), who = (c.name || c.company || &#x27;Kontakt&#x27;).normalize(&#x27;NFD&#x27;).replace(/[̀-ͯ]/g, &#x27;&#x27;).replace(/[^\w]+/g, &#x27;-&#x27;).replace(/^-|-$/g, &#x27;&#x27;);
   const ext = (f.name.match(/\.(\w{1,5})$/) || [, f.type === &#x27;image/jpeg&#x27; ? &#x27;jpg&#x27; : &#x27;bin&#x27;])[1].toLowerCase();
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${isBadge(f) ? &#x27;Badge-&#x27; : &#x27;&#x27;}${n}.${ext}`;
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${n}.${ext}`;
 }
 async function openViewer(id){
   const f = await FDB.get(id); if (!f) return;
@@ -11143,9 +11063,8 @@ async function shareFiles(files, title){
 }
 function updateTitle(){
   const h = $(&#x27;#eTitle&#x27;);
-  h.textContent = current.name || &#x27;Neuer Kontakt&#x27;;
+  h.textContent = current.name || (current.draft ? &#x27;Neuer Kontakt&#x27; : &#x27;Name folgt&#x27;);
   h.classList.toggle(&#x27;empty&#x27;, !current.name);
-  $(&#x27;#nameMiss&#x27;).classList.toggle(&#x27;on&#x27;, !current.name.trim());
 }
 function updateLinkedIn(){
   const u = current.linkedin;
@@ -11172,9 +11091,7 @@ document.querySelectorAll(&#x27;.seg button&#x27;).forEach(b =&gt; b.addEventLis
   touch();
 }));
 // LinkedIn öffnen: erst die LinkedIn-App (Profil-Links), sonst die Webseite.
-$(&#x27;#liOpen&#x27;).addEventListener(&#x27;click&#x27;, e =&gt; {
-  e.preventDefault();
-  const web = $(&#x27;#liOpen&#x27;).href;
+function openLinkedIn(web){
   if (!navigator.onLine) toast(&#x27;Kein Netz. LinkedIn öffnet sich, sobald Verbindung da ist.&#x27;);
   const m = web.match(/linkedin\.com\/in\/([^\/?#]+)/i);
   if (m &amp;&amp; /iPhone|iPad|iPod/.test(navigator.userAgent)){
@@ -11189,12 +11106,164 @@ $(&#x27;#liOpen&#x27;).addEventListener(&#x27;click&#x27;, e =&gt; {
   } else {
     window.open(web, &#x27;_blank&#x27;);
   }
-});
+}
+const liHref = u =&gt; /^https?:\/\//i.test(u) ? u : &#x27;https://&#x27; + u;
+
+/* ---------- Kontaktseite ---------- */
+let cThumbUrls = [], pdfJob = null;
+async function renderContact(id){
+  const c = contacts.find(x =&gt; x.id === id &amp;&amp; !x.draft);
+  if (!c){ show(&#x27;list&#x27;); return; }
+  current = c;
+  const sub = [c.role, c.company].filter(Boolean).join(&#x27; · &#x27;);
+  const rows = [[&#x27;Ort / Anlass&#x27;, c.place], [&#x27;Priorität&#x27;, prioLabel(c.priority)], [&#x27;Nächster Schritt&#x27;, c.followup]].filter(r =&gt; r[1]);
+  $(&#x27;#cBody&#x27;).innerHTML = `
+    &lt;div class=&quot;when&quot;&gt;${esc(fmtLong(c.createdAt))}&lt;/div&gt;
+    &lt;h2 class=&quot;${c.name ? &#x27;&#x27; : &#x27;empty&#x27;}&quot;&gt;${esc(c.name || &#x27;Name folgt&#x27;)}&lt;/h2&gt;
+    ${sub ? `&lt;p class=&quot;rl&quot;&gt;${esc(sub)}&lt;/p&gt;` : &#x27;&lt;p class=&quot;rl&quot;&gt;&lt;/p&gt;&#x27;}
+    ${c.linkedin ? `&lt;a class=&quot;btn btn-primary btn-wide li-btn&quot; data-li href=&quot;${esc(liHref(c.linkedin))}&quot; rel=&quot;noopener&quot;&gt;&lt;span class=&quot;in&quot;&gt;in&lt;/span&gt; In LinkedIn vernetzen&lt;/a&gt;&lt;div class=&quot;li-url&quot;&gt;${esc(c.linkedin.replace(/^https?:\/\/(www\.)?/, &#x27;&#x27;))}&lt;/div&gt;` : &#x27;&#x27;}
+    &lt;div class=&quot;thumbs&quot; id=&quot;cThumbs&quot;&gt;&lt;/div&gt;
+    ${c.note ? `&lt;span class=&quot;lbl&quot;&gt;Notizen&lt;/span&gt;&lt;div class=&quot;c-note&quot;&gt;${esc(c.note)}&lt;/div&gt;` : &#x27;&#x27;}
+    ${rows.length ? `&lt;dl class=&quot;kv&quot;&gt;${rows.map(([k, v]) =&gt; `&lt;div&gt;&lt;dt&gt;${esc(k)}&lt;/dt&gt;&lt;dd&gt;${esc(v)}&lt;/dd&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/dl&gt;` : &#x27;&#x27;}
+    ${!c.note &amp;&amp; !rows.length ? &#x27;&lt;p class=&quot;files-empty&quot;&gt;Noch keine Notizen. Über die drei Punkte oben rechts bearbeiten.&lt;/p&gt;&#x27; : &#x27;&#x27;}`;
+  let list = [];
+  try { list = await FDB.byContact(c.id); } catch(e){}
+  if (!current || current.id !== c.id) return;
+  cThumbUrls.forEach(u =&gt; URL.revokeObjectURL(u)); cThumbUrls = [];
+  list.sort((a, b) =&gt; a.createdAt.localeCompare(b.createdAt));
+  $(&#x27;#cThumbs&#x27;).innerHTML = list.map(f =&gt; {
+    if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); cThumbUrls.push(u); return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot; aria-label=&quot;${esc(f.name)}&quot;&gt;&lt;img src=&quot;${u}&quot; alt=&quot;&quot;&gt;&lt;/button&gt;`; }
+    return `&lt;button type=&quot;button&quot; data-file=&quot;${f.id}&quot;&gt;&lt;span class=&quot;doc&quot;&gt;&lt;/span&gt;&lt;span class=&quot;fn&quot;&gt;${esc(f.name)}&lt;/span&gt;&lt;/button&gt;`;
+  }).join(&#x27;&#x27;);
+  pdfJob = { id:c.id, stamp:c.updatedAt, p:buildPDF(c, list).catch(() =&gt; null) };   // vorbereiten, damit Teilen sofort geht
+}
+async function shareContact(){
+  const c = current; if (!c) return;
+  if (!pdfJob || pdfJob.id !== c.id || pdfJob.stamp !== c.updatedAt){
+    let list = []; try { list = await FDB.byContact(c.id); } catch(e){}
+    pdfJob = { id:c.id, stamp:c.updatedAt, p:buildPDF(c, list).catch(() =&gt; null) };
+  }
+  const file = await pdfJob.p;
+  if (!file) return toast(&#x27;Das PDF ließ sich nicht erstellen.&#x27;);
+  if (navigator.canShare &amp;&amp; navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file], title:c.name || &#x27;Kontakt&#x27; }); return; }
+    catch(e){ if (e.name === &#x27;AbortError&#x27;) return; }
+  }
+  const a = document.createElement(&#x27;a&#x27;); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() =&gt; URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- PDF (ohne Bibliothek: Helvetica + eingebettete JPEGs) ---------- */
+const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WIN = { &#x27;€&#x27;:0x80,&#x27;‚&#x27;:0x82,&#x27;„&#x27;:0x84,&#x27;…&#x27;:0x85,&#x27;‘&#x27;:0x91,&#x27;’&#x27;:0x92,&#x27;“&#x27;:0x93,&#x27;”&#x27;:0x94,&#x27;•&#x27;:0x95,&#x27;–&#x27;:0x96,&#x27;—&#x27;:0x97 };
+function winBytes(str){   // Text in WinAnsi (deckt Umlaute, ß, € und typografische Zeichen ab)
+  const out = [];
+  for (const ch of String(str).normalize(&#x27;NFC&#x27;)){
+    const cp = ch.codePointAt(0);
+    if (WIN[ch]) out.push(WIN[ch]);
+    else if (cp === 10 || (cp &gt;= 32 &amp;&amp; cp &lt; 127) || (cp &gt;= 160 &amp;&amp; cp &lt;= 255)) out.push(cp);
+    else if (cp === 0x2009 || cp === 0x202F || cp === 0x00A0) out.push(32);
+    else out.push(63);   // ?
+  }
+  return out;
+}
+const charW = (b, bold) =&gt; ((b &gt;= 32 &amp;&amp; b &lt; 127) ? HW[b - 32] : (b === 0xDF ? 611 : 556)) * (bold ? 1.08 : 1);
+const textW = (bytes, size, bold) =&gt; bytes.reduce((s, b) =&gt; s + charW(b, bold), 0) * size / 1000;
+function wrap(str, size, width, bold){
+  const lines = [];
+  for (const para of String(str || &#x27;&#x27;).split(/\n/)){
+    const words = winBytes(para).reduce((a, b) =&gt; { if (b === 32) a.push([]); else a[a.length - 1].push(b); return a; }, [[]]);
+    let line = [];
+    for (let w of words){
+      const cand = line.length ? [...line, 32, ...w] : w;
+      if (textW(cand, size, bold) &lt;= width || !line.length){
+        while (textW(w, size, bold) &gt; width &amp;&amp; w.length &gt; 1){   // überlange Wörter (Links) hart umbrechen
+          let k = w.length; while (k &gt; 1 &amp;&amp; textW(w.slice(0, k), size, bold) &gt; width) k--;
+          lines.push(line.length ? [...line, 32, ...w.slice(0, k)] : w.slice(0, k)); line = []; w = w.slice(k);
+        }
+        line = line.length &amp;&amp; textW([...line, 32, ...w], size, bold) &lt;= width ? [...line, 32, ...w] : (line.length ? (lines.push(line), w) : w);
+      } else { lines.push(line); line = w; }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+const pdfStr = bytes =&gt; &#x27;(&#x27; + bytes.map(b =&gt; b === 40 || b === 41 || b === 92 ? &#x27;\\&#x27; + String.fromCharCode(b) : String.fromCharCode(b)).join(&#x27;&#x27;) + &#x27;)&#x27;;
+async function jpegFor(blob, max = 1600){
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) =&gt; { const i = new Image(); i.onload = () =&gt; res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement(&#x27;canvas&#x27;); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    const g = cv.getContext(&#x27;2d&#x27;); g.fillStyle = &#x27;#fff&#x27;; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+    const b = await new Promise(res =&gt; cv.toBlob(res, &#x27;image/jpeg&#x27;, .82));
+    return { bytes:new Uint8Array(await b.arrayBuffer()), w:cv.width, h:cv.height };
+  } finally { URL.revokeObjectURL(url); }
+}
+async function buildPDF(c, files){
+  const W = 595, H = 842, M = 48, CW = W - 2 * M;
+  const imgs = [];
+  for (const f of files.filter(f =&gt; /^image\//.test(f.type))){ try { imgs.push(await jpegFor(f.blob)); } catch(e){} }
+  const others = files.filter(f =&gt; !/^image\//.test(f.type)).map(f =&gt; f.name);
+  const pages = []; let ops = [], y = H - M;
+  const newPage = () =&gt; { pages.push(ops); ops = []; y = H - M; };
+  const need = h =&gt; { if (y - h &lt; M) newPage(); };
+  const navy = &#x27;0.02 0.145 0.6 rg&#x27;, ink = &#x27;0.086 0.004 0.137 rg&#x27;, grey = &#x27;0.4 0.4 0.45 rg&#x27;;
+  const text = (str, size, bold, color, gap = 4) =&gt; {
+    for (const ln of wrap(str, size, CW, bold)){
+      need(size + gap);
+      y -= size;
+      ops.push(`BT ${color} /${bold ? &#x27;F2&#x27; : &#x27;F1&#x27;} ${size} Tf ${M} ${y.toFixed(1)} Td ${pdfStr(ln)} Tj ET`);
+      y -= gap;
+    }
+  };
+  const label = s =&gt; { y -= 10; text(s.toUpperCase(), 9, true, navy, 3); };
+  text(&#x27;WEF Davos · Kontakt&#x27;, 9, true, navy, 8);
+  text(c.name || &#x27;Name folgt&#x27;, 24, true, navy, 6);
+  const sub = [c.role, c.company].filter(Boolean).join(&#x27; · &#x27;);
+  if (sub) text(sub, 13, false, ink, 4);
+  text(fmtLong(c.createdAt) + (c.place ? &#x27; · &#x27; + c.place : &#x27;&#x27;), 10, false, grey, 2);
+  ops.push(`${navy} ${M} ${(y - 10).toFixed(1)} ${CW} 1.2 re f`); y -= 16;
+  const fields = [[&#x27;LinkedIn&#x27;, c.linkedin], [&#x27;Priorität&#x27;, prioLabel(c.priority)], [&#x27;Nächster Schritt&#x27;, c.followup], [&#x27;Notizen&#x27;, c.note]].filter(r =&gt; (r[1] || &#x27;&#x27;).trim());
+  for (const [k, v] of fields){ label(k); text(v, 11, false, ink, 4); }
+  if (others.length){ label(&#x27;Weitere Dateien (nicht im PDF)&#x27;); text(others.join(&#x27;, &#x27;), 10, false, grey, 3); }
+  imgs.forEach((im, i) =&gt; {
+    const maxH = 360, k = Math.min(CW / im.w, maxH / im.h), w = im.w * k, h = im.h * k;
+    if (i === 0){ y -= 6; label(&#x27;Fotos&#x27;); }
+    need(h + 12); y -= h;
+    ops.push(`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${M} ${y.toFixed(1)} cm /Im${i} Do Q`); y -= 12;
+  });
+  pages.push(ops);
+  // Objekte: 1 Katalog, 2 Seiten, 3/4 Schriften, dann Bilder, dann je Seite Inhalt + Seite
+  const enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const push = x =&gt; { const b = typeof x === &#x27;string&#x27; ? Uint8Array.from(x, ch =&gt; ch.charCodeAt(0) &amp; 255) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) =&gt; { offs[n] = len; push(`${n} 0 obj\n`); body(); push(&#x27;\nendobj\n&#x27;); };
+  push(&#x27;%PDF-1.4\n%\xE2\xE3\xCF\xD3\n&#x27;);
+  const imgBase = 5, pageBase = imgBase + imgs.length;
+  const kids = pages.map((_, i) =&gt; `${pageBase + i * 2 + 1} 0 R`).join(&#x27; &#x27;);
+  const xobj = imgs.map((_, i) =&gt; `/Im${i} ${imgBase + i} 0 R`).join(&#x27; &#x27;);
+  obj(1, () =&gt; push(&#x27;&lt;&lt; /Type /Catalog /Pages 2 0 R &gt;&gt;&#x27;));
+  obj(2, () =&gt; push(`&lt;&lt; /Type /Pages /Kids [${kids}] /Count ${pages.length} &gt;&gt;`));
+  obj(3, () =&gt; push(&#x27;&lt;&lt; /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding &gt;&gt;&#x27;));
+  obj(4, () =&gt; push(&#x27;&lt;&lt; /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding &gt;&gt;&#x27;));
+  imgs.forEach((im, i) =&gt; obj(imgBase + i, () =&gt; { push(`&lt;&lt; /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} &gt;&gt;\nstream\n`); push(im.bytes); push(&#x27;\nendstream&#x27;); }));
+  pages.forEach((p, i) =&gt; {
+    const content = p.join(&#x27;\n&#x27;);
+    obj(pageBase + i * 2, () =&gt; { push(`&lt;&lt; /Length ${content.length} &gt;&gt;\nstream\n`); push(content); push(&#x27;\nendstream&#x27;); });
+    obj(pageBase + i * 2 + 1, () =&gt; push(`&lt;&lt; /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources &lt;&lt; /Font &lt;&lt; /F1 3 0 R /F2 4 0 R &gt;&gt; /XObject &lt;&lt; ${xobj} &gt;&gt; &gt;&gt; /Contents ${pageBase + i * 2} 0 R &gt;&gt;`));
+  });
+  const n = pageBase + pages.length * 2, xref = len;
+  push(`xref\n0 ${n}\n0000000000 65535 f \n` + offs.slice(1, n).map(o =&gt; String(o).padStart(10, &#x27;0&#x27;) + &#x27; 00000 n \n&#x27;).join(&#x27;&#x27;));
+  push(`trailer\n&lt;&lt; /Size ${n} /Root 1 0 R &gt;&gt;\nstartxref\n${xref}\n%%EOF`);
+  const who = (c.name || c.company || &#x27;Kontakt&#x27;).normalize(&#x27;NFD&#x27;).replace(/[\u0300-\u036f]/g, &#x27;&#x27;).replace(/[^\w]+/g, &#x27;-&#x27;).replace(/^-|-$/g, &#x27;&#x27;);
+  return new File(parts, `${who}_Davos.pdf`, { type:&#x27;application/pdf&#x27; });
+}
 
 /* ---------- Export ---------- */
 const COLS = [
   [&#x27;Name&#x27;,&#x27;name&#x27;],[&#x27;Firma&#x27;,&#x27;company&#x27;],[&#x27;Rolle&#x27;,&#x27;role&#x27;],[&#x27;LinkedIn&#x27;,&#x27;linkedin&#x27;],
-  [&#x27;Datum&#x27;,&#x27;createdAt&#x27;],[&#x27;Ort / Anlass&#x27;,&#x27;place&#x27;],[&#x27;Gesprächsnotiz&#x27;,&#x27;note&#x27;],[&#x27;Follow-up&#x27;,&#x27;followup&#x27;],[&#x27;Priorität&#x27;,&#x27;priority&#x27;],
+  [&#x27;Datum&#x27;,&#x27;createdAt&#x27;],[&#x27;Ort / Anlass&#x27;,&#x27;place&#x27;],[&#x27;Notizen&#x27;,&#x27;note&#x27;],[&#x27;Nächster Schritt&#x27;,&#x27;followup&#x27;],[&#x27;Priorität&#x27;,&#x27;priority&#x27;],
   [&#x27;Dateien&#x27;,&#x27;files&#x27;]
 ];
 const prioLabel = p =&gt; ({hoch:&#x27;Hoch&#x27;,mittel:&#x27;Mittel&#x27;,niedrig:&#x27;Niedrig&#x27;}[p] || p);
@@ -11205,25 +11274,25 @@ async function loadFileIndex(){
   try { all = await FDB.all(); } catch(e){}
   all.sort((a,b) =&gt; a.createdAt.localeCompare(b.createdAt));
   for (const f of all){
-    const c = contacts.find(x =&gt; x.id === f.cid); if (!c) continue;
+    const c = contacts.find(x =&gt; x.id === f.cid &amp;&amp; !x.draft); if (!c) continue;
     const arr = fileIndex[c.id] || (fileIndex[c.id] = []);
     arr.push({ name:fileName(c, f, arr.length + 1), rec:f });
   }
   return fileIndex;
 }
 const val = (c, k) =&gt; k === &#x27;createdAt&#x27; ? fmtExport(c.createdAt) : k === &#x27;priority&#x27; ? prioLabel(c.priority) : k === &#x27;files&#x27; ? (fileIndex[c.id] || []).map(x =&gt; x.name).join(&#x27;, &#x27;) : (c[k] || &#x27;&#x27;);
-const ordered = () =&gt; [...contacts].sort((a,b) =&gt; b.createdAt.localeCompare(a.createdAt));
+const ordered = () =&gt; live().sort((a,b) =&gt; b.createdAt.localeCompare(a.createdAt));
 function toCSV(){
   const q = s =&gt; &#x27;&quot;&#x27; + String(s).replace(/&quot;/g, &#x27;&quot;&quot;&#x27;) + &#x27;&quot;&#x27;;
   return &#x27;﻿&#x27; + [COLS.map(c =&gt; q(c[0])).join(&#x27;,&#x27;), ...ordered().map(c =&gt; COLS.map(([,k]) =&gt; q(val(c,k))).join(&#x27;,&#x27;))].join(&#x27;\r\n&#x27;);
 }
 function toText(){
   const d = new Date();
-  const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${contacts.length})`;
+  const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${live().length})`;
   return head + &#x27;\n\n&#x27; + ordered().map(c =&gt; COLS.map(([l,k]) =&gt; `${l}: ${val(c,k)}`).join(&#x27;\n&#x27;)).join(&#x27;\n\n---\n\n&#x27;);
 }
 async function renderExport(){
-  const n = contacts.length, last = ls.get(K.lastExport, null);
+  const n = live().length, last = ls.get(K.lastExport, null);
   $(&#x27;#exLead&#x27;).textContent = `${n} ${n === 1 ? &#x27;Kontakt&#x27; : &#x27;Kontakte&#x27;} insgesamt. ` + (last ? `Letzter Export: ${fmtLong(last)}.` : &#x27;Noch nie exportiert.&#x27;);
   await loadFileIndex();
   const nf = Object.values(fileIndex).reduce((s, a) =&gt; s + a.length, 0);
@@ -11240,7 +11309,7 @@ async function exportFiles(){
 }
 function markExported(){ ls.set(K.lastExport, new Date().toISOString()); }
 async function exportCSV(){
-  if (!contacts.length) return toast(&#x27;Noch keine Kontakte zum Exportieren.&#x27;);
+  if (!live().length) return toast(&#x27;Noch keine Kontakte zum Exportieren.&#x27;);
   await loadFileIndex();
   const d = new Date();
   const name = `davos-kontakte-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
@@ -11257,7 +11326,7 @@ function downloadFile(file){
   markExported(); renderExport(); toast(&#x27;CSV gespeichert.&#x27;);
 }
 async function copyText(){
-  if (!contacts.length) return toast(&#x27;Noch keine Kontakte zum Exportieren.&#x27;);
+  if (!live().length) return toast(&#x27;Noch keine Kontakte zum Exportieren.&#x27;);
   await loadFileIndex();
   const txt = toText();
   try { await navigator.clipboard.writeText(txt); }
@@ -11265,23 +11334,24 @@ async function copyText(){
   markExported(); renderExport(); toast(&#x27;Text kopiert. Jetzt z. B. in Claude oder eine Mail einfügen.&#x27;);
 }
 
-/* ---------- Menü ---------- */
-function toggleMenu(btn){
+/* ---------- Menüs (Kontakt: drei Punkte oben rechts, Mehr: unten rechts) ---------- */
+let menuBtn = null;
+function openMenu(btn, items, below){
   const m = $(&#x27;#menu&#x27;);
-  if (m.classList.contains(&#x27;on&#x27;)) return closeMenu();
+  if (m.classList.contains(&#x27;on&#x27;) &amp;&amp; menuBtn === btn) return closeMenu();
+  closeMenu();
+  m.innerHTML = items.map(([act, label, cls]) =&gt; `&lt;button type=&quot;button&quot; role=&quot;menuitem&quot; data-act=&quot;${act}&quot;${cls ? ` class=&quot;${cls}&quot;` : &#x27;&#x27;}&gt;${label}&lt;/button&gt;`).join(&#x27;&#x27;);
   const r = btn.getBoundingClientRect();
-  m.style.top = Math.round(r.bottom + 6) + &#x27;px&#x27;;
-  m.querySelectorAll(&#x27;[data-to]&#x27;).forEach(b =&gt; {
-    const here = b.dataset.to === &#x27;agenda&#x27; ? [&#x27;agenda&#x27;,&#x27;event&#x27;].includes(ui.view) : [&#x27;list&#x27;,&#x27;edit&#x27;,&#x27;export&#x27;].includes(ui.view);
-    if (here) b.setAttribute(&#x27;aria-current&#x27;, &#x27;page&#x27;); else b.removeAttribute(&#x27;aria-current&#x27;);
-  });
-  m.classList.add(&#x27;on&#x27;);
+  if (below){ m.style.top = Math.round(r.bottom + 6) + &#x27;px&#x27;; m.style.bottom = &#x27;&#x27;; }
+  else { m.style.top = &#x27;auto&#x27;; m.style.bottom = Math.round(window.innerHeight - r.top + 8) + &#x27;px&#x27;; }
+  m.classList.add(&#x27;on&#x27;); menuBtn = btn;
   btn.setAttribute(&#x27;aria-expanded&#x27;, &#x27;true&#x27;);
   m.querySelector(&#x27;button&#x27;).focus({ preventScroll:true });
 }
 function closeMenu(){
   $(&#x27;#menu&#x27;).classList.remove(&#x27;on&#x27;);
-  document.querySelectorAll(&#x27;[data-act=&quot;menu&quot;]&#x27;).forEach(b =&gt; b.setAttribute(&#x27;aria-expanded&#x27;, &#x27;false&#x27;));
+  if (menuBtn) menuBtn.setAttribute(&#x27;aria-expanded&#x27;, &#x27;false&#x27;);
+  menuBtn = null;
 }
 
 /* ---------- Schutz: Agenda liegt nur verschlüsselt auf dem Server (AES-256-GCM, Schlüssel aus dem Passwort) ---------- */
@@ -11348,7 +11418,7 @@ $(&#x27;#lockForm&#x27;).addEventListener(&#x27;submit&#x27;, async e =&gt; {
 });
 
 /* ---------- Agenda ---------- */
-let agenda = null, curEvent = null, agScroll = 0;
+let agenda = null, curEvent = null, agScroll = 0, agDay = null;
 const TYP = { event:&#x27;Event&#x27;, bahn:&#x27;Bahn&#x27;, termin:&#x27;Termin&#x27;, hotel:&#x27;Hotel&#x27;, flug:&#x27;Flug&#x27; };
 function setAgenda(data){
   const list = (data.termine || []).map((t, i) =&gt; ({
@@ -11378,31 +11448,34 @@ function evLine(t){
   return t.ort || &#x27;&#x27;;
 }
 function renderAgenda(restore){
-  $(&#x27;#agWho&#x27;).textContent = agenda &amp;&amp; agenda.person ? agenda.person : &#x27;&#x27;;
-  const box = $(&#x27;#agItems&#x27;);
+  const box = $(&#x27;#agItems&#x27;), strip = $(&#x27;#agDays&#x27;);
+  $(&#x27;#agWho&#x27;).textContent = agenda &amp;&amp; agenda.person ? &#x27;Schedule · &#x27; + agenda.person : &#x27;WEF Davos · Gedankenfabrik&#x27;;
   if (!agenda){
-    $(&#x27;#agSub&#x27;).textContent = &#x27;&#x27;;
+    $(&#x27;#agTitle&#x27;).textContent = &#x27;Schedule&#x27;; $(&#x27;#agSub&#x27;).textContent = &#x27;&#x27;; strip.innerHTML = &#x27;&#x27;; strip.style.display = &#x27;none&#x27;;
     box.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;&lt;h2&gt;Agenda nicht geladen&lt;/h2&gt;&lt;p&gt;Die Agenda ist gerade nicht erreichbar. Einmal mit Netz öffnen, danach geht es auch offline.&lt;/p&gt;&lt;/div&gt;`;
     return;
   }
-  $(&#x27;#agSub&#x27;).textContent = [agenda.titel, agenda.stand ? &#x27;Stand &#x27; + agenda.stand : &#x27;&#x27;].filter(Boolean).join(&#x27; · &#x27;);
   if (!agenda.termine.length){
-    box.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;&lt;h2&gt;Noch keine Termine&lt;/h2&gt;&lt;p&gt;Sobald die Agenda befüllt ist, steht hier alles nach Tagen sortiert.&lt;/p&gt;&lt;/div&gt;`;
+    $(&#x27;#agTitle&#x27;).textContent = &#x27;Schedule&#x27;; $(&#x27;#agSub&#x27;).textContent = agenda.titel || &#x27;&#x27;; strip.innerHTML = &#x27;&#x27;; strip.style.display = &#x27;none&#x27;;
+    box.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;&lt;h2&gt;Noch keine Termine&lt;/h2&gt;&lt;p&gt;Sobald die Agenda befüllt ist, steht hier jeder Tag einzeln.&lt;/p&gt;&lt;/div&gt;`;
     return;
   }
   const now = new Date(), today = todayISO();
   const next = agenda.termine.find(t =&gt; endOf(t) &gt; now);
-  const days = [];
-  agenda.termine.forEach(t =&gt; { const d = days[days.length - 1]; if (d &amp;&amp; d.datum === t.datum) d.list.push(t); else days.push({ datum:t.datum, list:[t] }); });
-  box.innerHTML = (agenda.hinweis ? `&lt;div class=&quot;remind on&quot; style=&quot;margin-top:16px&quot;&gt;&lt;span&gt;${esc(agenda.hinweis)}&lt;/span&gt;&lt;/div&gt;` : &#x27;&#x27;) + days.map(d =&gt; `
-    &lt;section class=&quot;day&quot; id=&quot;day-${d.datum}&quot;&gt;
-      &lt;div class=&quot;day-h&quot;&gt;&lt;b&gt;${esc(dayName(d.datum))}&lt;/b&gt;&lt;span&gt;${esc(dayDate(d.datum))}&lt;/span&gt;${d.datum === today ? &#x27;&lt;span class=&quot;today&quot;&gt;Heute&lt;/span&gt;&#x27; : &#x27;&#x27;}&lt;/div&gt;
-      ${d.list.map(t =&gt; cardHTML(t, now, next)).join(&#x27;&#x27;)}
-    &lt;/section&gt;`).join(&#x27;&#x27;);
+  const days = [...new Set(agenda.termine.map(t =&gt; t.datum))];
+  if (!days.includes(agDay)) agDay = days.includes(today) ? today : (days.find(d =&gt; d &gt; today) || days[days.length - 1]);
+  strip.style.display = &#x27;&#x27;;
+  strip.innerHTML = days.map(d =&gt; `&lt;button type=&quot;button&quot; data-day=&quot;${d}&quot; class=&quot;${d === today ? &#x27;today&#x27; : &#x27;&#x27;}&quot; aria-pressed=&quot;${d === agDay}&quot;&gt;&lt;b&gt;${esc(at(d).toLocaleDateString(&#x27;de-CH&#x27;, { weekday:&#x27;short&#x27; }).replace(&#x27;.&#x27;, &#x27;&#x27;))}&lt;/b&gt;&lt;span&gt;${esc(at(d).toLocaleDateString(&#x27;de-CH&#x27;, { day:&#x27;numeric&#x27;, month:&#x27;numeric&#x27; }))}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;);
+  const sel = strip.querySelector(&#x27;[aria-pressed=&quot;true&quot;]&#x27;); if (sel) sel.scrollIntoView({ block:&#x27;nearest&#x27;, inline:&#x27;center&#x27; });
+  $(&#x27;#agTitle&#x27;).innerHTML = (agDay === today ? &#x27;Heute&#x27; : esc(dayName(agDay))) + ` &lt;span class=&quot;n&quot;&gt;${esc(dayDate(agDay))}&lt;/span&gt;`;
+  $(&#x27;#agSub&#x27;).textContent = [agenda.titel, agenda.stand ? &#x27;Stand &#x27; + agenda.stand : &#x27;&#x27;].filter(Boolean).join(&#x27; · &#x27;);
+  const list = agenda.termine.filter(t =&gt; t.datum === agDay);
+  box.innerHTML = (agenda.hinweis ? `&lt;div class=&quot;remind on&quot; style=&quot;margin-top:16px&quot;&gt;&lt;span&gt;${esc(agenda.hinweis)}&lt;/span&gt;&lt;/div&gt;` : &#x27;&#x27;) +
+    `&lt;section class=&quot;day&quot; id=&quot;day-${agDay}&quot;&gt;${list.map(t =&gt; cardHTML(t, now, next)).join(&#x27;&#x27;)}&lt;/section&gt;`;
   if (restore != null) window.scrollTo(0, restore);
-  else if (next &amp;&amp; next !== agenda.termine[0]){
+  else if (agDay === today &amp;&amp; next &amp;&amp; next.datum === today &amp;&amp; next !== list[0]){
     const el = box.querySelector(`[data-ev=&quot;${CSS.escape(next.id)}&quot;]`);
-    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $(&#x27;#agenda .top&#x27;).offsetHeight - 70);
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $(&#x27;#agenda .top&#x27;).offsetHeight - 16);
   }
 }
 function cardHTML(t, now, next){
@@ -11486,29 +11559,60 @@ async function openEvFile(i){
 }
 
 /* ---------- Aktionen ---------- */
-document.addEventListener(&#x27;click&#x27;, e =&gt; {
-  if ($(&#x27;#menu&#x27;).classList.contains(&#x27;on&#x27;) &amp;&amp; !e.target.closest(&#x27;#menu&#x27;) &amp;&amp; !e.target.closest(&#x27;[data-act=&quot;menu&quot;]&#x27;)){ closeMenu(); return; }
-  const o = e.target.closest(&#x27;[data-open]&#x27;); if (o) return show(&#x27;edit&#x27;, o.dataset.open);
+document.addEventListener(&#x27;click&#x27;, async e =&gt; {
+  if ($(&#x27;#menu&#x27;).classList.contains(&#x27;on&#x27;) &amp;&amp; !e.target.closest(&#x27;#menu&#x27;) &amp;&amp; e.target.closest(&#x27;[aria-haspopup]&#x27;) !== menuBtn){ closeMenu(); return; }
+  const li = e.target.closest(&#x27;[data-li]&#x27;); if (li){ e.preventDefault(); return openLinkedIn(li.href); }
+  const o = e.target.closest(&#x27;[data-open]&#x27;); if (o) return show(&#x27;contact&#x27;, o.dataset.open);
+  const dy = e.target.closest(&#x27;[data-day]&#x27;); if (dy){ agDay = dy.dataset.day; return renderAgenda(); }
   const ev = e.target.closest(&#x27;[data-ev]&#x27;); if (ev) return show(&#x27;event&#x27;, ev.dataset.ev);
   const qb = e.target.closest(&#x27;[data-qr]&#x27;); if (qb) return openQR(+qb.dataset.qr);
   const ef = e.target.closest(&#x27;[data-evfile]&#x27;); if (ef) return openEvFile(+ef.dataset.evfile);
   const fb = e.target.closest(&#x27;[data-file]&#x27;); if (fb) return openViewer(fb.dataset.file);
   const a = e.target.closest(&#x27;[data-act]&#x27;); if (!a) return;
+  if (a.closest(&#x27;#menu&#x27;)) closeMenu();
   switch (a.dataset.act){
-    case &#x27;menu&#x27;: toggleMenu(a); break;
     case &#x27;go&#x27;: show(a.dataset.to); break;
+    case &#x27;mehr&#x27;: openMenu(a, [[&#x27;export&#x27;, &#x27;Alle Kontakte exportieren&#x27;], [&#x27;lock&#x27;, &#x27;Sperren&#x27;]], false); break;
+    case &#x27;cmenu&#x27;: openMenu(a, [[&#x27;cedit&#x27;, &#x27;Bearbeiten&#x27;], [&#x27;cshare&#x27;, &#x27;Teilen&#x27;], [&#x27;cdel&#x27;, &#x27;Löschen&#x27;, &#x27;red&#x27;]], true); break;
+    case &#x27;cedit&#x27;: if (current) show(&#x27;edit&#x27;, current.id); break;
+    case &#x27;cshare&#x27;: shareContact(); break;
+    case &#x27;cdel&#x27;: {
+      if (!current) break;
+      const label = current.name || &#x27;diesen Kontakt ohne Namen&#x27;;
+      if (confirm(`„${label}“ samt Fotos und Dateien endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
+        const cid = current.id;
+        FDB.delContact(cid).catch(()=&gt;{});
+        contacts = contacts.filter(c =&gt; c.id !== cid); save(); current = null; show(&#x27;list&#x27;); toast(&#x27;Kontakt gelöscht.&#x27;);
+      }
+      break;
+    }
     case &#x27;agenda&#x27;: show(&#x27;agenda&#x27;); break;
     case &#x27;lock&#x27;: lockApp(); break;
     case &#x27;qrclose&#x27;: $(&#x27;#qrfull&#x27;).classList.remove(&#x27;on&#x27;); break;
     case &#x27;maps&#x27;: window.open(a.dataset.url, &#x27;_blank&#x27;); break;
-    case &#x27;new&#x27;: show(&#x27;scan&#x27;); break;
-    case &#x27;cancelScan&#x27;: show(&#x27;list&#x27;); break;
-    case &#x27;manual&#x27;: { const c = createContact({}); show(&#x27;edit&#x27;, c.id); setTimeout(()=&gt;$(&#x27;#f-note&#x27;).focus(), 50); break; }
-    case &#x27;back&#x27;: clearTimeout(saveT); save(); show(&#x27;list&#x27;); break;
+    case &#x27;new&#x27;: { const c = createContact({ draft:true }); show(&#x27;edit&#x27;, c.id); break; }
+    case &#x27;scanli&#x27;: clearTimeout(saveT); save(); show(&#x27;scan&#x27;); break;
+    case &#x27;cancelScan&#x27;: show(&#x27;edit&#x27;, ui.id); break;
+    case &#x27;ecancel&#x27;: {
+      if (!current) { show(&#x27;list&#x27;); break; }
+      const cid = current.id, c = current;
+      const hasStuff = [&#x27;note&#x27;,&#x27;name&#x27;,&#x27;company&#x27;,&#x27;role&#x27;,&#x27;followup&#x27;,&#x27;linkedin&#x27;].some(k =&gt; (c[k] || &#x27;&#x27;).trim());
+      let nf = 0; try { nf = (await FDB.byContact(cid)).length; } catch(x){}
+      if ((hasStuff || nf) &amp;&amp; !confirm(&#x27;Neuen Kontakt verwerfen? Fotos und Notizen gehen verloren.&#x27;)) break;
+      clearTimeout(saveT);
+      FDB.delContact(cid).catch(()=&gt;{});
+      contacts = contacts.filter(x =&gt; x.id !== cid); save(); current = null; show(&#x27;list&#x27;);
+      break;
+    }
+    case &#x27;esave&#x27;: {
+      if (!current) { show(&#x27;list&#x27;); break; }
+      clearTimeout(saveT);
+      const was = current.draft; delete current.draft; current.updatedAt = new Date().toISOString(); save();
+      show(&#x27;contact&#x27;, current.id); if (was) toast(&#x27;Kontakt gespeichert.&#x27;);
+      break;
+    }
+    case &#x27;tolist&#x27;: clearTimeout(saveT); save(); show(&#x27;list&#x27;); break;
     case &#x27;export&#x27;: show(&#x27;export&#x27;); break;
-    case &#x27;kisave&#x27;: { const k = $(&#x27;#kiKey&#x27;).value.trim(); if (!/^sk-ant-/.test(k)) { toast(&#x27;Das sieht nicht wie ein Anthropic-Schlüssel aus (beginnt mit sk-ant-).&#x27;); break; } ls.set(K.kiKey, k); renderKi(); toast(&#x27;Gespeichert. Badge-Fotos werden jetzt automatisch ausgelesen.&#x27;); break; }
-    case &#x27;kidel&#x27;: localStorage.removeItem(K.kiKey); renderKi(); toast(&#x27;Schlüssel entfernt.&#x27;); break;
-    case &#x27;badgeai&#x27;: readBadgeNow(); break;
     case &#x27;csv&#x27;: exportCSV(); break;
     case &#x27;copy&#x27;: copyText(); break;
     case &#x27;files&#x27;: exportFiles(); break;
@@ -11519,15 +11623,6 @@ document.addEventListener(&#x27;click&#x27;, e =&gt; {
         FDB.del(viewing.id).then(() =&gt; { closeViewer(); refreshFiles(); toast(&#x27;Anhang gelöscht.&#x27;); });
       }
       break;
-    case &#x27;delete&#x27;: {
-      const label = current.name || &#x27;diesen Kontakt ohne Namen&#x27;;
-      if (confirm(`„${label}“ samt Fotos und Dateien endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
-        const cid = current.id;
-        FDB.delContact(cid).catch(()=&gt;{});
-        contacts = contacts.filter(c =&gt; c.id !== cid); save(); current = null; show(&#x27;list&#x27;); toast(&#x27;Kontakt gelöscht.&#x27;);
-      }
-      break;
-    }
   }
 });
 $(&#x27;#q&#x27;).addEventListener(&#x27;input&#x27;, renderList);
@@ -11543,12 +11638,13 @@ function enter(){
   $(&#x27;#lock&#x27;).classList.remove(&#x27;on&#x27;);
   $(&#x27;#pw&#x27;).value = &#x27;&#x27;;
   const v = ui.view, id = ui.id;
+  const stale = contacts.filter(c =&gt; c.draft &amp;&amp; !(v === &#x27;edit&#x27; &amp;&amp; c.id === id));
+  if (stale.length){ stale.forEach(c =&gt; FDB.delContact(c.id).catch(()=&gt;{})); contacts = contacts.filter(c =&gt; !stale.includes(c)); save(); }
   if (v === &#x27;edit&#x27; &amp;&amp; contacts.some(c =&gt; c.id === id)) show(&#x27;edit&#x27;, id);
+  else if (v === &#x27;contact&#x27; &amp;&amp; live().some(c =&gt; c.id === id)) show(&#x27;contact&#x27;, id);
   else if (v === &#x27;event&#x27; &amp;&amp; agenda &amp;&amp; agenda.termine.some(t =&gt; t.id === id)) show(&#x27;event&#x27;, id);
-  else if (v === &#x27;agenda&#x27; || v === &#x27;event&#x27;) show(&#x27;agenda&#x27;);
-  else if (v === &#x27;export&#x27;) show(&#x27;export&#x27;);
-  else if (v === &#x27;ki&#x27;) show(&#x27;ki&#x27;);
-  else show(&#x27;list&#x27;);
+  else if (v === &#x27;list&#x27; || v === &#x27;export&#x27;) show(v);
+  else show(&#x27;agenda&#x27;);
 }
 boot();
 

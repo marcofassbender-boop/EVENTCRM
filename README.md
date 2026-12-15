@@ -1,14 +1,16 @@
 # Davos: Agenda & Kontakte
 
 Mobile Web-App (iPhone, Safari) für das WEF in Davos: Karls persönliche Agenda und ein Networking-Mini-CRM.
-Läuft komplett im Browser, ohne Server, ohne API-Schlüssel, auch offline. Die drei Punkte oben rechts
-wechseln zwischen **Kontakte** und **Agenda**.
+Läuft komplett im Browser, ohne Server, ohne API-Schlüssel, auch offline.
+
+Aufbau: Die App startet im **Schedule** (Termine eines Tages, Tage oben wählbar). Die Leiste unten hat
+**Kontakte** links, **Schedule** in der Mitte und **Mehr** rechts (Export, Sperren; der Platz ist noch offen).
 
 ## Passwortschutz
 Die App startet mit einem Sperrbildschirm. Die Agenda liegt nur verschlüsselt im Repository
 (`agenda.enc.json`, AES-256-GCM, Schlüssel per PBKDF2 aus dem Passwort). Wer das Passwort nicht hat,
 sieht weder Termine noch QR-Codes, auch nicht im Quelltext auf GitHub. Mit „Angemeldet bleiben“
-merkt sich das iPhone einen nicht auslesbaren Schlüssel; „Sperren“ im Menü löscht ihn.
+merkt sich das iPhone einen nicht auslesbaren Schlüssel; „Mehr › Sperren“ löscht ihn.
 Die Kontakte liegen wie bisher nur auf Karls iPhone, die Sperre davor ist eine Bildschirmsperre.
 
 Wichtig: Das Passwort ist der einzige Schutz. Eine lange Passphrase aus mehreren Wörtern nehmen.
@@ -34,26 +36,24 @@ Im Termin kann Karl unter „Eigene Fotos & Tickets“ auch selbst Screenshots a
 4. Einmal mit Netz öffnen, danach funktioniert sie auch ohne Netz.
 
 ## Ablauf
-Neuer Kontakt › QR-Code scannen › „In LinkedIn vernetzen“ › zurück in die App › Notiz per
-Tastatur-Mikrofon einsprechen, Felder ergänzen. Alles wird sofort gespeichert.
+Kontakte › **+** › Fotos hinzufügen (Badge, Visitenkarte, gemeinsames Foto) und Notizen eintragen,
+am besten per Tastatur-Mikrofon › **Speichern**. Name, Firma, Priorität, nächster Schritt usw. stehen
+optional unter „Weitere Felder“. Alles wird sofort gespeichert; „Abbrechen“ verwirft den neuen Kontakt.
 
-Name fehlt (der LinkedIn-QR-Code enthält oft keinen)? Im Kontakt „Badge oder Visitenkarte fotografieren“.
-Ist im Menü unter **Badge-Erkennung** ein Anthropic-API-Schlüssel hinterlegt, liest Claude (`claude-opus-5-5`)
-Name, Firma und Rolle aus dem Foto und füllt die leeren Felder (Ausgefülltes wird nie überschrieben).
-Der Schlüssel liegt nur im Speicher des iPhones, nie im Repository. Ohne Netz oder Schlüssel: im Foto
-auf den Namen tippen und halten (Live Text), kopieren, einfügen. Im Export heißen diese Fotos `…_Badge-1.jpg`.
+LinkedIn: Im Formular „LinkedIn-QR scannen“ speichert den Link am Kontakt, danach führt
+„In LinkedIn vernetzen“ direkt ins Profil. Steckt ein LinkedIn-QR-Code auf einem Foto, erkennt die App
+ihn auch dort. Eine Visitenkarte als QR-Code (vCard) füllt Name, Firma und Rolle.
 
-Hinweis: Die App ruft die Anthropic-API direkt aus dem Browser auf. Das ist nur vertretbar, weil der Schlüssel
-von Karl selbst eingetragen wird und nur auf seinem Gerät liegt. Am besten einen eigenen Schlüssel mit
-Ausgabenlimit (Console › Limits) anlegen.
+Gespeicherter Kontakt › drei Punkte oben rechts › **Bearbeiten**, **Teilen** oder **Löschen**.
+„Teilen“ erzeugt auf dem iPhone ein PDF mit allen Infos und den Fotos (`Anna-Beispiel_Davos.pdf`)
+und öffnet das Teilen-Menü: WhatsApp, Teams, Mail, Claude … So kann das Team im Hintergrund recherchieren.
 
-Fotos & Dateien: Im Kontakt „Foto aufnehmen“ (Kamera) oder „Hinzufügen“ (Fotomediathek, Dateien).
 Fotos werden auf max. 2560 px verkleinert und im Gerätespeicher (IndexedDB) abgelegt.
 
 ## Export (jeden Abend)
-Export › „CSV sichern oder senden“ (Mail, AirDrop, Dateien) oder „Als Text kopieren“.
+Mehr › Alle Kontakte exportieren › „CSV sichern oder senden“ (Mail, AirDrop, Dateien) oder „Als Text kopieren“.
 Die Spalten entsprechen der Notion-Datenbank: Name, Firma, Rolle, LinkedIn, Datum,
-Ort / Anlass, Gesprächsnotiz, Follow-up, Priorität, Dateien.
+Ort / Anlass, Notizen, Nächster Schritt, Priorität, Dateien.
 „Fotos & Dateien sichern“ exportiert alle Anhänge mit Namen wie `2027-01-20_Anna-Beispiel_1.jpg`;
 die Spalte „Dateien“ in der CSV nennt genau diese Namen.
 

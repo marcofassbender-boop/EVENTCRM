@@ -1,5 +1,5 @@
 // Offline-Cache. Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = 'davos-v5';
+const VERSION = 'davos-v6';
 const FILES = ['./', './index.html', './jsQR.js', './agenda.enc.json', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

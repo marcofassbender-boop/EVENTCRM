@@ -152,28 +152,45 @@ h1 .n{font-weight:500;color:var(--blue)}
 .files-empty{font-size:14px;color:var(--muted)}
 .files-busy{font-size:14px;color:var(--blue);font-weight:600;margin-top:8px;display:none}
 .files-busy.on{display:block}
-/* Badge / Visitenkarte */
-.name-miss{display:none;align-items:center;gap:10px;margin:-6px 0 18px;padding:12px 14px;background:var(--ice);border-left:4px solid var(--navy);font-size:15px;line-height:1.35;font-weight:600;color:var(--navy);cursor:pointer}
-.name-miss.on{display:flex}
-.name-miss b{text-decoration:underline;text-underline-offset:3px}
-.badge-btn{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em;cursor:pointer;margin-bottom:12px}
-.badge-btn:active{background:var(--ice)}
-.badge-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.badge-img{display:none;margin:0 0 8px;background:var(--ice);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
-.badge-img.on{display:block}
-.badge-img img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
-.badge-hint{display:none;font-size:14px;line-height:1.4;color:var(--muted);margin-bottom:18px}
-.badge-hint.on{display:block}
-.badge-ai{display:none;align-items:center;gap:12px;justify-content:space-between;margin:0 0 18px;padding:12px 14px;background:var(--ice);font-size:15px;line-height:1.35}
-.badge-ai.on{display:flex}
-.badge-ai.err{border-left:4px solid var(--navy)}
-.badge-ai button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--navy);color:var(--navy);font-weight:800;font-size:15px}
-.badge-ai .spin{flex:0 0 auto;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.badge-ai .spin{animation:none}}
-.ki-key{width:100%;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:var(--white);-webkit-appearance:none;font-family:ui-monospace,Menlo,monospace;font-size:15px}
-.ki-state{font-size:15px;font-weight:700;color:var(--navy);margin:-6px 0 18px}
-.sheet-body .small a{color:var(--navy)}
+/* ---------- Leiste unten ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--white);border-top:1px solid var(--line);display:none;grid-template-columns:1fr 1fr 1fr;padding:6px 8px calc(var(--sb) + 6px)}
+.tabbar.on{display:grid}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:12px;font-weight:700;color:var(--muted)}
+.tabbar svg{width:25px;height:25px}
+.tabbar button[aria-current="page"]{color:var(--navy)}
+.tabbar button[aria-current="page"]::before{content:"";position:absolute;top:-7px;left:50%;width:44px;height:3px;margin-left:-22px;background:var(--navy)}
+.tabbar .mid svg{width:28px;height:28px}
+.fab{position:fixed;right:20px;bottom:calc(var(--sb) + 86px);z-index:7;width:62px;height:62px;background:var(--navy);color:var(--white);font-size:36px;font-weight:400;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(5,37,153,.55)}
+.fab:active{background:var(--green);color:var(--navy)}
+/* Tage im Schedule */
+.days{display:flex;gap:6px;overflow-x:auto;padding:12px 20px 0;margin:2px -20px 0;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;min-width:58px;min-height:52px;padding:4px 10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.days button b{font-size:15px;font-weight:800;color:var(--navy)}
+.days button span{font-size:12px;color:var(--muted);font-weight:600}
+.days button.today span{color:var(--blue)}
+.days button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.days button[aria-pressed="true"] b,.days button[aria-pressed="true"] span{color:var(--white)}
+/* Kontaktseite */
+.c-body{padding:14px 20px calc(var(--sb) + 40px)}
+.c-body .when{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.c-body h2{font-size:30px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--navy);margin:6px 0 4px;word-break:break-word}
+.c-body h2.empty{color:rgba(5,37,153,.35)}
+.c-body .rl{font-size:16px;margin-bottom:16px}
+.c-body .thumbs{margin:6px 0 18px}
+.c-note{white-space:pre-line;background:var(--ice);padding:14px 16px;font-size:16px;margin-bottom:18px}
+.top-more{width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:4px}
+.top-more i{display:block;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.top-more[aria-expanded="true"]{background:var(--ice)}
+.more-f{border-top:1px solid var(--line);margin-top:8px}
+.more-f summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);cursor:pointer}
+.more-f summary::-webkit-details-marker{display:none}
+.more-f summary::after{content:"+";font-size:24px;font-weight:500}
+.more-f[open] summary::after{content:"–"}
+.files-actions.three{grid-template-columns:1fr 1fr 1fr}
+.files-actions.three label,.files-actions.three button{font-size:14px;padding:0 6px;text-align:center;line-height:1.15}
+.files-actions .qr{border:1px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:800}
+.menu .red{color:#b00020}
 .viewer{position:fixed;inset:0;z-index:40;background:var(--night);display:none;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 16px)}
 .viewer.on{display:flex}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:center;color:var(--white);gap:12px}
@@ -204,7 +221,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 
 /* ---------- Agenda ---------- */
 .ag-sub{margin-top:8px;font-size:15px;color:var(--muted)}
-.ag-list{padding:0 0 calc(var(--sb) + 48px)}
+.ag-list{padding:0 0 calc(var(--sb) + 120px)}
 .day{padding:22px 20px 2px}
 .day-h{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:12px}
 .day-h b{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
@@ -291,12 +308,12 @@ h1 .n{font-weight:500;color:var(--blue)}
 </head>
 <body>
 
-<!-- ================= Liste ================= -->
+<!-- ================= Kontakte ================= -->
 <section class="view" id="list">
   <header class="top">
     <div class="brand">
       <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
-      <span class="brand-r"><span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span><button class="more" type="button" data-act="menu" aria-label="Menü" aria-haspopup="menu" aria-expanded="false"><i></i><i></i><i></i></button></span>
+      <span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span>
     </div>
     <h1>Kontakte <span class="n" id="count"></span></h1>
     <input class="search" id="q" type="search" placeholder="Suchen" aria-label="Kontakte durchsuchen" autocomplete="off" autocorrect="off">
@@ -306,21 +323,19 @@ h1 .n{font-weight:500;color:var(--blue)}
     <button type="button" data-act="export">Exportieren</button>
   </div>
   <ul class="list" id="items"></ul>
-  <div class="dock">
-    <button class="btn btn-primary" type="button" data-act="new"><span class="plus">+</span> Neuer Kontakt</button>
-    <button class="btn btn-ghost" type="button" data-act="export" aria-label="Exportieren">Export</button>
-  </div>
+  <button class="fab" type="button" data-act="new" aria-label="Neuer Kontakt">+</button>
 </section>
 
-<!-- ================= Agenda ================= -->
+<!-- ================= Schedule ================= -->
 <section class="view" id="agenda">
   <header class="top">
     <div class="brand">
-      <span class="eyebrow">WEF Davos · Gedankenfabrik</span>
-      <span class="brand-r"><span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span><button class="more" type="button" data-act="menu" aria-label="Menü" aria-haspopup="menu" aria-expanded="false"><i></i><i></i><i></i></button></span>
+      <span class="eyebrow" id="agWho">WEF Davos · Gedankenfabrik</span>
+      <span class="shapes" aria-hidden="true"><i class="s-c"></i><i class="s-q"></i><i class="s-t"></i><i class="s-b"></i></span>
     </div>
-    <h1>Agenda <span class="n" id="agWho"></span></h1>
+    <h1 id="agTitle">Schedule</h1>
     <p class="ag-sub" id="agSub"></p>
+    <div class="days" id="agDays" role="group" aria-label="Tag wählen"></div>
   </header>
   <div class="ag-list" id="agItems"></div>
 </section>
@@ -352,103 +367,82 @@ h1 .n{font-weight:500;color:var(--blue)}
   <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="bar"></span></div>
   <div class="scan-ui">
     <div class="scan-head">
-      <span class="eyebrow">QR-Code scannen</span>
+      <span class="eyebrow">LinkedIn-QR scannen</span>
       <button class="scan-x" type="button" data-act="cancelScan">Abbrechen</button>
     </div>
     <div class="scan-foot">
       <p class="scan-msg" id="scanMsg">Halte den <b>LinkedIn-QR-Code</b> deines Gegenübers in den Rahmen.</p>
       <div class="scan-err" id="scanErr"></div>
-      <button class="btn btn-ghost btn-wide" type="button" data-act="manual">Ohne QR-Code anlegen</button>
     </div>
   </div>
 </section>
 
-<!-- ================= Bearbeiten ================= -->
+<!-- ================= Neuer Kontakt / Bearbeiten ================= -->
 <section class="view" id="edit">
   <div class="edit-top">
-    <button type="button" data-act="back">‹ Liste</button>
+    <button type="button" id="eLeft" data-act="ecancel">Abbrechen</button>
     <span class="saved" id="saved">Gespeichert</span>
-    <button type="button" class="done" data-act="back">Fertig</button>
+    <button type="button" class="done" id="eRight" data-act="esave">Speichern</button>
   </div>
   <div class="edit-body">
     <div class="when" id="eWhen"></div>
     <h2 id="eTitle"></h2>
-    <label class="name-miss" id="nameMiss">Name fehlt noch. <b>Badge oder Visitenkarte fotografieren</b><input type="file" class="badge-in" accept="image/*" capture="environment"></label>
-
-    <div id="liBox">
-      <a class="btn btn-primary btn-wide li-btn" id="liOpen" href="#" rel="noopener"><span class="in">in</span> In LinkedIn vernetzen</a>
-      <div class="li-url" id="liUrl"></div>
-    </div>
-
-    <span class="lbl">Priorität</span>
-    <div class="seg" role="group" aria-label="Priorität">
-      <button type="button" data-p="hoch">Hoch</button>
-      <button type="button" data-p="mittel">Mittel</button>
-      <button type="button" data-p="niedrig">Niedrig</button>
-    </div>
 
     <div class="field">
-      <label for="f-note">Gesprächsnotiz</label>
-      <div class="tip"><i></i><span>Ins Feld tippen, dann das <b>Mikrofon</b> der Tastatur. Sag <b>Name und Firma</b> gleich am Anfang mit, der LinkedIn-Link enthält den Namen nicht immer.</span></div>
-      <textarea id="f-note" data-f="note" autocapitalize="sentences"></textarea>
-    </div>
-
-    <div class="field">
-      <span class="lbl">Fotos &amp; Dateien</span>
-      <div class="files-actions">
+      <span class="lbl">Fotos</span>
+      <div class="files-actions three">
         <label class="cam">Foto aufnehmen<input type="file" id="inCam" accept="image/*" capture="environment"></label>
         <label class="add">Hinzufügen<input type="file" id="inAdd" multiple></label>
+        <button type="button" class="qr" data-act="scanli">LinkedIn-QR scannen</button>
       </div>
       <div class="thumbs" id="thumbs"></div>
-      <p class="files-empty" id="filesEmpty">Noch nichts angehängt. Ein gemeinsames Foto oder die Visitenkarte, zum Beispiel für einen LinkedIn-Beitrag.</p>
+      <p class="files-empty" id="filesEmpty">Badge, Visitenkarte, ein gemeinsames Foto. Ist auf einem Foto ein LinkedIn-QR-Code, speichert die App den Link mit.</p>
       <p class="files-busy" id="filesBusy">Wird gespeichert …</p>
     </div>
 
-    <div class="rule"></div>
+    <div id="liBox">
+      <a class="btn btn-primary btn-wide li-btn" id="liOpen" data-li href="#" rel="noopener"><span class="in">in</span> In LinkedIn vernetzen</a>
+      <div class="li-url" id="liUrl"></div>
+    </div>
 
-    <label class="badge-btn" id="badgeBtn">Badge oder Visitenkarte fotografieren<input type="file" class="badge-in" accept="image/*" capture="environment"></label>
-    <figure class="badge-img" id="badgeImg"></figure>
-    <div class="badge-ai" id="badgeAi" role="status"></div>
-    <p class="badge-hint" id="badgeHint">Im Foto auf den Namen <b>tippen und halten</b>, „Kopieren“ wählen und unten ins Feld einfügen. Firma und Rolle genauso.</p>
+    <div class="field">
+      <label for="f-note">Notizen</label>
+      <div class="tip"><i></i><span>Ins Feld tippen, dann das <b>Mikrofon</b> der Tastatur: wo, wer, worüber ihr gesprochen habt.</span></div>
+      <textarea id="f-note" data-f="note" autocapitalize="sentences"></textarea>
+    </div>
 
-    <div class="field"><label for="f-name">Name</label><input id="f-name" data-f="name" autocomplete="off" autocapitalize="words"></div>
-    <div class="field"><label for="f-company">Firma</label><input id="f-company" data-f="company" autocomplete="off" autocapitalize="words"></div>
-    <div class="field"><label for="f-role">Rolle</label><input id="f-role" data-f="role" autocomplete="off"></div>
-    <div class="field"><label for="f-place">Ort / Anlass</label><input id="f-place" data-f="place" autocomplete="off"></div>
-    <div class="field"><label for="f-followup">Follow-up</label><textarea id="f-followup" data-f="followup" style="min-height:90px"></textarea></div>
-    <div class="field"><label for="f-linkedin">LinkedIn-Link</label><input id="f-linkedin" data-f="linkedin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
-
-    <button type="button" class="del" data-act="delete">Kontakt löschen</button>
+    <details class="more-f" id="moreF">
+      <summary>Weitere Felder</summary>
+      <span class="lbl">Priorität</span>
+      <div class="seg" role="group" aria-label="Priorität">
+        <button type="button" data-p="hoch">Hoch</button>
+        <button type="button" data-p="mittel">Mittel</button>
+        <button type="button" data-p="niedrig">Niedrig</button>
+      </div>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" data-f="name" autocomplete="off" autocapitalize="words"></div>
+      <div class="field"><label for="f-company">Firma</label><input id="f-company" data-f="company" autocomplete="off" autocapitalize="words"></div>
+      <div class="field"><label for="f-role">Rolle</label><input id="f-role" data-f="role" autocomplete="off"></div>
+      <div class="field"><label for="f-place">Ort / Anlass</label><input id="f-place" data-f="place" autocomplete="off"></div>
+      <div class="field"><label for="f-followup">Nächster Schritt</label><textarea id="f-followup" data-f="followup" style="min-height:90px"></textarea></div>
+      <div class="field"><label for="f-linkedin">LinkedIn-Link</label><input id="f-linkedin" data-f="linkedin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    </details>
   </div>
 </section>
 
-<!-- ================= KI-Erkennung ================= -->
-<section class="view" id="ki">
+<!-- ================= Kontakt ================= -->
+<section class="view" id="contact">
   <div class="edit-top">
-    <button type="button" data-act="back">‹ Liste</button>
-    <span></span><span style="width:60px"></span>
+    <button type="button" data-act="tolist">‹ Kontakte</button>
+    <span></span>
+    <button type="button" class="top-more" data-act="cmenu" aria-label="Kontakt-Menü" aria-haspopup="menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
-  <div class="sheet-body">
-    <h2>Badge-Erkennung</h2>
-    <p class="lead">Claude liest Name, Firma und Rolle aus dem Foto von Badge oder Visitenkarte und trägt sie in die leeren Felder ein. Dafür braucht die App einmal einen API-Schlüssel von Anthropic.</p>
-    <p class="ki-state" id="kiState"></p>
-    <div class="field">
-      <label for="kiKey">API-Schlüssel</label>
-      <input id="kiKey" class="ki-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-ant-…">
-    </div>
-    <div class="stack">
-      <button class="btn btn-primary btn-wide" type="button" data-act="kisave">Schlüssel speichern</button>
-      <button class="btn btn-ghost btn-wide" type="button" data-act="kidel">Schlüssel entfernen</button>
-    </div>
-    <p class="small" style="margin-top:18px">Den Schlüssel gibt es unter <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> (eigenes Konto mit Guthaben). Er bleibt nur auf diesem iPhone und steht nicht im Quelltext. Ein Foto kostet weniger als einen Cent.</p>
-    <p class="small">Nur das Badge-Foto geht zur Erkennung an Anthropic, keine Notizen und keine anderen Kontakte. Ohne Netz oder ohne Schlüssel bleibt alles wie bisher: Name im Foto antippen und halten, kopieren, einfügen.</p>
-  </div>
+  <div class="c-body" id="cBody"></div>
 </section>
 
 <!-- ================= Export ================= -->
 <section class="view" id="export">
   <div class="edit-top">
-    <button type="button" data-act="back">‹ Liste</button>
+    <button type="button" data-act="tolist">‹ Kontakte</button>
     <span></span><span style="width:60px"></span>
   </div>
   <div class="sheet-body">
@@ -481,13 +475,13 @@ h1 .n{font-weight:500;color:var(--blue)}
   <button class="btn btn-primary" type="button" data-act="qrclose">Schließen</button>
 </div>
 
-<div class="menu" id="menu" role="menu" aria-label="Navigation">
-  <button type="button" role="menuitem" data-act="go" data-to="list"><i class="mi s-c"></i>Kontakte</button>
-  <button type="button" role="menuitem" data-act="go" data-to="agenda"><i class="mi s-q"></i>Agenda</button>
-  <div class="sep"></div>
-  <button type="button" role="menuitem" data-act="go" data-to="ki"><i class="mi s-t"></i>Badge-Erkennung</button>
-  <button type="button" role="menuitem" class="m-lock" data-act="lock">Sperren</button>
-</div>
+<div class="menu" id="menu" role="menu" aria-label="Menü"></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Hauptmenü">
+  <button type="button" data-act="go" data-to="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Kontakte</button>
+  <button type="button" class="mid" data-act="go" data-to="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</button>
+  <button type="button" data-act="mehr" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mehr</button>
+</nav>
 
 <!-- ================= Sperrbildschirm ================= -->
 <section class="view" id="lock">
@@ -513,13 +507,15 @@ h1 .n{font-weight:500;color:var(--blue)}
 'use strict';
 
 /* ---------- Speicher ---------- */
-const K = { kiKey:'davos.kiKey', contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
+const K = { contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
 const ls = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ setTimeout(() => toast('Speichern fehlgeschlagen. Bitte sofort exportieren.'), 0); return false; } }
 };
 let contacts = ls.get(K.contacts, []);
+try { localStorage.removeItem('davos.kiKey'); } catch(e){}   // früherer API-Schlüssel, wird nicht mehr gebraucht
 const save = () => ls.set(K.contacts, contacts);
+const live = () => contacts.filter(c => !c.draft);   // Entwürfe (Neuer Kontakt, noch nicht gespeichert) zählen nirgends mit
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
 /* ---------- Fotos & Dateien (IndexedDB, für größere Daten) ---------- */
@@ -589,20 +585,24 @@ let toastT;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), 2600); }
 
 /* ---------- Ansichten ---------- */
-let ui = ls.get(K.ui, { view:'list', id:null });
+let ui = ls.get(K.ui, { view:'agenda', id:null });
+const TOP = ['list', 'agenda'];
 function show(view, id){
   if (view !== 'scan') stopScan();
   closeMenu();
   if (ui.view === 'agenda' && view === 'event') agScroll = window.scrollY;
   const back = ui.view === 'event' && view === 'agenda';
-  ui = { view: view === 'scan' ? 'list' : view, id: id ?? null };
-  ls.set(K.ui, ui);
+  if (view !== 'scan'){ ui = { view, id: id ?? null }; ls.set(K.ui, ui); }   // beim Scannen bleibt der Kontakt gemerkt
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === view));
+  $('#tabbar').classList.toggle('on', TOP.includes(view));
+  document.querySelectorAll('#tabbar [data-to]').forEach(b => {
+    if (b.dataset.to === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
   window.scrollTo(0, 0);
   if (view === 'list') renderList();
   if (view === 'edit') renderEdit(id);
+  if (view === 'contact') renderContact(id);
   if (view === 'export') renderExport();
-  if (view === 'ki') renderKi();
   if (view === 'scan') startScan();
   if (view === 'agenda') renderAgenda(back ? agScroll : null);
   if (view === 'event') renderEvent(id);
@@ -611,15 +611,16 @@ function show(view, id){
 /* ---------- Liste ---------- */
 function renderList(){
   const q = $('#q').value.trim().toLowerCase();
-  const sorted = [...contacts].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+  const all = live();
+  const sorted = [...all].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
   const rows = q ? sorted.filter(c => [c.name,c.company,c.role,c.place,c.note,c.followup,c.linkedin].join(' ').toLowerCase().includes(q)) : sorted;
-  $('#count').textContent = contacts.length ? contacts.length : '';
+  $('#count').textContent = all.length ? all.length : '';
   const ul = $('#items');
-  if (!contacts.length){
+  if (!all.length){
     ul.innerHTML = `<li class="empty-state">
       <svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><circle cx="18" cy="20" r="16" fill="#126AF8"/><rect x="40" y="6" width="28" height="28" fill="#052599"/><path d="M76 34 L88 6 L96 34Z" fill="#69EE71"/></svg>
       <h2>Noch keine Kontakte</h2>
-      <p>Tippe unten auf „Neuer Kontakt“ und scanne den LinkedIn-QR-Code deines Gegenübers.</p></li>`;
+      <p>Tippe unten rechts auf das Plus, mach ein Foto vom Badge und sprich deine Notizen ein.</p></li>`;
   } else if (!rows.length){
     ul.innerHTML = `<li class="empty-state"><h2>Nichts gefunden</h2><p>Kein Kontakt passt zu „${esc(q)}“.</p></li>`;
   } else {
@@ -628,7 +629,7 @@ function renderList(){
       return `<li><button class="item" type="button" data-open="${c.id}">
         <span class="prio p-${esc(c.priority)}" title="Priorität ${esc(c.priority)}"></span>
         <span class="t">
-          <span class="nm${c.name ? '' : ' empty'}">${esc(c.name || 'Name fehlt noch')}</span>
+          <span class="nm${c.name ? '' : ' empty'}">${esc(c.name || 'Name folgt')}</span>
           ${sub ? `<span class="sub" style="display:block">${esc(sub)}</span>` : ''}
           <span class="meta"><span>${esc(fmtShort(c.createdAt))}</span>${c.place ? `<span>${esc(c.place)}</span>` : ''}<span class="att" data-att="${c.id}"></span></span>
           ${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}
@@ -642,7 +643,7 @@ function renderList(){
 }
 function unexported(){
   const last = ls.get(K.lastExport, null);
-  return contacts.filter(c => !last || (c.updatedAt || c.createdAt) > last).length;
+  return live().filter(c => !last || (c.updatedAt || c.createdAt) > last).length;
 }
 function renderRemind(){
   const n = unexported(), box = $('#remind');
@@ -684,13 +685,22 @@ function nameFromSlug(u){
   if (parts.length < 2 || parts.some(p => /\d/.test(p))) return '';
   return parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
 }
+// QR-Inhalt in einen Kontakt übernehmen: Link immer, Name/Firma/Rolle nur in leere Felder
+function applyQR(c, text){
+  const r = parseQR(text), isLi = /linkedin\.com/i.test(r.linkedin || '');
+  if (!isLi && !r.name) return false;   // weder LinkedIn noch Visitenkarte (vCard)
+  if (isLi || /^https?:\/\//i.test(r.linkedin || '')) c.linkedin = r.linkedin;
+  for (const k of ['name', 'company', 'role']) if (r[k] && !(c[k] || '').trim()) c[k] = r[k];
+  c.updatedAt = new Date().toISOString(); save();
+  return true;
+}
 function createContact(data){
   const now = new Date().toISOString();
   const c = {
     id: uid(), createdAt: now, updatedAt: now,
     name: data.name || '', company: data.company || '', role: data.role || '',
     linkedin: data.linkedin || '', place: ls.get(K.lastPlace, ''),
-    note: '', followup: '', priority: 'mittel'
+    note: '', followup: '', priority: 'mittel', draft: !!data.draft
   };
   contacts.push(c); save();
   return c;
@@ -736,9 +746,11 @@ function tick(){
   if (code && code.data){
     busy = true;
     if (navigator.vibrate) navigator.vibrate(40);
-    const c = createContact(parseQR(code.data));
+    const c = contacts.find(x => x.id === ui.id);
+    if (!c){ show('list'); return; }
+    const got = applyQR(c, code.data);
     show('edit', c.id);
-    toast(c.linkedin ? 'Kontakt angelegt. Jetzt in LinkedIn vernetzen.' : 'Kontakt angelegt.');
+    toast(got ? 'LinkedIn-Link gespeichert. Jetzt vernetzen.' : 'Das war kein LinkedIn-Code.');
   }
 }
 
@@ -748,6 +760,11 @@ function renderEdit(id){
   current = contacts.find(c => c.id === id);
   if (!current){ show('list'); return; }
   $('#eWhen').textContent = fmtLong(current.createdAt);
+  const isNew = !!current.draft;
+  $('#eLeft').textContent = isNew ? 'Abbrechen' : '‹ Kontakt';
+  $('#eLeft').dataset.act = isNew ? 'ecancel' : 'esave';
+  $('#eRight').textContent = isNew ? 'Speichern' : 'Fertig';
+  $('#moreF').open = !isNew && ['name','company','role','place','followup'].some(k => (current[k] || '').trim());
   updateTitle();
   document.querySelectorAll('[data-f]').forEach(el => { el.value = current[el.dataset.f] || ''; });
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === current.priority)));
@@ -766,157 +783,60 @@ async function renderFiles(){
   if (!current || current.id !== cid) return;
   thumbUrls.forEach(u => URL.revokeObjectURL(u)); thumbUrls = [];
   list.sort((a,b) => a.createdAt.localeCompare(b.createdAt));
-  renderBadge(list.filter(isBadge).pop());
   $('#filesEmpty').style.display = list.length ? 'none' : '';
   $('#thumbs').innerHTML = list.map(f => {
     if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); thumbUrls.push(u); return `<button type="button" data-file="${f.id}" aria-label="${esc(f.name)}"><img src="${u}" alt=""></button>`; }
     return `<button type="button" data-file="${f.id}"><span class="doc"></span><span class="fn">${esc(f.name)}</span></button>`;
   }).join('');
 }
-const isBadge = f => /^badge\./i.test(f.name) && /^image\//.test(f.type);
-let badgeUrl = '';
-function renderBadge(f){
-  if (badgeUrl){ URL.revokeObjectURL(badgeUrl); badgeUrl = ''; }
-  const fig = $('#badgeImg');
-  if (f){ badgeUrl = URL.createObjectURL(f.blob); fig.innerHTML = `<img src="${badgeUrl}" alt="Badge oder Visitenkarte">`; }
-  else fig.innerHTML = '';
-  fig.classList.toggle('on', !!f);
-  $('#badgeHint').classList.toggle('on', !!f);
-  if (badgeJob !== (current && current.id)){
-    const empty = current && !(current.name || '').trim();
-    badgeStatus(f && empty && ls.get(K.kiKey, '') ? '<span style="flex:1">Name noch leer.</span><button type="button" data-act="badgeai">Mit Claude auslesen</button>' : '');
-  }
-  $('#badgeBtn').firstChild.textContent = f ? 'Neues Foto von Badge oder Karte' : 'Badge oder Visitenkarte fotografieren';
-}
-/* ---------- Badge mit Claude auslesen ---------- */
-const BADGE_SCHEMA = { type:'object', additionalProperties:false, required:['name','company','role'], properties:{
-  name:{ type:'string', description:'Vor- und Nachname der Person, wie auf dem Badge, ohne Anrede. Leer, wenn nicht lesbar.' },
-  company:{ type:'string', description:'Organisation oder Firma. Leer, wenn nicht lesbar.' },
-  role:{ type:'string', description:'Funktion oder Titel, falls angegeben. Sonst leer.' } } };
-const BADGE_PROMPT = 'Das Foto zeigt ein Konferenz-Badge (z. B. WEF Davos) oder eine Visitenkarte. Lies Name, Organisation und Funktion der Person ab und gib sie genau so zurück, wie sie dort stehen. Erfinde nichts: Was nicht klar lesbar ist, bleibt leer. Ignoriere Veranstaltungslogos, Badge-Kategorien (z. B. Participant, Media, Staff), Barcodes und Sponsoren.';
-let badgeJob = null;
-function badgeStatus(html, mode){
-  const b = $('#badgeAi');
-  b.innerHTML = html; b.classList.toggle('on', !!html); b.classList.toggle('err', mode === 'err');
-}
-async function jpegBase64(blob, max = 1568){
-  const url = URL.createObjectURL(blob);
-  try {
-    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-    const cv = document.createElement('canvas');
-    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
-    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-    return cv.toDataURL('image/jpeg', .85).split(',')[1];
-  } finally { URL.revokeObjectURL(url); }
-}
-async function askClaude(b64, key, withFallback = true){
-  const headers = { 'content-type':'application/json', 'x-api-key':key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' };
-  const body = {
-    model:'claude-opus-5-5', max_tokens:2000,
-    output_config:{ effort:'low', format:{ type:'json_schema', schema:BADGE_SCHEMA } },
-    messages:[{ role:'user', content:[
-      { type:'image', source:{ type:'base64', media_type:'image/jpeg', data:b64 } },
-      { type:'text', text:BADGE_PROMPT } ] }]
-  };
-  if (withFallback){ headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
-  let res;
-  try { res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST', headers, body:JSON.stringify(body), signal:ctl.signal }); }
-  finally { clearTimeout(t); }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok){
-    // Falls das Konto die Ausweich-Option nicht kennt: einmal ohne sie versuchen.
-    if (res.status === 400 && withFallback && /fallback/i.test(JSON.stringify(data))) return askClaude(b64, key, false);
-    const e = new Error((data.error && data.error.message) || ('HTTP ' + res.status)); e.status = res.status; throw e;
-  }
-  if (data.stop_reason === 'refusal'){ const e = new Error('refusal'); e.status = 'refusal'; throw e; }
-  const txt = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-  const out = JSON.parse(txt);
-  return { name:String(out.name || '').trim(), company:String(out.company || '').trim(), role:String(out.role || '').trim() };
-}
-function badgeError(e){
-  if (!navigator.onLine || e.name === 'TypeError' || e.name === 'AbortError') return 'Gerade kein Netz. Später noch einmal versuchen, das Foto ist gespeichert.';
-  if (e.status === 401 || e.status === 403) return 'Der API-Schlüssel wird nicht angenommen. Bitte im Menü unter „Badge-Erkennung“ prüfen.';
-  if (e.status === 402 || /credit|balance/i.test(e.message)) return 'Das Guthaben im Anthropic-Konto ist aufgebraucht.';
-  if (e.status === 429 || e.status === 529) return 'Claude ist gerade ausgelastet. Gleich noch einmal versuchen.';
-  if (e.status === 'refusal') return 'Claude konnte dieses Foto nicht auslesen.';
-  return 'Das hat nicht geklappt. Noch einmal versuchen oder den Namen im Foto kopieren.';
-}
-async function readBadge(cid){
-  const key = ls.get(K.kiKey, '');
-  if (!key || badgeJob === cid) return;
-  badgeJob = cid;
-  let list = [];
-  try { list = await FDB.byContact(cid); } catch(e){}
-  const f = list.filter(isBadge).sort((a,b) => a.createdAt.localeCompare(b.createdAt)).pop();
-  if (!f){ badgeJob = null; return; }
-  const here = () => current && current.id === cid && $('#edit').classList.contains('on');
-  if (here()) badgeStatus('<span class="spin" aria-hidden="true"></span><span style="flex:1">Claude liest das Badge …</span>');
-  try {
-    const r = await askClaude(await jpegBase64(f.blob), key);
-    const c = contacts.find(x => x.id === cid); if (!c) return;
-    const filled = [];
-    for (const [k, label] of [['name','Name'],['company','Firma'],['role','Rolle']]){
-      if (r[k] && !(c[k] || '').trim()){ c[k] = r[k]; filled.push(label); }
-    }
-    if (filled.length){ c.updatedAt = new Date().toISOString(); save(); }
-    if (here()){
-      document.querySelectorAll('[data-f]').forEach(el => { el.value = current[el.dataset.f] || ''; });
-      updateTitle();
-      const found = [r.name, r.company, r.role].filter(Boolean).length;
-      badgeStatus(filled.length
-        ? `<span style="flex:1"><b>${filled.join(', ')}</b> aus dem Badge übernommen. Bitte kurz prüfen.</span>`
-        : found ? '<span style="flex:1">Die Felder waren schon ausgefüllt, nichts überschrieben.</span>'
-                : '<span style="flex:1">Auf dem Foto war nichts Lesbares. Näher ran und noch einmal fotografieren.</span>');
-    } else if (filled.length) toast('Badge ausgelesen: ' + (c.name || c.company));
-  } catch(e){
-    if (here()) badgeStatus(`<span style="flex:1">${esc(badgeError(e))}</span><button type="button" data-act="badgeai">Erneut</button>`, 'err');
-  } finally { badgeJob = null; }
-}
-function readBadgeNow(){ if (current) readBadge(current.id); }
-function renderKi(){
-  const k = ls.get(K.kiKey, '');
-  $('#kiKey').value = '';
-  $('#kiState').textContent = k ? `Eingerichtet (Schlüssel endet auf …${k.slice(-4)}).` : 'Noch kein Schlüssel hinterlegt.';
-  document.querySelector('[data-act="kidel"]').style.display = k ? '' : 'none';
-}
 async function addFiles(fileList, cid = current && current.id){
   if (!cid || !fileList || !fileList.length) return;
   const busy = $('#filesBusy');
   busy.classList.add('on');
-  let ok = 0;
+  let ok = 0, foundLi = false;
   for (const file of fileList){
     try {
       const p = await prepareFile(file);
       await FDB.put({ id:uid(), cid, name:p.name, type:p.type, size:p.blob.size, blob:p.blob, createdAt:new Date().toISOString() });
       ok++;
+      const c = contacts.find(x => x.id === cid);
+      if (c && !c.linkedin && /^image\//.test(p.type)){
+        const q = await qrInImage(p.blob);
+        if (q && applyQR(c, q)){ foundLi = true; if (current && current.id === cid){ document.querySelectorAll('[data-f]').forEach(el => { el.value = current[el.dataset.f] || ''; }); updateTitle(); updateLinkedIn(); } }
+      }
     } catch(e){ toast('Eine Datei konnte nicht gespeichert werden. Ist der Speicher voll?'); }
   }
   busy.classList.remove('on');
-  if (ok){ const c = contacts.find(x => x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(ok === 1 ? 'Gespeichert.' : ok + ' Dateien gespeichert.'); }
+  if (ok){ const c = contacts.find(x => x.id === cid); if (c){ c.updatedAt = new Date().toISOString(); save(); } toast(foundLi ? 'Foto gespeichert, LinkedIn-Link erkannt.' : ok === 1 ? 'Gespeichert.' : ok + ' Dateien gespeichert.'); }
   refreshFiles();
+}
+async function qrInImage(blob){
+  if (!window.jsQR) return '';
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    for (const max of [1000, 1800]){
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+      const g = cv.getContext('2d', { willReadFrequently:true }); g.drawImage(img, 0, 0, cv.width, cv.height);
+      const code = jsQR(g.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts:'attemptBoth' });
+      if (code && code.data) return code.data;
+    }
+  } catch(e){} finally { URL.revokeObjectURL(url); }
+  return '';
 }
 function refreshFiles(){
   if ($('#edit').classList.contains('on')) renderFiles();
+  if ($('#contact').classList.contains('on')) renderContact(ui.id);
   if ($('#event').classList.contains('on')) renderEvFiles();
 }
-document.querySelectorAll('.badge-in').forEach(el => el.addEventListener('change', async e => {
-  const f = e.target.files && e.target.files[0]; e.target.value = '';
-  if (!f || !current) return;
-  const cid = current.id;
-  await addFiles([new File([f], 'badge.' + ((f.name.match(/\.(\w+)$/) || [, 'jpg'])[1]), { type:f.type })]);
-  if (ls.get(K.kiKey, '')) readBadge(cid);
-  const img = $('#badgeImg');
-  if (img.classList.contains('on')) setTimeout(() => img.scrollIntoView({ behavior:'smooth', block:'start' }), 80);
-}));
 ['#inCam', '#inAdd'].forEach(sel => $(sel).addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; }));
 ['#evCam', '#evAdd'].forEach(sel => $(sel).addEventListener('change', e => { if (curEvent) addFiles([...e.target.files], 'ag:' + curEvent.id); e.target.value = ''; }));
 
 function fileName(c, f, n){
   const d = new Date(c.createdAt), who = (c.name || c.company || 'Kontakt').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
   const ext = (f.name.match(/\.(\w{1,5})$/) || [, f.type === 'image/jpeg' ? 'jpg' : 'bin'])[1].toLowerCase();
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${isBadge(f) ? 'Badge-' : ''}${n}.${ext}`;
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${who}_${n}.${ext}`;
 }
 async function openViewer(id){
   const f = await FDB.get(id); if (!f) return;
@@ -944,9 +864,8 @@ async function shareFiles(files, title){
 }
 function updateTitle(){
   const h = $('#eTitle');
-  h.textContent = current.name || 'Neuer Kontakt';
+  h.textContent = current.name || (current.draft ? 'Neuer Kontakt' : 'Name folgt');
   h.classList.toggle('empty', !current.name);
-  $('#nameMiss').classList.toggle('on', !current.name.trim());
 }
 function updateLinkedIn(){
   const u = current.linkedin;
@@ -973,9 +892,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
   touch();
 }));
 // LinkedIn öffnen: erst die LinkedIn-App (Profil-Links), sonst die Webseite.
-$('#liOpen').addEventListener('click', e => {
-  e.preventDefault();
-  const web = $('#liOpen').href;
+function openLinkedIn(web){
   if (!navigator.onLine) toast('Kein Netz. LinkedIn öffnet sich, sobald Verbindung da ist.');
   const m = web.match(/linkedin\.com\/in\/([^\/?#]+)/i);
   if (m && /iPhone|iPad|iPod/.test(navigator.userAgent)){
@@ -990,12 +907,164 @@ $('#liOpen').addEventListener('click', e => {
   } else {
     window.open(web, '_blank');
   }
-});
+}
+const liHref = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;
+
+/* ---------- Kontaktseite ---------- */
+let cThumbUrls = [], pdfJob = null;
+async function renderContact(id){
+  const c = contacts.find(x => x.id === id && !x.draft);
+  if (!c){ show('list'); return; }
+  current = c;
+  const sub = [c.role, c.company].filter(Boolean).join(' · ');
+  const rows = [['Ort / Anlass', c.place], ['Priorität', prioLabel(c.priority)], ['Nächster Schritt', c.followup]].filter(r => r[1]);
+  $('#cBody').innerHTML = `
+    <div class="when">${esc(fmtLong(c.createdAt))}</div>
+    <h2 class="${c.name ? '' : 'empty'}">${esc(c.name || 'Name folgt')}</h2>
+    ${sub ? `<p class="rl">${esc(sub)}</p>` : '<p class="rl"></p>'}
+    ${c.linkedin ? `<a class="btn btn-primary btn-wide li-btn" data-li href="${esc(liHref(c.linkedin))}" rel="noopener"><span class="in">in</span> In LinkedIn vernetzen</a><div class="li-url">${esc(c.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</div>` : ''}
+    <div class="thumbs" id="cThumbs"></div>
+    ${c.note ? `<span class="lbl">Notizen</span><div class="c-note">${esc(c.note)}</div>` : ''}
+    ${rows.length ? `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${!c.note && !rows.length ? '<p class="files-empty">Noch keine Notizen. Über die drei Punkte oben rechts bearbeiten.</p>' : ''}`;
+  let list = [];
+  try { list = await FDB.byContact(c.id); } catch(e){}
+  if (!current || current.id !== c.id) return;
+  cThumbUrls.forEach(u => URL.revokeObjectURL(u)); cThumbUrls = [];
+  list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  $('#cThumbs').innerHTML = list.map(f => {
+    if (/^image\//.test(f.type)){ const u = URL.createObjectURL(f.blob); cThumbUrls.push(u); return `<button type="button" data-file="${f.id}" aria-label="${esc(f.name)}"><img src="${u}" alt=""></button>`; }
+    return `<button type="button" data-file="${f.id}"><span class="doc"></span><span class="fn">${esc(f.name)}</span></button>`;
+  }).join('');
+  pdfJob = { id:c.id, stamp:c.updatedAt, p:buildPDF(c, list).catch(() => null) };   // vorbereiten, damit Teilen sofort geht
+}
+async function shareContact(){
+  const c = current; if (!c) return;
+  if (!pdfJob || pdfJob.id !== c.id || pdfJob.stamp !== c.updatedAt){
+    let list = []; try { list = await FDB.byContact(c.id); } catch(e){}
+    pdfJob = { id:c.id, stamp:c.updatedAt, p:buildPDF(c, list).catch(() => null) };
+  }
+  const file = await pdfJob.p;
+  if (!file) return toast('Das PDF ließ sich nicht erstellen.');
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file], title:c.name || 'Kontakt' }); return; }
+    catch(e){ if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- PDF (ohne Bibliothek: Helvetica + eingebettete JPEGs) ---------- */
+const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WIN = { '€':0x80,'‚':0x82,'„':0x84,'…':0x85,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'•':0x95,'–':0x96,'—':0x97 };
+function winBytes(str){   // Text in WinAnsi (deckt Umlaute, ß, € und typografische Zeichen ab)
+  const out = [];
+  for (const ch of String(str).normalize('NFC')){
+    const cp = ch.codePointAt(0);
+    if (WIN[ch]) out.push(WIN[ch]);
+    else if (cp === 10 || (cp >= 32 && cp < 127) || (cp >= 160 && cp <= 255)) out.push(cp);
+    else if (cp === 0x2009 || cp === 0x202F || cp === 0x00A0) out.push(32);
+    else out.push(63);   // ?
+  }
+  return out;
+}
+const charW = (b, bold) => ((b >= 32 && b < 127) ? HW[b - 32] : (b === 0xDF ? 611 : 556)) * (bold ? 1.08 : 1);
+const textW = (bytes, size, bold) => bytes.reduce((s, b) => s + charW(b, bold), 0) * size / 1000;
+function wrap(str, size, width, bold){
+  const lines = [];
+  for (const para of String(str || '').split(/\n/)){
+    const words = winBytes(para).reduce((a, b) => { if (b === 32) a.push([]); else a[a.length - 1].push(b); return a; }, [[]]);
+    let line = [];
+    for (let w of words){
+      const cand = line.length ? [...line, 32, ...w] : w;
+      if (textW(cand, size, bold) <= width || !line.length){
+        while (textW(w, size, bold) > width && w.length > 1){   // überlange Wörter (Links) hart umbrechen
+          let k = w.length; while (k > 1 && textW(w.slice(0, k), size, bold) > width) k--;
+          lines.push(line.length ? [...line, 32, ...w.slice(0, k)] : w.slice(0, k)); line = []; w = w.slice(k);
+        }
+        line = line.length && textW([...line, 32, ...w], size, bold) <= width ? [...line, 32, ...w] : (line.length ? (lines.push(line), w) : w);
+      } else { lines.push(line); line = w; }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+const pdfStr = bytes => '(' + bytes.map(b => b === 40 || b === 41 || b === 92 ? '\\' + String.fromCharCode(b) : String.fromCharCode(b)).join('') + ')';
+async function jpegFor(blob, max = 1600){
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+    const b = await new Promise(res => cv.toBlob(res, 'image/jpeg', .82));
+    return { bytes:new Uint8Array(await b.arrayBuffer()), w:cv.width, h:cv.height };
+  } finally { URL.revokeObjectURL(url); }
+}
+async function buildPDF(c, files){
+  const W = 595, H = 842, M = 48, CW = W - 2 * M;
+  const imgs = [];
+  for (const f of files.filter(f => /^image\//.test(f.type))){ try { imgs.push(await jpegFor(f.blob)); } catch(e){} }
+  const others = files.filter(f => !/^image\//.test(f.type)).map(f => f.name);
+  const pages = []; let ops = [], y = H - M;
+  const newPage = () => { pages.push(ops); ops = []; y = H - M; };
+  const need = h => { if (y - h < M) newPage(); };
+  const navy = '0.02 0.145 0.6 rg', ink = '0.086 0.004 0.137 rg', grey = '0.4 0.4 0.45 rg';
+  const text = (str, size, bold, color, gap = 4) => {
+    for (const ln of wrap(str, size, CW, bold)){
+      need(size + gap);
+      y -= size;
+      ops.push(`BT ${color} /${bold ? 'F2' : 'F1'} ${size} Tf ${M} ${y.toFixed(1)} Td ${pdfStr(ln)} Tj ET`);
+      y -= gap;
+    }
+  };
+  const label = s => { y -= 10; text(s.toUpperCase(), 9, true, navy, 3); };
+  text('WEF Davos · Kontakt', 9, true, navy, 8);
+  text(c.name || 'Name folgt', 24, true, navy, 6);
+  const sub = [c.role, c.company].filter(Boolean).join(' · ');
+  if (sub) text(sub, 13, false, ink, 4);
+  text(fmtLong(c.createdAt) + (c.place ? ' · ' + c.place : ''), 10, false, grey, 2);
+  ops.push(`${navy} ${M} ${(y - 10).toFixed(1)} ${CW} 1.2 re f`); y -= 16;
+  const fields = [['LinkedIn', c.linkedin], ['Priorität', prioLabel(c.priority)], ['Nächster Schritt', c.followup], ['Notizen', c.note]].filter(r => (r[1] || '').trim());
+  for (const [k, v] of fields){ label(k); text(v, 11, false, ink, 4); }
+  if (others.length){ label('Weitere Dateien (nicht im PDF)'); text(others.join(', '), 10, false, grey, 3); }
+  imgs.forEach((im, i) => {
+    const maxH = 360, k = Math.min(CW / im.w, maxH / im.h), w = im.w * k, h = im.h * k;
+    if (i === 0){ y -= 6; label('Fotos'); }
+    need(h + 12); y -= h;
+    ops.push(`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${M} ${y.toFixed(1)} cm /Im${i} Do Q`); y -= 12;
+  });
+  pages.push(ops);
+  // Objekte: 1 Katalog, 2 Seiten, 3/4 Schriften, dann Bilder, dann je Seite Inhalt + Seite
+  const enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const push = x => { const b = typeof x === 'string' ? Uint8Array.from(x, ch => ch.charCodeAt(0) & 255) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); body(); push('\nendobj\n'); };
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const imgBase = 5, pageBase = imgBase + imgs.length;
+  const kids = pages.map((_, i) => `${pageBase + i * 2 + 1} 0 R`).join(' ');
+  const xobj = imgs.map((_, i) => `/Im${i} ${imgBase + i} 0 R`).join(' ');
+  obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => push(`<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>`));
+  obj(3, () => push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'));
+  obj(4, () => push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'));
+  imgs.forEach((im, i) => obj(imgBase + i, () => { push(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`); push(im.bytes); push('\nendstream'); }));
+  pages.forEach((p, i) => {
+    const content = p.join('\n');
+    obj(pageBase + i * 2, () => { push(`<< /Length ${content.length} >>\nstream\n`); push(content); push('\nendstream'); });
+    obj(pageBase + i * 2 + 1, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${xobj} >> >> /Contents ${pageBase + i * 2} 0 R >>`));
+  });
+  const n = pageBase + pages.length * 2, xref = len;
+  push(`xref\n0 ${n}\n0000000000 65535 f \n` + offs.slice(1, n).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  push(`trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  const who = (c.name || c.company || 'Kontakt').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+  return new File(parts, `${who}_Davos.pdf`, { type:'application/pdf' });
+}
 
 /* ---------- Export ---------- */
 const COLS = [
   ['Name','name'],['Firma','company'],['Rolle','role'],['LinkedIn','linkedin'],
-  ['Datum','createdAt'],['Ort / Anlass','place'],['Gesprächsnotiz','note'],['Follow-up','followup'],['Priorität','priority'],
+  ['Datum','createdAt'],['Ort / Anlass','place'],['Notizen','note'],['Nächster Schritt','followup'],['Priorität','priority'],
   ['Dateien','files']
 ];
 const prioLabel = p => ({hoch:'Hoch',mittel:'Mittel',niedrig:'Niedrig'}[p] || p);
@@ -1006,25 +1075,25 @@ async function loadFileIndex(){
   try { all = await FDB.all(); } catch(e){}
   all.sort((a,b) => a.createdAt.localeCompare(b.createdAt));
   for (const f of all){
-    const c = contacts.find(x => x.id === f.cid); if (!c) continue;
+    const c = contacts.find(x => x.id === f.cid && !x.draft); if (!c) continue;
     const arr = fileIndex[c.id] || (fileIndex[c.id] = []);
     arr.push({ name:fileName(c, f, arr.length + 1), rec:f });
   }
   return fileIndex;
 }
 const val = (c, k) => k === 'createdAt' ? fmtExport(c.createdAt) : k === 'priority' ? prioLabel(c.priority) : k === 'files' ? (fileIndex[c.id] || []).map(x => x.name).join(', ') : (c[k] || '');
-const ordered = () => [...contacts].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+const ordered = () => live().sort((a,b) => b.createdAt.localeCompare(a.createdAt));
 function toCSV(){
   const q = s => '"' + String(s).replace(/"/g, '""') + '"';
   return '﻿' + [COLS.map(c => q(c[0])).join(','), ...ordered().map(c => COLS.map(([,k]) => q(val(c,k))).join(','))].join('\r\n');
 }
 function toText(){
   const d = new Date();
-  const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${contacts.length})`;
+  const head = `Davos-Kontakte, Export vom ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())} (${live().length})`;
   return head + '\n\n' + ordered().map(c => COLS.map(([l,k]) => `${l}: ${val(c,k)}`).join('\n')).join('\n\n---\n\n');
 }
 async function renderExport(){
-  const n = contacts.length, last = ls.get(K.lastExport, null);
+  const n = live().length, last = ls.get(K.lastExport, null);
   $('#exLead').textContent = `${n} ${n === 1 ? 'Kontakt' : 'Kontakte'} insgesamt. ` + (last ? `Letzter Export: ${fmtLong(last)}.` : 'Noch nie exportiert.');
   await loadFileIndex();
   const nf = Object.values(fileIndex).reduce((s, a) => s + a.length, 0);
@@ -1041,7 +1110,7 @@ async function exportFiles(){
 }
 function markExported(){ ls.set(K.lastExport, new Date().toISOString()); }
 async function exportCSV(){
-  if (!contacts.length) return toast('Noch keine Kontakte zum Exportieren.');
+  if (!live().length) return toast('Noch keine Kontakte zum Exportieren.');
   await loadFileIndex();
   const d = new Date();
   const name = `davos-kontakte-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
@@ -1058,7 +1127,7 @@ function downloadFile(file){
   markExported(); renderExport(); toast('CSV gespeichert.');
 }
 async function copyText(){
-  if (!contacts.length) return toast('Noch keine Kontakte zum Exportieren.');
+  if (!live().length) return toast('Noch keine Kontakte zum Exportieren.');
   await loadFileIndex();
   const txt = toText();
   try { await navigator.clipboard.writeText(txt); }
@@ -1066,23 +1135,24 @@ async function copyText(){
   markExported(); renderExport(); toast('Text kopiert. Jetzt z. B. in Claude oder eine Mail einfügen.');
 }
 
-/* ---------- Menü ---------- */
-function toggleMenu(btn){
+/* ---------- Menüs (Kontakt: drei Punkte oben rechts, Mehr: unten rechts) ---------- */
+let menuBtn = null;
+function openMenu(btn, items, below){
   const m = $('#menu');
-  if (m.classList.contains('on')) return closeMenu();
+  if (m.classList.contains('on') && menuBtn === btn) return closeMenu();
+  closeMenu();
+  m.innerHTML = items.map(([act, label, cls]) => `<button type="button" role="menuitem" data-act="${act}"${cls ? ` class="${cls}"` : ''}>${label}</button>`).join('');
   const r = btn.getBoundingClientRect();
-  m.style.top = Math.round(r.bottom + 6) + 'px';
-  m.querySelectorAll('[data-to]').forEach(b => {
-    const here = b.dataset.to === 'agenda' ? ['agenda','event'].includes(ui.view) : ['list','edit','export'].includes(ui.view);
-    if (here) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-  });
-  m.classList.add('on');
+  if (below){ m.style.top = Math.round(r.bottom + 6) + 'px'; m.style.bottom = ''; }
+  else { m.style.top = 'auto'; m.style.bottom = Math.round(window.innerHeight - r.top + 8) + 'px'; }
+  m.classList.add('on'); menuBtn = btn;
   btn.setAttribute('aria-expanded', 'true');
   m.querySelector('button').focus({ preventScroll:true });
 }
 function closeMenu(){
   $('#menu').classList.remove('on');
-  document.querySelectorAll('[data-act="menu"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn = null;
 }
 
 /* ---------- Schutz: Agenda liegt nur verschlüsselt auf dem Server (AES-256-GCM, Schlüssel aus dem Passwort) ---------- */
@@ -1149,7 +1219,7 @@ $('#lockForm').addEventListener('submit', async e => {
 });
 
 /* ---------- Agenda ---------- */
-let agenda = null, curEvent = null, agScroll = 0;
+let agenda = null, curEvent = null, agScroll = 0, agDay = null;
 const TYP = { event:'Event', bahn:'Bahn', termin:'Termin', hotel:'Hotel', flug:'Flug' };
 function setAgenda(data){
   const list = (data.termine || []).map((t, i) => ({
@@ -1179,31 +1249,34 @@ function evLine(t){
   return t.ort || '';
 }
 function renderAgenda(restore){
-  $('#agWho').textContent = agenda && agenda.person ? agenda.person : '';
-  const box = $('#agItems');
+  const box = $('#agItems'), strip = $('#agDays');
+  $('#agWho').textContent = agenda && agenda.person ? 'Schedule · ' + agenda.person : 'WEF Davos · Gedankenfabrik';
   if (!agenda){
-    $('#agSub').textContent = '';
+    $('#agTitle').textContent = 'Schedule'; $('#agSub').textContent = ''; strip.innerHTML = ''; strip.style.display = 'none';
     box.innerHTML = `<div class="empty-state"><h2>Agenda nicht geladen</h2><p>Die Agenda ist gerade nicht erreichbar. Einmal mit Netz öffnen, danach geht es auch offline.</p></div>`;
     return;
   }
-  $('#agSub').textContent = [agenda.titel, agenda.stand ? 'Stand ' + agenda.stand : ''].filter(Boolean).join(' · ');
   if (!agenda.termine.length){
-    box.innerHTML = `<div class="empty-state"><h2>Noch keine Termine</h2><p>Sobald die Agenda befüllt ist, steht hier alles nach Tagen sortiert.</p></div>`;
+    $('#agTitle').textContent = 'Schedule'; $('#agSub').textContent = agenda.titel || ''; strip.innerHTML = ''; strip.style.display = 'none';
+    box.innerHTML = `<div class="empty-state"><h2>Noch keine Termine</h2><p>Sobald die Agenda befüllt ist, steht hier jeder Tag einzeln.</p></div>`;
     return;
   }
   const now = new Date(), today = todayISO();
   const next = agenda.termine.find(t => endOf(t) > now);
-  const days = [];
-  agenda.termine.forEach(t => { const d = days[days.length - 1]; if (d && d.datum === t.datum) d.list.push(t); else days.push({ datum:t.datum, list:[t] }); });
-  box.innerHTML = (agenda.hinweis ? `<div class="remind on" style="margin-top:16px"><span>${esc(agenda.hinweis)}</span></div>` : '') + days.map(d => `
-    <section class="day" id="day-${d.datum}">
-      <div class="day-h"><b>${esc(dayName(d.datum))}</b><span>${esc(dayDate(d.datum))}</span>${d.datum === today ? '<span class="today">Heute</span>' : ''}</div>
-      ${d.list.map(t => cardHTML(t, now, next)).join('')}
-    </section>`).join('');
+  const days = [...new Set(agenda.termine.map(t => t.datum))];
+  if (!days.includes(agDay)) agDay = days.includes(today) ? today : (days.find(d => d > today) || days[days.length - 1]);
+  strip.style.display = '';
+  strip.innerHTML = days.map(d => `<button type="button" data-day="${d}" class="${d === today ? 'today' : ''}" aria-pressed="${d === agDay}"><b>${esc(at(d).toLocaleDateString('de-CH', { weekday:'short' }).replace('.', ''))}</b><span>${esc(at(d).toLocaleDateString('de-CH', { day:'numeric', month:'numeric' }))}</span></button>`).join('');
+  const sel = strip.querySelector('[aria-pressed="true"]'); if (sel) sel.scrollIntoView({ block:'nearest', inline:'center' });
+  $('#agTitle').innerHTML = (agDay === today ? 'Heute' : esc(dayName(agDay))) + ` <span class="n">${esc(dayDate(agDay))}</span>`;
+  $('#agSub').textContent = [agenda.titel, agenda.stand ? 'Stand ' + agenda.stand : ''].filter(Boolean).join(' · ');
+  const list = agenda.termine.filter(t => t.datum === agDay);
+  box.innerHTML = (agenda.hinweis ? `<div class="remind on" style="margin-top:16px"><span>${esc(agenda.hinweis)}</span></div>` : '') +
+    `<section class="day" id="day-${agDay}">${list.map(t => cardHTML(t, now, next)).join('')}</section>`;
   if (restore != null) window.scrollTo(0, restore);
-  else if (next && next !== agenda.termine[0]){
+  else if (agDay === today && next && next.datum === today && next !== list[0]){
     const el = box.querySelector(`[data-ev="${CSS.escape(next.id)}"]`);
-    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#agenda .top').offsetHeight - 70);
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#agenda .top').offsetHeight - 16);
   }
 }
 function cardHTML(t, now, next){
@@ -1287,29 +1360,60 @@ async function openEvFile(i){
 }
 
 /* ---------- Aktionen ---------- */
-document.addEventListener('click', e => {
-  if ($('#menu').classList.contains('on') && !e.target.closest('#menu') && !e.target.closest('[data-act="menu"]')){ closeMenu(); return; }
-  const o = e.target.closest('[data-open]'); if (o) return show('edit', o.dataset.open);
+document.addEventListener('click', async e => {
+  if ($('#menu').classList.contains('on') && !e.target.closest('#menu') && e.target.closest('[aria-haspopup]') !== menuBtn){ closeMenu(); return; }
+  const li = e.target.closest('[data-li]'); if (li){ e.preventDefault(); return openLinkedIn(li.href); }
+  const o = e.target.closest('[data-open]'); if (o) return show('contact', o.dataset.open);
+  const dy = e.target.closest('[data-day]'); if (dy){ agDay = dy.dataset.day; return renderAgenda(); }
   const ev = e.target.closest('[data-ev]'); if (ev) return show('event', ev.dataset.ev);
   const qb = e.target.closest('[data-qr]'); if (qb) return openQR(+qb.dataset.qr);
   const ef = e.target.closest('[data-evfile]'); if (ef) return openEvFile(+ef.dataset.evfile);
   const fb = e.target.closest('[data-file]'); if (fb) return openViewer(fb.dataset.file);
   const a = e.target.closest('[data-act]'); if (!a) return;
+  if (a.closest('#menu')) closeMenu();
   switch (a.dataset.act){
-    case 'menu': toggleMenu(a); break;
     case 'go': show(a.dataset.to); break;
+    case 'mehr': openMenu(a, [['export', 'Alle Kontakte exportieren'], ['lock', 'Sperren']], false); break;
+    case 'cmenu': openMenu(a, [['cedit', 'Bearbeiten'], ['cshare', 'Teilen'], ['cdel', 'Löschen', 'red']], true); break;
+    case 'cedit': if (current) show('edit', current.id); break;
+    case 'cshare': shareContact(); break;
+    case 'cdel': {
+      if (!current) break;
+      const label = current.name || 'diesen Kontakt ohne Namen';
+      if (confirm(`„${label}“ samt Fotos und Dateien endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
+        const cid = current.id;
+        FDB.delContact(cid).catch(()=>{});
+        contacts = contacts.filter(c => c.id !== cid); save(); current = null; show('list'); toast('Kontakt gelöscht.');
+      }
+      break;
+    }
     case 'agenda': show('agenda'); break;
     case 'lock': lockApp(); break;
     case 'qrclose': $('#qrfull').classList.remove('on'); break;
     case 'maps': window.open(a.dataset.url, '_blank'); break;
-    case 'new': show('scan'); break;
-    case 'cancelScan': show('list'); break;
-    case 'manual': { const c = createContact({}); show('edit', c.id); setTimeout(()=>$('#f-note').focus(), 50); break; }
-    case 'back': clearTimeout(saveT); save(); show('list'); break;
+    case 'new': { const c = createContact({ draft:true }); show('edit', c.id); break; }
+    case 'scanli': clearTimeout(saveT); save(); show('scan'); break;
+    case 'cancelScan': show('edit', ui.id); break;
+    case 'ecancel': {
+      if (!current) { show('list'); break; }
+      const cid = current.id, c = current;
+      const hasStuff = ['note','name','company','role','followup','linkedin'].some(k => (c[k] || '').trim());
+      let nf = 0; try { nf = (await FDB.byContact(cid)).length; } catch(x){}
+      if ((hasStuff || nf) && !confirm('Neuen Kontakt verwerfen? Fotos und Notizen gehen verloren.')) break;
+      clearTimeout(saveT);
+      FDB.delContact(cid).catch(()=>{});
+      contacts = contacts.filter(x => x.id !== cid); save(); current = null; show('list');
+      break;
+    }
+    case 'esave': {
+      if (!current) { show('list'); break; }
+      clearTimeout(saveT);
+      const was = current.draft; delete current.draft; current.updatedAt = new Date().toISOString(); save();
+      show('contact', current.id); if (was) toast('Kontakt gespeichert.');
+      break;
+    }
+    case 'tolist': clearTimeout(saveT); save(); show('list'); break;
     case 'export': show('export'); break;
-    case 'kisave': { const k = $('#kiKey').value.trim(); if (!/^sk-ant-/.test(k)) { toast('Das sieht nicht wie ein Anthropic-Schlüssel aus (beginnt mit sk-ant-).'); break; } ls.set(K.kiKey, k); renderKi(); toast('Gespeichert. Badge-Fotos werden jetzt automatisch ausgelesen.'); break; }
-    case 'kidel': localStorage.removeItem(K.kiKey); renderKi(); toast('Schlüssel entfernt.'); break;
-    case 'badgeai': readBadgeNow(); break;
     case 'csv': exportCSV(); break;
     case 'copy': copyText(); break;
     case 'files': exportFiles(); break;
@@ -1320,15 +1424,6 @@ document.addEventListener('click', e => {
         FDB.del(viewing.id).then(() => { closeViewer(); refreshFiles(); toast('Anhang gelöscht.'); });
       }
       break;
-    case 'delete': {
-      const label = current.name || 'diesen Kontakt ohne Namen';
-      if (confirm(`„${label}“ samt Fotos und Dateien endgültig löschen? Das lässt sich nicht rückgängig machen.`)){
-        const cid = current.id;
-        FDB.delContact(cid).catch(()=>{});
-        contacts = contacts.filter(c => c.id !== cid); save(); current = null; show('list'); toast('Kontakt gelöscht.');
-      }
-      break;
-    }
   }
 });
 $('#q').addEventListener('input', renderList);
@@ -1344,12 +1439,13 @@ function enter(){
   $('#lock').classList.remove('on');
   $('#pw').value = '';
   const v = ui.view, id = ui.id;
+  const stale = contacts.filter(c => c.draft && !(v === 'edit' && c.id === id));
+  if (stale.length){ stale.forEach(c => FDB.delContact(c.id).catch(()=>{})); contacts = contacts.filter(c => !stale.includes(c)); save(); }
   if (v === 'edit' && contacts.some(c => c.id === id)) show('edit', id);
+  else if (v === 'contact' && live().some(c => c.id === id)) show('contact', id);
   else if (v === 'event' && agenda && agenda.termine.some(t => t.id === id)) show('event', id);
-  else if (v === 'agenda' || v === 'event') show('agenda');
-  else if (v === 'export') show('export');
-  else if (v === 'ki') show('ki');
-  else show('list');
+  else if (v === 'list' || v === 'export') show(v);
+  else show('agenda');
 }
 boot();
 

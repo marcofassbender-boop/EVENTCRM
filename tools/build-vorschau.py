@@ -137,10 +137,10 @@ button:hover{{background:var(--green);color:var(--navy)}}
   <div class="rule"></div>
   <p>So sieht die App auf dem iPhone aus, mit acht Beispielkontakten und einer Beispielagenda über vier Tage. Alles ist klickbar:</p>
   <ol>
-    <li>Einen Kontakt antippen und bearbeiten</li>
-    <li>„Neuer Kontakt“ › „Ohne QR-Code anlegen“</li>
-    <li>„Export“ zeigt CSV und Text</li>
-    <li>Drei Punkte oben rechts › „Agenda“, dann einen Termin antippen</li>
+    <li>Schedule: oben einen Tag wählen, dann einen Termin antippen</li>
+    <li>Unten „Kontakte“, dann das Plus: Foto und Notiz, speichern</li>
+    <li>Kontakt öffnen › drei Punkte › Bearbeiten oder Teilen (PDF)</li>
+    <li>„Mehr“ › Alle Kontakte exportieren</li>
   </ol>
   <button type="button" id="reset">Demo zurücksetzen</button>
   <p class="note">Die Kamera und der Sprung in die LinkedIn-App funktionieren nur auf dem iPhone. Die Demo speichert getrennt von den echten Daten. Die echte App fragt zuerst nach dem Passwort, die Vorschau nicht.</p>
