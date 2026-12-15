@@ -179,6 +179,24 @@ h1 .n{font-weight:500;color:var(--blue)}
 .c-body .rl{font-size:16px;margin-bottom:16px}
 .c-body .thumbs{margin:6px 0 18px}
 .c-note{white-space:pre-line;background:var(--ice);padding:14px 16px;font-size:16px;margin-bottom:18px}
+/* Hintergrundrecherche */
+.rs{border-top:1px solid var(--line);margin:22px 0 8px;padding-top:16px}
+.rs .rs-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rs .rs-meta{font-size:13px;color:var(--muted)}
+.rs .rs-run{display:flex;align-items:center;gap:12px;background:var(--ice);padding:14px 16px;font-size:15px}
+.rs .rs-run i{flex:none;width:18px;height:18px;border:2px solid var(--navy);border-right-color:transparent;border-radius:50%;animation:rsspin .9s linear infinite}
+@keyframes rsspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rs .rs-run i{animation:none;border-right-color:var(--navy);opacity:.5}}
+.rs .rs-err{background:#fdecee;color:#8a0019;padding:14px 16px;font-size:15px;margin-bottom:10px}
+.rs-text{font-size:15px;line-height:1.45}
+.rs-text h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:16px 0 6px}
+.rs-text p{margin:0 0 8px}
+.rs-text ul{margin:0 0 8px;padding-left:18px}
+.rs-text li{margin:0 0 4px}
+.rs-src{margin:14px 0 0;padding:0;list-style:none;font-size:13px}
+.rs-src li{border-top:1px solid var(--line)}
+.rs-src a{display:block;padding:10px 0;color:var(--navy);word-break:break-word;min-height:44px}
+.rs .btn{margin-top:12px}
 .top-more{width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:4px}
 .top-more i{display:block;width:5px;height:5px;border-radius:50%;background:var(--navy)}
 .top-more[aria-expanded="true"]{background:var(--ice)}
@@ -507,7 +525,7 @@ h1 .n{font-weight:500;color:var(--blue)}
 'use strict';
 
 /* ---------- Speicher ---------- */
-const K = { contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace' };
+const K = { contacts:'davos.contacts.v1', ui:'davos.ui.v1', lastExport:'davos.lastExport', lastPlace:'davos.lastPlace', recherche:'davos.recherche' };
 const ls = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ setTimeout(() => toast('Speichern fehlgeschlagen. Bitte sofort exportieren.'), 0); return false; } }
@@ -926,7 +944,9 @@ async function renderContact(id){
     <div class="thumbs" id="cThumbs"></div>
     ${c.note ? `<span class="lbl">Notizen</span><div class="c-note">${esc(c.note)}</div>` : ''}
     ${rows.length ? `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-    ${!c.note && !rows.length ? '<p class="files-empty">Noch keine Notizen. Über die drei Punkte oben rechts bearbeiten.</p>' : ''}`;
+    ${!c.note && !rows.length ? '<p class="files-empty">Noch keine Notizen. Über die drei Punkte oben rechts bearbeiten.</p>' : ''}
+    <div class="rs" id="cRs"></div>`;
+  renderResearch(c);
   let list = [];
   try { list = await FDB.byContact(c.id); } catch(e){}
   if (!current || current.id !== c.id) return;
@@ -1027,6 +1047,16 @@ async function buildPDF(c, files){
   ops.push(`${navy} ${M} ${(y - 10).toFixed(1)} ${CW} 1.2 re f`); y -= 16;
   const fields = [['LinkedIn', c.linkedin], ['Priorität', prioLabel(c.priority)], ['Nächster Schritt', c.followup], ['Notizen', c.note]].filter(r => (r[1] || '').trim());
   for (const [k, v] of fields){ label(k); text(v, 11, false, ink, 4); }
+  const rs = c.recherche;
+  if (rs && rs.status === 'fertig' && rs.text){
+    label('Hintergrundrecherche (Claude, ' + fmtExport(rs.fertigAm || rs.gestartet) + ')');
+    for (const ln of rs.text.split('\n')){
+      const t = ln.trim(); if (!t) continue;
+      if (/^#{1,6}\s/.test(t)){ y -= 4; text(t.replace(/^#+\s*/, ''), 11, true, navy, 3); }
+      else text(t.replace(/^[-*]\s+/, '• ').replace(/\*\*(.+?)\*\*/g, '$1'), 10.5, false, ink, 3);
+    }
+    if ((rs.quellen || []).length){ y -= 4; text('Quellen', 10, true, grey, 3); rs.quellen.slice(0, 8).forEach(q => text(q.url, 9, false, grey, 2)); }
+  }
   if (others.length){ label('Weitere Dateien (nicht im PDF)'); text(others.join(', '), 10, false, grey, 3); }
   imgs.forEach((im, i) => {
     const maxH = 360, k = Math.min(CW / im.w, maxH / im.h), w = im.w * k, h = im.h * k;
@@ -1135,6 +1165,94 @@ async function copyText(){
   markExported(); renderExport(); toast('Text kopiert. Jetzt z. B. in Claude oder eine Mail einfügen.');
 }
 
+/* ---------- Hintergrundrecherche (über den Proxy, siehe proxy/) ---------- */
+// Der Proxy hält den Anthropic-Schlüssel. Die Recherche läuft dort in einer Warteschlange weiter,
+// auch wenn Karl die App schließt; die App fragt das Ergebnis ab, sobald sie wieder offen ist.
+const rsConfig = () => { const r = ls.get(K.recherche, null); return r && r.url && r.token ? r : null; };
+async function rsFetch(path, opt = {}){
+  const cfg = rsConfig(); if (!cfg) throw new Error('Die Recherche ist nicht eingerichtet.');
+  let r;
+  try { r = await fetch(cfg.url + path, { ...opt, cache:'no-store', headers:{ 'Authorization':'Bearer ' + cfg.token, 'Content-Type':'application/json' } }); }
+  catch(e){ throw new Error(navigator.onLine ? 'Der Recherche-Dienst ist gerade nicht erreichbar.' : 'Kein Netz. Bitte mit Verbindung noch einmal versuchen.'); }
+  let data = {}; try { data = await r.json(); } catch(e){}
+  if (!r.ok) throw Object.assign(new Error(data.fehler || 'Der Recherche-Dienst hat einen Fehler gemeldet.'), { status:r.status });
+  return data;
+}
+function rsMarkdown(md){   // nur das, was der Prompt verlangt: ## Überschriften, - Stichpunkte, **fett**
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  let out = '', inList = false;
+  for (const raw of String(md).split('\n')){
+    const t = raw.trim();
+    const isLi = /^[-*•]\s+/.test(t);
+    if (inList && !isLi){ out += '</ul>'; inList = false; }
+    if (!t) continue;
+    if (/^#{1,6}\s/.test(t)) out += `<h3>${inline(t.replace(/^#+\s*/, ''))}</h3>`;
+    else if (isLi){ if (!inList){ out += '<ul>'; inList = true; } out += `<li>${inline(t.replace(/^[-*•]\s+/, ''))}</li>`; }
+    else out += `<p>${inline(t)}</p>`;
+  }
+  return out + (inList ? '</ul>' : '');
+}
+function renderResearch(c){
+  const box = $('#cRs'); if (!box || !current || current.id !== c.id) return;
+  const rs = c.recherche, cfg = rsConfig();
+  if (!rs && !cfg){ box.style.display = 'none'; return; }
+  box.style.display = '';
+  const head = (meta) => `<div class="rs-head"><span class="lbl">Hintergrundrecherche</span>${meta ? `<span class="rs-meta">${esc(meta)}</span>` : ''}</div>`;
+  const again = cfg ? `<button class="btn btn-ghost btn-wide" type="button" data-act="research">${rs ? 'Neu recherchieren' : 'Hintergrundrecherche starten'}</button>` : '';
+  if (!rs){
+    box.innerHTML = head() + `<p class="files-empty">Claude sucht im Web nach Werdegang, aktuellen Themen und Anknüpfungspunkten. Mitgeschickt werden nur Name, Firma, Rolle und LinkedIn-Link, keine Notizen und keine Fotos.</p>` + again;
+  } else if (rs.status === 'laeuft'){
+    box.innerHTML = head() + `<div class="rs-run" role="status"><i aria-hidden="true"></i><span>Claude recherchiert. Das dauert meist ein bis drei Minuten. Du kannst die App solange schließen.</span></div>`;
+  } else if (rs.status === 'fehler'){
+    box.innerHTML = head() + `<div class="rs-err" role="alert">${esc(rs.fehler || 'Die Recherche ist fehlgeschlagen.')}</div>` + (rs.text ? `<div class="rs-text">${rsMarkdown(rs.text)}</div>` : '') + again;
+  } else {
+    const src = (rs.quellen || []).filter(q => /^https?:\/\//i.test(q.url || '')).map(q => `<li><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel || q.url)}</a></li>`).join('');
+    box.innerHTML = head('Stand ' + fmtShort(rs.fertigAm || rs.gestartet)) + `<div class="rs-text">${rsMarkdown(rs.text)}</div>`
+      + (src ? `<span class="lbl" style="margin-top:16px">Quellen</span><ul class="rs-src">${src}</ul>` : '')
+      + `<p class="small" style="margin-top:10px">Von Claude aus öffentlichen Quellen zusammengestellt. Vor dem Gespräch die wichtigsten Punkte kurz prüfen.</p>` + again;
+  }
+}
+async function startResearch(c){
+  if (!rsConfig()) return toast('Die Recherche ist nicht eingerichtet.');
+  if (!(c.name || '').trim() && !(c.linkedin || '').trim()) return toast('Für die Recherche braucht es mindestens einen Namen oder den LinkedIn-Link.');
+  if (c.recherche && c.recherche.status === 'laeuft') return toast('Die Recherche läuft schon.');
+  const prev = c.recherche;
+  c.recherche = { status:'laeuft', gestartet:new Date().toISOString() };
+  renderResearch(c);
+  try {
+    const r = await rsFetch('/recherche', { method:'POST', body:JSON.stringify({ name:c.name, company:c.company, role:c.role, linkedin:c.linkedin }) });
+    c.recherche.id = r.id; save();
+    toast('Recherche gestartet.');
+    pollResearch();
+  } catch(e){
+    c.recherche = prev && prev.status === 'fertig' ? { ...prev, status:'fehler', fehler:e.message } : { status:'fehler', fehler:e.message, gestartet:c.recherche.gestartet };
+    save(); renderResearch(c);
+  }
+}
+let rsTimer = null, rsBusy = false;
+async function pollResearch(){
+  clearTimeout(rsTimer);
+  if (rsBusy || !rsConfig() || document.visibilityState === 'hidden') return;
+  const running = contacts.filter(c => c.recherche && c.recherche.status === 'laeuft' && c.recherche.id);
+  if (!running.length) return;
+  rsBusy = true;
+  for (const c of running){
+    try {
+      const r = await rsFetch('/recherche/' + encodeURIComponent(c.recherche.id));
+      if (r.status === 'fertig' || r.status === 'fehler'){
+        c.recherche = { id:c.recherche.id, gestartet:c.recherche.gestartet, ...r };
+        save();
+        if (current && current.id === c.id && $('#contact').classList.contains('on')) renderResearch(c);
+        toast(r.status === 'fertig' ? `Recherche zu ${c.name || 'Kontakt'} ist da.` : `Recherche zu ${c.name || 'Kontakt'} fehlgeschlagen.`);
+      }
+    } catch(e){
+      if (e.status === 404){ c.recherche = { status:'fehler', fehler:'Die Recherche ist auf dem Server nicht mehr vorhanden. Bitte neu starten.' }; save(); if (current && current.id === c.id) renderResearch(c); }
+    }
+  }
+  rsBusy = false;
+  if (contacts.some(c => c.recherche && c.recherche.status === 'laeuft' && c.recherche.id)) rsTimer = setTimeout(pollResearch, 6000);
+}
+
 /* ---------- Menüs (Kontakt: drei Punkte oben rechts, Mehr: unten rechts) ---------- */
 let menuBtn = null;
 function openMenu(btn, items, below){
@@ -1198,6 +1316,7 @@ function showLock(msg){
 }
 async function lockApp(){
   await KeyDB.clear().catch(() => {});
+  try { localStorage.removeItem(K.recherche); } catch(e){}
   agenda = null; curEvent = null;
   showLock();
 }
@@ -1222,6 +1341,9 @@ $('#lockForm').addEventListener('submit', async e => {
 let agenda = null, curEvent = null, agScroll = 0, agDay = null;
 const TYP = { event:'Event', bahn:'Bahn', termin:'Termin', hotel:'Hotel', flug:'Flug' };
 function setAgenda(data){
+  const r = data.recherche;   // { url, token } für den Recherche-Proxy, liegt nur verschlüsselt im Repo
+  if (r && /^https:\/\//.test(r.url || '') && r.token) ls.set(K.recherche, { url:String(r.url).replace(/\/+$/, ''), token:String(r.token) });
+  else { try { localStorage.removeItem(K.recherche); } catch(e){} }
   const list = (data.termine || []).map((t, i) => ({
     ...t, id:String(t.id || 't' + i), typ:TYP[t.typ] ? t.typ : 'event',
     qr:[].concat(t.qr || []).map(q => typeof q === 'string' ? { bild:q } : q).filter(q => q && q.bild),
@@ -1374,7 +1496,8 @@ document.addEventListener('click', async e => {
   switch (a.dataset.act){
     case 'go': show(a.dataset.to); break;
     case 'mehr': openMenu(a, [['export', 'Alle Kontakte exportieren'], ['lock', 'Sperren']], false); break;
-    case 'cmenu': openMenu(a, [['cedit', 'Bearbeiten'], ['cshare', 'Teilen'], ['cdel', 'Löschen', 'red']], true); break;
+    case 'cmenu': openMenu(a, [['cedit', 'Bearbeiten'], ['cshare', 'Teilen'], ...(rsConfig() ? [['research', 'Hintergrundrecherche']] : []), ['cdel', 'Löschen', 'red']], true); break;
+    case 'research': if (current) startResearch(current); break;
     case 'cedit': if (current) show('edit', current.id); break;
     case 'cshare': shareContact(); break;
     case 'cdel': {
@@ -1432,11 +1555,13 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden'){ clearTimeout(saveT); save(); if ($('#scan').classList.contains('on')) stopScan(); }
   else if ($('#scan').classList.contains('on') && !stream) startScan();
   else if ($('#list').classList.contains('on')) renderRemind();
+  if (document.visibilityState === 'visible') pollResearch();
 });
 
 /* ---------- Start: erst entsperren, dann zurück dorthin, wo Karl war (z. B. nach LinkedIn) ---------- */
 function enter(){
   $('#lock').classList.remove('on');
+  pollResearch();
   $('#pw').value = '';
   const v = ui.view, id = ui.id;
   const stale = contacts.filter(c => c.draft && !(v === 'edit' && c.id === id));

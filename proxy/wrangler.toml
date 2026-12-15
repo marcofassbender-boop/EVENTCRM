@@ -1,0 +1,32 @@
+# Proxy für die Hintergrundrecherche der Davos-App (Cloudflare Worker).
+# Einrichtung: siehe README im Hauptordner, Abschnitt „Hintergrundrecherche“.
+name = "davos-recherche"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Nur diese Adresse darf den Proxy aus dem Browser aufrufen (GitHub-Pages-Adresse der App, ohne Pfad).
+ERLAUBTE_HERKUNFT = "https://BITTE-ANPASSEN.github.io"
+# Höchstens so viele Recherchen pro Tag (Kostenbremse).
+MAX_PRO_TAG = "40"
+
+# Speicher für Aufträge und Ergebnisse. Die id kommt aus: npx wrangler kv namespace create RECHERCHE
+[[kv_namespaces]]
+binding = "RECHERCHE"
+id = "BITTE-ANPASSEN"
+
+# Warteschlange: Die Recherche läuft hier, auch wenn das iPhone die App längst geschlossen hat.
+# Anlegen mit: npx wrangler queues create davos-recherche
+[[queues.producers]]
+binding = "AUFTRAEGE"
+queue = "davos-recherche"
+
+[[queues.consumers]]
+queue = "davos-recherche"
+max_batch_size = 1
+max_retries = 1
+
+# Geheimnisse (nie in diese Datei schreiben, nur per Befehl setzen):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put APP_TOKEN

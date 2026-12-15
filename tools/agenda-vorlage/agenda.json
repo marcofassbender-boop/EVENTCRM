@@ -3,6 +3,7 @@
   "titel": "WEF Davos 2027 · Beispieldaten",
   "stand": "08.12.2026",
   "hinweis": "Beispielagenda mit Dummy-Daten. Echte Termine kommen in privat/agenda.json.",
+  "recherche": { "url": "https://davos-recherche.BEISPIEL.workers.dev", "token": "HIER-DEN-APP-TOKEN-EINTRAGEN" },
   "termine": [
     {
       "id": "anreise",
