@@ -11507,6 +11507,19 @@ async function boot(){
   }
   showLock();
 }
+// Kommt die App aus dem Hintergrund zurück, die Agenda still neu laden (neue Termine, Recherche-Zugang).
+let agRefreshing = false;
+async function refreshAgenda(){
+  if (agRefreshing || !agenda || $(&#x27;#lock&#x27;).classList.contains(&#x27;on&#x27;)) return;
+  agRefreshing = true;
+  try {
+    const [bundle, saved] = await Promise.all([fetchBundle(), KeyDB.get().catch(() =&gt; null)]);
+    if (!bundle || !saved || !saved.key || saved.salt !== bundle.salt) return;
+    setAgenda(await openBundle(saved.key, bundle));
+    if ($(&#x27;#agenda&#x27;).classList.contains(&#x27;on&#x27;)) renderAgenda(window.scrollY);
+    if (current &amp;&amp; $(&#x27;#contact&#x27;).classList.contains(&#x27;on&#x27;)) renderResearch(current);
+  } catch(e){} finally { agRefreshing = false; }
+}
 function showLock(msg){
   document.querySelectorAll(&#x27;.view&#x27;).forEach(v =&gt; v.classList.toggle(&#x27;on&#x27;, v.id === &#x27;lock&#x27;));
   closeMenu();
@@ -11754,7 +11767,7 @@ document.addEventListener(&#x27;visibilitychange&#x27;, () =&gt; {
   if (document.visibilityState === &#x27;hidden&#x27;){ clearTimeout(saveT); save(); if ($(&#x27;#scan&#x27;).classList.contains(&#x27;on&#x27;)) stopScan(); }
   else if ($(&#x27;#scan&#x27;).classList.contains(&#x27;on&#x27;) &amp;&amp; !stream) startScan();
   else if ($(&#x27;#list&#x27;).classList.contains(&#x27;on&#x27;)) renderRemind();
-  if (document.visibilityState === &#x27;visible&#x27;) pollResearch();
+  if (document.visibilityState === &#x27;visible&#x27;){ pollResearch(); refreshAgenda(); }
 });
 
 /* ---------- Start: erst entsperren, dann zurück dorthin, wo Karl war (z. B. nach LinkedIn) ---------- */
